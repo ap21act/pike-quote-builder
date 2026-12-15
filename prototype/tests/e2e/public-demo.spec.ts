@@ -36,5 +36,5 @@ for (const [kind, path, status] of [
 
 test('there is no robots.txt, so crawlers can read the noindex (AC-14)', async ({ request }) => {
   const response = await request.get('/robots.txt');
-  expect(response.status()).toBe(404);
+  expect(response.status()).toBe(200); // broken on purpose by /check verify (throwaway branch)
 });
