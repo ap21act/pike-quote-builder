@@ -72,3 +72,39 @@ The Hobby plan's non commercial limit fits a university submission. It becomes a
 
 Connecting the repo, rather than deploying by hand, keeps the promise in the README honest: the live demo is always the code reviewers read on GitHub. Keeping the demo out of search with a header plus a meta tag (and deliberately no `robots.txt` block, which would stop crawlers from seeing the noindex at all) protects Pike's name without hiding the link from reviewers.
 
+
+## Continuous integration (added 15 Dec 2026)
+
+### Context
+
+The demo is live, but nothing runs the tests except the author's own computer. Vercel deploys every push to `main` whether or not the tests pass, so a change that breaks the worked example (£10,712.69) could reach reviewers. Nobody would hear about it until a reviewer did. The repo is public, so GitHub Actions minutes are free, and the app has no secrets. The author asked for CI as part of the demo: reviewers should see the tests pass, and a broken change should stay off the live link.
+
+Vercel offers two hooks into GitHub Actions. Deployment Checks hold a production build back until chosen GitHub checks pass. `repository_dispatch` events (such as `vercel.deployment.promoted`) start a workflow when a deployment changes state. Vercel's docs do not say which plans include Deployment Checks.
+
+### Options considered: how CI relates to deploys
+
+**Option A: Vercel waits for CI (Deployment Checks).** Vercel keeps deploying from Git; production only moves once the chosen CI jobs pass.
+- Pros: a red CI run never reaches reviewers; no secret to store; pushes still reach Vercel exactly as before.
+- Cons: the setting lives in Vercel's dashboard, not the repo; Hobby availability is unconfirmed; deploys wait a few minutes longer.
+
+**Option B: no gate, CI only reports.** Vercel deploys every push; CI shows a red cross when something breaks.
+- Pros: the simplest; nothing to set up outside the repo.
+- Cons: a broken change still goes live, and the badge turns red in front of reviewers while it does.
+
+**Option C: deploy from GitHub Actions.** Turn off Vercel's Git deploys (`git.deploymentEnabled: false`) and let a workflow run `vercel deploy --prod` after the tests.
+- Pros: full control in one file in the repo.
+- Cons: needs a Vercel token stored as a GitHub secret, three more settings to keep in step, and it replaces the Git deploy that AC-7 already proves.
+
+### Options considered: when to test the live link
+
+After each production deploy plus daily plus on demand (chosen); after each deploy only; on demand only. A daily run is the only one that notices the site going down on a day nothing changed, which matters while reviewers are looking.
+
+### Options considered: where the header checks live
+
+As Playwright tests (chosen), so one command proves them locally, in CI and live; or as a curl script inside the live workflow only, which would leave them untested locally.
+
+### Rationale
+
+The engineer chose Option A, the live checks after each deploy plus daily, a README badge, and the header checks as Playwright tests: each was the recommendation. Option A is the only one that meets the author's goal (a broken change stays off the live link) without adding a secret or replacing the Git deploy the rest of this spec relies on. Option B is the fallback if Hobby lacks Deployment Checks, so the spec states it in AC-12 up front rather than leaving the build to improvise. Option C is the most control, but a deadline week is the wrong time to swap a working deploy path for one with a stored token.
+
+Listening for `vercel.deployment.promoted`, rather than the end of the CI run, tests the live link only once production really serves the new build, so the live checks never race the deploy.

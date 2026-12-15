@@ -75,18 +75,20 @@ Capture how this repo works (stack, commands, data stays out of the screens, sen
 
 ### 2. Publish a live demo · in-progress
 Put the prototype on a public link so reviewers can try it in one click, and prove the deploy path before the bigger change lands.
-**Done when:** a public link opens the quotes list with the demo data, PQ-2027-0001 shows £10,712.69, Reset demo data works, and the README's live link and GitHub link are filled in.
+**Done when:** a public link opens the quotes list with the demo data, PQ-2027-0001 shows £10,712.69, Reset demo data works, and the README's live link and GitHub link are filled in. CI runs the tests on every change, a failing run keeps the change off the live link, the live link is tested after each deploy and daily, and the README shows a CI badge.
 - [x] Design it (spec): `/architect publish a live demo`
-- [x] Build it: `/develop publish a live demo`
+- [ ] Build it: `/develop publish a live demo`
    - [x] App ready to publish: Next.js patch and clean build, noindex, titles, sidebar notice, live test switch (AC-2, AC-4, AC-5, AC-9, AC-10)
    - [x] Public repo with private commit email (AC-6)
    - [x] Vercel project deploying from main (AC-1, AC-7, AC-9)
    - [x] Live checks, README links, preview check (AC-1, AC-2, AC-3, AC-4, AC-7, AC-8)
-- [x] Verify it: `/check verify publish a live demo`
+   - [ ] Header checks in the test suite, CI workflow green on GitHub (AC-10, AC-11, AC-14)
+   - [ ] Live checks workflow, Vercel deploy gate, README badge (AC-7, AC-12, AC-13, AC-15)
+- [ ] Verify it: `/check verify publish a live demo` (AC-1 to AC-10 passed on 15 Dec 2026; AC-11 to AC-15 still to verify)
 - [ ] Test it: `/test publish a live demo`
 - [ ] Review it (fresh model): `/check review publish a live demo`
 - [ ] Document it: `/document publish a live demo`
-Spec [0001](../specs/0001-publish-live-demo/index.md) · code in `prototype/next.config.ts`, `prototype/app/layout.tsx`, `prototype/components/AppShell.tsx`, `prototype/playwright.config.ts` · live at https://pike-quote-builder.vercel.app
+Spec [0001](../specs/0001-publish-live-demo/index.md) · code in `prototype/next.config.ts`, `prototype/app/layout.tsx`, `prototype/components/AppShell.tsx`, `prototype/playwright.config.ts`, `.github/workflows/` · live at https://pike-quote-builder.vercel.app
 
 ## Slice 2: Several items
 
