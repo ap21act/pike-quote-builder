@@ -1,0 +1,1098 @@
+<!DOCTYPE html><html lang="en-GB"><head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Acme Sofas Ltd — Customers</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Nunito+Sans:wght@600;700;800&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="032cf5e9f4b62792===../../tailwind.config.js">globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  content: [
+    "./screens/**/*.{html,js}",
+    "./components/**/*.{html,js}",
+    "./*.html",
+  ],
+  theme: {
+    extend: {
+      colors: {
+        primary: '#002e31',
+        'primary-container': '#00464a',
+        'primary-hover': '#005155',
+        'on-primary': '#ffffff',
+        'on-primary-container': '#7cb3b7',
+        'primary-fixed': '#b4ecf1',
+        'on-primary-fixed': '#002022',
+        secondary: '#4c6264',
+        'secondary-container': '#cce4e6',
+        'on-secondary': '#ffffff',
+        'on-secondary-container': '#506669',
+        neutral: '#f8f9f9',
+        accent: '#002e31',
+        surface: '#f8f9f9',
+        'surface-bright': '#f8f9f9',
+        'surface-dim': '#d9dada',
+        'surface-container-lowest': '#ffffff',
+        'surface-container-low': '#f3f4f3',
+        'surface-container': '#edeeee',
+        'surface-container-high': '#e7e8e8',
+        'surface-container-highest': '#e1e3e2',
+        'surface-variant': '#e1e3e2',
+        background: '#f8f9f9',
+        'on-background': '#191c1c',
+        'on-surface': '#191c1c',
+        'on-surface-variant': '#404849',
+        'text-primary': '#191c1c',
+        'text-secondary': '#404849',
+        'text-muted': '#707979',
+        border: '#bfc8c9',
+        outline: '#707979',
+        'outline-variant': '#bfc8c9',
+        'border-subtle': '#edeeee',
+        error: '#ba1a1a',
+        'error-container': '#ffdad6',
+        'on-error-container': '#93000a',
+        success: '#1f6b45',
+        'success-container': '#e3f3eb',
+        warning: '#9a5b00',
+        'warning-container': '#fef3dc',
+      },
+      fontFamily: {
+        sans: ['"Inter"', 'sans-serif'],
+        display: ['"Nunito Sans"', 'sans-serif'],
+        headline: ['"Nunito Sans"', 'sans-serif'],
+        title: ['"Nunito Sans"', 'sans-serif'],
+        body: ['"Inter"', 'sans-serif'],
+        label: ['"Inter"', 'sans-serif'],
+        mono: ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '1.2', fontWeight: '700' }],
+        'display-lg-mobile': ['36px', { lineHeight: '1.25', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '1.25', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '1.25', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '1.3', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '1.3', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '1.5', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '1.5', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '1.5', fontWeight: '500' }],
+      },
+      borderRadius: {
+        sm: '2px',
+        DEFAULT: '4px',
+        md: '6px',
+        lg: '8px',
+        xl: '12px',
+        full: '9999px',
+      },
+      spacing: {
+        xs: '4px',
+        sm: '8px',
+        md: '16px',
+        lg: '24px',
+        xl: '32px',
+      },
+      transitionDuration: {
+        fast: '150ms',
+        standard: '250ms',
+      },
+      transitionTimingFunction: {
+        fast: 'ease-out',
+        standard: 'ease-in-out',
+      },
+    },
+  },
+  plugins: [],
+};</script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .font-mono-code { font-family: 'Source Code Pro', monospace; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20; }
+    [hidden] { display: none !important; }
+    .linen-header {
+      background-image: repeating-linear-gradient(0deg, rgba(0, 46, 49, 0.015) 0px, rgba(0, 46, 49, 0.015) 1px, transparent 1px, transparent 3px),
+        repeating-linear-gradient(90deg, rgba(0, 46, 49, 0.015) 0px, rgba(0, 46, 49, 0.015) 1px, transparent 1px, transparent 3px);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased min-h-screen flex">
+  <!-- Left Sidebar Navigation (240px fixed) -->
+  <aside class="w-60 shrink-0 bg-surface-container-low border-r border-outline-variant flex flex-col justify-between min-h-screen sticky top-0 p-4">
+    <div>
+      <div class="px-2 pt-1 pb-5">
+        <div class="text-title-lg font-bold font-headline text-primary tracking-tight">Pike Quote Builder</div>
+        <div class="text-label-sm text-on-surface-variant mt-1">Today is 14 Dec 2026</div>
+      </div>
+      <nav aria-label="Main navigation" class="space-y-1">
+        <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="../quotes-list/QuotesList.html">
+          <span class="material-symbols-outlined text-title-lg">request_quote</span>
+          <span class="text-body-sm">Quotes</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-secondary-container/60 text-primary font-bold transition-colors duration-150" href="../customers-list/CustomersList.html">
+          <span class="material-symbols-outlined text-title-lg">group</span>
+          <span class="text-body-sm">Customers</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="../products/Products.html">
+          <span class="material-symbols-outlined text-title-lg">chair</span>
+          <span class="text-body-sm">Products</span>
+        </a>
+        <div class="pt-5 pb-1 px-3">
+          <span class="text-label-sm font-semibold tracking-wider text-on-surface-variant/80">Admin</span>
+        </div>
+        <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="../price-lists/PriceLists.html">
+          <span class="material-symbols-outlined text-title-lg">price_change</span>
+          <span class="text-body-sm">Price lists</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="../shipping-rates/ShippingRates.html">
+          <span class="material-symbols-outlined text-title-lg">local_shipping</span>
+          <span class="text-body-sm">Shipping rates</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="../book-formats/BookFormats.html">
+          <span class="material-symbols-outlined text-title-lg">menu_book</span>
+          <span class="text-body-sm">Book formats</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="../swatch-shapes/SwatchShapes.html">
+          <span class="material-symbols-outlined text-title-lg">shapes</span>
+          <span class="text-body-sm">Swatch shapes</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="../rules/Rules.html">
+          <span class="material-symbols-outlined text-title-lg">rule</span>
+          <span class="text-body-sm">Rules</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="../non-working-days/NonWorkingDays.html">
+          <span class="material-symbols-outlined text-title-lg">event_busy</span>
+          <span class="text-body-sm">Non-working days</span>
+        </a>
+      </nav>
+    </div>
+    <div class="pt-4 border-t border-outline-variant/60 px-2">
+      <div class="flex items-center gap-3">
+        <div aria-label="Jane Smith" class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center text-label-sm font-bold font-headline shrink-0">JS</div>
+        <div class="min-w-0">
+          <div class="text-body-sm font-semibold text-on-surface truncate">Jane Smith</div>
+          <div class="text-label-sm text-on-surface-variant truncate">Designer</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="bg-surface linen-header sticky top-0 z-20 px-6 py-3.5 flex flex-wrap justify-between items-center gap-3 shadow-sm">
+      <div class="flex items-center gap-3">
+        <a class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-body-sm font-medium text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" href="../customers-list/CustomersList.html">
+          <span class="material-symbols-outlined text-title-lg">arrow_back</span>
+          <span>Customers</span>
+        </a>
+        <span class="text-outline-variant">/</span>
+        <h1 class="text-title-lg font-bold font-headline text-primary tracking-tight">Acme Sofas Ltd</h1>
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-label-sm font-medium bg-surface-container-high text-on-surface-variant border border-outline-variant/50">Furniture maker</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <div class="inline-flex items-center rounded-lg border border-outline-variant bg-surface-container-lowest overflow-hidden">
+          <button class="inline-flex items-center gap-1.5 px-3 py-2 text-body-sm font-medium text-on-surface hover:bg-surface-container transition-colors" type="button">
+            <span class="material-symbols-outlined text-title-lg">upload_file</span>
+            <span>Import fabrics / addresses</span>
+          </button>
+          <div class="w-px h-5 bg-outline-variant"></div>
+          <button class="inline-flex items-center gap-1.5 px-3 py-2 text-body-sm font-medium text-on-surface hover:bg-surface-container transition-colors" type="button">
+            <span class="material-symbols-outlined text-title-lg">download</span>
+            <span>Export Excel / JSON</span>
+          </button>
+        </div>
+        <a class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-body-sm font-semibold text-on-primary bg-primary-container hover:bg-primary transition-colors duration-150" href="../9f390c176da64d79a0717b95d4ea1214/index.html">
+          <span class="material-symbols-outlined text-title-lg">add</span>
+          <span>New quote for customer</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 p-6 max-w-7xl w-full mx-auto space-y-6">
+      <!-- Customer Overview -->
+      <section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+          <h2 class="text-body-md font-bold font-headline text-on-surface">Account &amp; billing</h2>
+          <button class="px-3 py-1.5 rounded-lg text-label-sm font-medium text-on-surface bg-surface-container-low border border-outline-variant hover:bg-surface-container transition-colors" type="button">Edit details</button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-body-sm">
+          <div class="space-y-1">
+            <div class="text-label-sm font-medium text-on-surface-variant">Primary contact</div>
+            <div class="font-semibold text-on-surface">David Clarke</div>
+            <div class="text-on-surface-variant">david.clarke@acmesofas.co.uk</div>
+            <div class="text-on-surface-variant tabular-nums">07700 900123</div>
+          </div>
+          <div class="space-y-1">
+            <div class="text-label-sm font-medium text-on-surface-variant">Billing address</div>
+            <div class="text-on-surface">12 Mill Lane, Unit 4</div>
+            <div class="text-on-surface">Peterborough, PE1 1AB</div>
+            <div class="text-on-surface-variant">United Kingdom</div>
+          </div>
+          <div class="space-y-1">
+            <div class="text-label-sm font-medium text-on-surface-variant">Terms &amp; notes</div>
+            <div class="text-on-surface tabular-nums">VAT: <span class="font-mono-code">GB123456789</span> · Net 30 days</div>
+            <div class="text-label-sm text-on-surface-variant mt-1">Deliveries before 10am only.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Customer-Specific Pricing & Margin -->
+      <section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+          <div>
+            <h2 class="text-body-md font-bold font-headline text-on-surface">Customer pricing &amp; margin arrangement</h2>
+            <p class="text-label-sm text-on-surface-variant mt-0.5">Independent pricing rules for Acme Sofas Ltd. Changes only affect new quotes; historical orders stay locked.</p>
+          </div>
+          <button id="edit-pricing-btn" class="px-3 py-1.5 rounded-lg text-label-sm font-medium text-on-surface bg-surface-container-low border border-outline-variant hover:bg-surface-container transition-colors" type="button">Edit pricing</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 text-body-sm tabular-nums">
+          <div class="p-3.5 rounded-xl bg-surface-container-low border border-outline-variant/60">
+            <div class="text-label-sm text-on-surface-variant">Agreed markup</div>
+            <div id="pricing-markup-val" class="text-title-lg font-bold font-headline text-primary mt-0.5">30%</div>
+            <div id="pricing-margin-sub" class="text-label-sm text-on-surface-variant mt-0.5">23% margin on base cost</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-surface-container-low border border-outline-variant/60">
+            <div class="text-label-sm text-on-surface-variant">Labour rate</div>
+            <div id="pricing-labour-val" class="text-title-lg font-bold font-headline text-on-surface mt-0.5">£15.00 / hr</div>
+            <div class="text-label-sm text-on-surface-variant mt-0.5">Standard 2027 rate</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-surface-container-low border border-outline-variant/60">
+            <div class="text-label-sm text-on-surface-variant">Machine rate</div>
+            <div id="pricing-machine-val" class="text-title-lg font-bold font-headline text-on-surface mt-0.5">£25.00 / hr</div>
+            <div class="text-label-sm text-on-surface-variant mt-0.5">Standard 2027 rate</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-surface-container-low border border-outline-variant/60">
+            <div class="text-label-sm text-on-surface-variant">Shipping terms</div>
+            <div id="pricing-shipping-val" class="text-title-lg font-bold font-headline text-on-surface mt-0.5">At cost</div>
+            <div class="text-label-sm text-on-surface-variant mt-0.5">5 UK showroom addresses</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Fabrics & Colours -->
+      <section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+          <div>
+            <h2 class="text-body-md font-bold font-headline text-on-surface">Fabrics &amp; colours</h2>
+            <p class="text-label-sm text-on-surface-variant mt-0.5">Owned exclusively by Acme Sofas Ltd. Each fabric maintains its own independent colour list.</p>
+          </div>
+          <button id="open-add-fabric-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-label-sm font-semibold text-primary bg-secondary-container/70 hover:bg-secondary-container transition-colors" type="button">
+            <span class="material-symbols-outlined text-body-md">add</span>
+            <span>Add fabric</span>
+          </button>
+        </div>
+
+        <div id="customer-fabrics-list" class="space-y-4">
+          <div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant/70 transition-opacity" data-fabric-card="Harlow Velvet" data-fabric-type="velvet" data-roll-width="140" data-supply="customer" data-cost="0.00">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-body-sm font-semibold text-on-surface" data-fabric-title>Harlow Velvet</span>
+                <span class="text-label-sm text-on-surface-variant" data-fabric-meta> · velvet · 140 cm roll · supplied by customer (£0.00/m)</span>
+                <span class="hidden px-2 py-0.5 rounded-lg text-label-sm font-medium bg-surface-container-high text-on-surface-variant" data-archived-badge>Archived</span>
+              </div>
+              <div class="flex items-center gap-3 text-label-sm">
+                <span class="font-medium text-on-surface-variant tabular-nums" data-colour-count>8 colours</span>
+                <button class="font-semibold text-primary-container hover:text-primary" type="button" data-add-colour="Harlow Velvet">+ Add colour</button>
+                <button class="font-medium text-on-surface-variant hover:text-on-surface" type="button" data-edit-fabric="Harlow Velvet">Edit</button>
+                <button class="font-medium text-error hover:underline" type="button" data-toggle-active="Harlow Velvet">Deactivate</button>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2" data-colour-list>
+              <span class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-label-sm text-on-surface">
+                <span class="w-3.5 h-3.5 rounded border border-outline-variant shrink-0" style="background-color: #1B5E63;"></span>
+                <span>Teal <span class="font-mono-code text-on-surface-variant">HV-012</span></span>
+              </span>
+              <span class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-label-sm text-on-surface">
+                <span class="w-3.5 h-3.5 rounded border border-outline-variant shrink-0" style="background-color: #C48B28;"></span>
+                <span>Ochre <span class="font-mono-code text-on-surface-variant">HV-015</span></span>
+              </span>
+              <span class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-label-sm text-on-surface">
+                <span class="w-3.5 h-3.5 rounded border border-outline-variant shrink-0" style="background-color: #B86B77;"></span>
+                <span>Rose <span class="font-mono-code text-on-surface-variant">HV-018</span></span>
+              </span>
+              <span class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-label-sm text-on-surface">
+                <span class="w-3.5 h-3.5 rounded border border-outline-variant shrink-0" style="background-color: #7A947E;"></span>
+                <span>Sage <span class="font-mono-code text-on-surface-variant">HV-021</span></span>
+              </span>
+              <span class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-label-sm text-on-surface">
+                <span class="w-3.5 h-3.5 rounded border border-outline-variant shrink-0" style="background-color: #1E2F4D;"></span>
+                <span>Navy <span class="font-mono-code text-on-surface-variant">HV-024</span></span>
+              </span>
+              <span class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-label-sm text-on-surface">
+                <span class="w-3.5 h-3.5 rounded border border-outline-variant shrink-0" style="background-color: #36393A;"></span>
+                <span>Charcoal <span class="font-mono-code text-on-surface-variant">HV-027</span></span>
+              </span>
+              <span class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-label-sm text-on-surface">
+                <span class="w-3.5 h-3.5 rounded border border-outline-variant shrink-0" style="background-color: #D4A024;"></span>
+                <span>Mustard <span class="font-mono-code text-on-surface-variant">HV-030</span></span>
+              </span>
+              <span class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-label-sm text-on-surface">
+                <span class="w-3.5 h-3.5 rounded border border-outline-variant shrink-0" style="background-color: #EFECE3;"></span>
+                <span>Ivory <span class="font-mono-code text-on-surface-variant">HV-033</span></span>
+              </span>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant/70 transition-opacity" data-fabric-card="Brook Chenille" data-fabric-type="chenille" data-roll-width="140" data-supply="customer" data-cost="0.00">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-body-sm font-semibold text-on-surface" data-fabric-title>Brook Chenille</span>
+                <span class="text-label-sm text-on-surface-variant" data-fabric-meta> · chenille · 140 cm roll · supplied by customer (£0.00/m)</span>
+                <span class="hidden px-2 py-0.5 rounded-lg text-label-sm font-medium bg-surface-container-high text-on-surface-variant" data-archived-badge>Archived</span>
+              </div>
+              <div class="flex items-center gap-3 text-label-sm">
+                <span class="font-medium text-on-surface-variant tabular-nums" data-colour-count>6 colours</span>
+                <button class="font-semibold text-primary-container hover:text-primary" type="button" data-add-colour="Brook Chenille">+ Add colour</button>
+                <button class="font-medium text-on-surface-variant hover:text-on-surface" type="button" data-edit-fabric="Brook Chenille">Edit</button>
+                <button class="font-medium text-error hover:underline" type="button" data-toggle-active="Brook Chenille">Deactivate</button>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2" data-colour-list>
+              <span class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-label-sm text-on-surface">
+                <span class="w-3.5 h-3.5 rounded border border-outline-variant shrink-0" style="background-color: #D8CBB8;"></span>
+                <span>Oat <span class="font-mono-code text-on-surface-variant">BC-101</span></span>
+              </span>
+              <span class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-label-sm text-on-surface">
+                <span class="w-3.5 h-3.5 rounded border border-outline-variant shrink-0" style="background-color: #5B6770;"></span>
+                <span>Slate <span class="font-mono-code text-on-surface-variant">BC-104</span></span>
+              </span>
+              <span class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-label-sm text-on-surface">
+                <span class="w-3.5 h-3.5 rounded border border-outline-variant shrink-0" style="background-color: #5E6E52;"></span>
+                <span>Moss <span class="font-mono-code text-on-surface-variant">BC-107</span></span>
+              </span>
+              <span class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-label-sm text-on-surface">
+                <span class="w-3.5 h-3.5 rounded border border-outline-variant shrink-0" style="background-color: #A96E5B;"></span>
+                <span>Clay <span class="font-mono-code text-on-surface-variant">BC-110</span></span>
+              </span>
+              <span class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-label-sm text-on-surface">
+                <span class="w-3.5 h-3.5 rounded border border-outline-variant shrink-0" style="background-color: #232A34;"></span>
+                <span>Ink <span class="font-mono-code text-on-surface-variant">BC-113</span></span>
+              </span>
+              <span class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-label-sm text-on-surface">
+                <span class="w-3.5 h-3.5 rounded border border-outline-variant shrink-0" style="background-color: #AFA9A0;"></span>
+                <span>Pebble <span class="font-mono-code text-on-surface-variant">BC-116</span></span>
+              </span>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant/70 transition-opacity" data-fabric-card="Marlow Linen" data-fabric-type="linen" data-roll-width="138" data-supply="pike" data-cost="12.00">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-body-sm font-semibold text-on-surface" data-fabric-title>Marlow Linen</span>
+                <span class="text-label-sm text-on-surface-variant" data-fabric-meta> · linen · 138 cm roll · supplied by Pike (£12.00/m)</span>
+                <span class="hidden px-2 py-0.5 rounded-lg text-label-sm font-medium bg-surface-container-high text-on-surface-variant" data-archived-badge>Archived</span>
+              </div>
+              <div class="flex items-center gap-3 text-label-sm">
+                <span class="font-medium text-on-surface-variant tabular-nums" data-colour-count>4 colours</span>
+                <button class="font-semibold text-primary-container hover:text-primary" type="button" data-add-colour="Marlow Linen">+ Add colour</button>
+                <button class="font-medium text-on-surface-variant hover:text-on-surface" type="button" data-edit-fabric="Marlow Linen">Edit</button>
+                <button class="font-medium text-error hover:underline" type="button" data-toggle-active="Marlow Linen">Deactivate</button>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2 mt-3 hidden" data-colour-list></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Order History & Saved Configurations -->
+      <section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+          <div>
+            <h2 class="text-body-md font-bold font-headline text-on-surface">Order history &amp; saved configurations</h2>
+            <p class="text-label-sm text-on-surface-variant mt-0.5">Historical orders are locked with their original fabrics, colours, and prices. Copy any order to start a new quote.</p>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-body-sm">
+            <thead>
+              <tr class="border-b border-outline-variant text-label-sm font-semibold text-on-surface-variant">
+                <th class="pb-2.5 pr-4">Quote</th>
+                <th class="pb-2.5 px-4">Product</th>
+                <th class="pb-2.5 px-4">Specification</th>
+                <th class="pb-2.5 px-4">Status</th>
+                <th class="pb-2.5 px-4 text-right">Total (excl. VAT)</th>
+                <th class="pb-2.5 pl-4 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant/50">
+              <tr>
+                <td class="py-3 pr-4 font-mono-code font-semibold text-primary">PQ-2027-0001 <span class="text-label-sm font-normal text-on-surface-variant">Rev 1</span></td>
+                <td class="py-3 px-4">Three-piece furniture suite</td>
+                <td class="py-3 px-4 text-on-surface-variant">1,000 × A4 · 14 swatches (Harlow Velvet, Brook Chenille)</td>
+                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-lg text-label-sm font-medium bg-surface-container-high text-on-surface-variant">Draft</span></td>
+                <td class="py-3 px-4 text-right tabular-nums font-semibold">£10,712.69</td>
+                <td class="py-3 pl-4 text-right">
+                  <a class="text-label-sm font-semibold text-primary-container hover:text-primary" href="../9f390c176da64d79a0717b95d4ea1214/index.html">Configure</a>
+                </td>
+              </tr>
+              <tr>
+                <td class="py-3 pr-4 font-mono-code font-semibold text-primary">PQ-2026-0118 <span class="text-label-sm font-normal text-on-surface-variant">Rev 1</span></td>
+                <td class="py-3 px-4">Three-piece furniture suite</td>
+                <td class="py-3 px-4 text-on-surface-variant">500 × A4 · 12 swatches (Harlow Velvet, Marlow Linen)</td>
+                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-lg text-label-sm font-medium bg-success-container text-success">Accepted</span></td>
+                <td class="py-3 px-4 text-right tabular-nums font-semibold">£6,140.00</td>
+                <td class="py-3 pl-4 text-right">
+                  <a class="inline-flex items-center gap-1 text-label-sm font-semibold text-primary-container hover:text-primary" href="../9f390c176da64d79a0717b95d4ea1214/index.html">
+                    <span class="material-symbols-outlined text-body-md">content_copy</span>
+                    <span>Copy to new order</span>
+                  </a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Delivery Addresses -->
+      <section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+          <div>
+            <h2 class="text-body-md font-bold font-headline text-on-surface">Delivery addresses</h2>
+            <p class="text-label-sm text-on-surface-variant mt-0.5">UK deliveries only. Shipping zone determines per-delivery and per-book rates.</p>
+          </div>
+          <button id="add-address-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-label-sm font-semibold text-primary bg-secondary-container/70 hover:bg-secondary-container transition-colors" type="button">
+            <span class="material-symbols-outlined text-body-md">add_location_alt</span>
+            <span>Add address</span>
+          </button>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline-variant text-label-sm font-semibold text-on-surface-variant">
+                <th class="pb-2.5 pr-4">Label</th>
+                <th class="pb-2.5 px-4">Street address</th>
+                <th class="pb-2.5 px-4">City &amp; postcode</th>
+                <th class="pb-2.5 px-4">Matched rule &amp; rate</th>
+                <th class="pb-2.5 pl-4 text-right">Status</th>
+              </tr>
+            </thead>
+            <tbody id="customer-addresses-tbody" class="divide-y divide-outline-variant/50 text-body-sm tabular-nums">
+              <tr>
+                <td class="py-3 pr-4 font-semibold text-on-surface">Leeds showroom <span class="ml-1.5 px-2 py-0.5 rounded text-label-sm font-medium bg-secondary-container text-primary">Default</span></td>
+                <td class="py-3 px-4 text-on-surface-variant">5 Canal Street, Unit 2</td>
+                <td class="py-3 px-4 text-on-surface">Leeds, LS1 4AB</td>
+                <td class="py-3 px-4 text-on-surface-variant">Outside London · £25.00 + £0.40/book</td>
+                <td class="py-3 pl-4 text-right text-success font-medium">Active</td>
+              </tr>
+              <tr>
+                <td class="py-3 pr-4 font-semibold text-on-surface">Glasgow showroom</td>
+                <td class="py-3 px-4 text-on-surface-variant">42 Clyde Quay</td>
+                <td class="py-3 px-4 text-on-surface">Glasgow, G2 8BA</td>
+                <td class="py-3 px-4 text-on-surface-variant">Outside London · £25.00 + £0.40/book</td>
+                <td class="py-3 pl-4 text-right text-success font-medium">Active</td>
+              </tr>
+              <tr>
+                <td class="py-3 pr-4 font-semibold text-on-surface">Manchester showroom</td>
+                <td class="py-3 px-4 text-on-surface-variant">18 Blossom Street</td>
+                <td class="py-3 px-4 text-on-surface">Manchester, M4 5AF</td>
+                <td class="py-3 px-4 text-on-surface-variant">Outside London · £25.00 + £0.40/book</td>
+                <td class="py-3 pl-4 text-right text-success font-medium">Active</td>
+              </tr>
+              <tr>
+                <td class="py-3 pr-4 font-semibold text-on-surface">Bristol showroom</td>
+                <td class="py-3 px-4 text-on-surface-variant">9 Harbourside Way</td>
+                <td class="py-3 px-4 text-on-surface">Bristol, BS1 5DB</td>
+                <td class="py-3 px-4 text-on-surface-variant">Outside London · £25.00 + £0.40/book</td>
+                <td class="py-3 pl-4 text-right text-success font-medium">Active</td>
+              </tr>
+              <tr>
+                <td class="py-3 pr-4 font-semibold text-on-surface">Inverness showroom</td>
+                <td class="py-3 px-4 text-on-surface-variant">14 Ness Walk</td>
+                <td class="py-3 px-4 text-on-surface">Inverness, IV3 5NF</td>
+                <td class="py-3 px-4 text-warning font-medium">UK remote · £45.00 + £0.70/book</td>
+                <td class="py-3 pl-4 text-right text-success font-medium">Active</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-surface border-t border-outline-variant px-6 py-3 flex flex-wrap justify-between items-center gap-4 text-label-sm text-on-surface-variant">
+      <span>Priced with 2027 prices (live since 1 Dec 2026). Fabrics and addresses are archived, never deleted.</span>
+      <div class="flex items-center gap-4">
+        <span>Pike Textiles Ltd</span>
+        <a class="hover:text-on-surface transition-colors duration-150" href="#">Price lists</a>
+        <a class="hover:text-on-surface transition-colors duration-150" href="#">Rules</a>
+        <a class="hover:text-on-surface transition-colors duration-150" href="#">Support</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Add Fabric & Colours Modal -->
+  <div id="fabric-modal" aria-hidden="true" aria-labelledby="fabric-modal-title" class="fixed inset-0 z-50 hidden items-center justify-center bg-on-surface/40 p-4" role="dialog">
+    <div class="w-full max-w-xl rounded-xl bg-surface-container-lowest border border-outline-variant shadow-xl overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-outline-variant bg-surface-container-low">
+        <div>
+          <h3 id="fabric-modal-title" class="text-body-md font-bold font-headline text-on-surface">Add fabric to Acme Sofas Ltd</h3>
+          <p id="fabric-modal-subtitle" class="text-label-sm text-on-surface-variant mt-0.5">Saved exclusively to this customer&#39;s fabric library.</p>
+        </div>
+        <button id="close-fabric-modal" aria-label="Close modal" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" type="button">
+          <span class="material-symbols-outlined text-title-lg">close</span>
+        </button>
+      </div>
+
+      <form id="fabric-modal-form" class="p-6 space-y-5 max-h-[75vh] overflow-y-auto">
+        <div id="new-fabric-fields" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-label-sm font-medium text-on-surface-variant mb-1.5" for="modal-fabric-name">Fabric name</label>
+              <input id="modal-fabric-name" class="w-full px-3 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant text-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container/30 focus:border-primary-container" placeholder="e.g. Clifton Bouclé" type="text">
+            </div>
+            <div>
+              <label class="block text-label-sm font-medium text-on-surface-variant mb-1.5" for="modal-fabric-type">Fabric type (customer-specific)</label>
+              <select id="modal-fabric-type" class="w-full px-3 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant text-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container/30 focus:border-primary-container">
+                <option value="velvet">Velvet</option>
+                <option value="chenille">Chenille</option>
+                <option value="linen">Linen</option>
+                <option value="bouclé">Bouclé</option>
+                <option value="wool">Wool</option>
+                <option value="__custom__">+ Add custom fabric type...</option>
+              </select>
+              <div id="modal-custom-type-wrap" class="hidden mt-2">
+                <input id="modal-custom-type-input" class="w-full px-3 py-1.5 rounded-lg bg-surface-container-lowest border border-primary-container text-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container/30" placeholder="Enter new type (e.g. Mohair)" type="text">
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-label-sm font-medium text-on-surface-variant mb-1.5" for="modal-roll-width">Roll width (cm)</label>
+              <input id="modal-roll-width" class="w-full px-3 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant text-body-sm text-on-surface tabular-nums focus:outline-none focus:ring-2 focus:ring-primary-container/30 focus:border-primary-container" type="number" value="140">
+            </div>
+            <div>
+              <label class="block text-label-sm font-medium text-on-surface-variant mb-1.5" for="modal-supply-source">Supplied by</label>
+              <select id="modal-supply-source" class="w-full px-3 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant text-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container/30 focus:border-primary-container">
+                <option value="customer">Customer (£0.00/m)</option>
+                <option value="pike">Pike (per metre)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-label-sm font-medium text-on-surface-variant mb-1.5" for="modal-cost-metre">Price per metre (£)</label>
+              <input id="modal-cost-metre" class="w-full px-3 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant text-body-sm text-on-surface tabular-nums focus:outline-none focus:ring-2 focus:ring-primary-container/30 focus:border-primary-container" step="0.50" type="number" value="0.00">
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-2 border-t border-outline-variant/60">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <span class="text-body-sm font-semibold text-on-surface">Colours for this fabric</span>
+              <p class="text-label-sm text-on-surface-variant">Independent colour records belonging only to this fabric.</p>
+            </div>
+            <button id="add-colour-row-btn" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-label-sm font-semibold text-primary bg-secondary-container/70 hover:bg-secondary-container transition-colors" type="button">
+              <span class="material-symbols-outlined text-body-md">add</span>
+              <span>Add row</span>
+            </button>
+          </div>
+          <div id="modal-colour-rows" class="space-y-2.5"></div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2.5 pt-4 border-t border-outline-variant/60">
+          <button id="cancel-fabric-modal" class="px-4 py-2 rounded-lg border border-outline-variant bg-surface-container-lowest text-body-sm font-medium text-on-surface hover:bg-surface-container transition-colors" type="button">Cancel</button>
+          <button class="px-4 py-2 rounded-lg bg-primary-container text-on-primary text-body-sm font-semibold hover:bg-primary transition-colors shadow-sm" type="submit">Save to library</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const modal = document.getElementById('fabric-modal');
+      const titleEl = document.getElementById('fabric-modal-title');
+      const subtitleEl = document.getElementById('fabric-modal-subtitle');
+      const newFabricFields = document.getElementById('new-fabric-fields');
+      const colourRows = document.getElementById('modal-colour-rows');
+      const fabricsList = document.getElementById('customer-fabrics-list');
+      const form = document.getElementById('fabric-modal-form');
+      const supplySelect = document.getElementById('modal-supply-source');
+      const costInput = document.getElementById('modal-cost-metre');
+
+      let modalMode = 'add-fabric';
+      let targetFabricName = null;
+
+      function rgbToHex(color) {
+        if (!color) return '#2A6F73';
+        if (color.startsWith('#')) return color;
+        const m = color.match(/\d+/g);
+        if (!m || m.length < 3) return '#2A6F73';
+        return '#' + m.slice(0, 3).map(n => parseInt(n, 10).toString(16).padStart(2, '0')).join('');
+      }
+
+      function addColourRow(name = '', code = '', hex = '#2A6F73') {
+        const row = document.createElement('div');
+        row.className = 'grid grid-cols-12 gap-2 items-center';
+        row.innerHTML = `
+          <div class="col-span-5">
+            <input class="colour-name-input w-full px-3 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container/30" placeholder="Colour name (e.g. Emerald)" type="text" value="${name}">
+          </div>
+          <div class="col-span-4">
+            <input class="colour-code-input w-full px-3 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-body-sm font-mono-code text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container/30" placeholder="Code (e.g. CB-01)" type="text" value="${code}">
+          </div>
+          <div class="col-span-2 flex items-center justify-center">
+            <input aria-label="Swatch colour" class="colour-hex-input w-9 h-8 rounded border border-outline-variant cursor-pointer bg-surface-container-lowest p-0.5" type="color" value="${hex}">
+          </div>
+          <div class="col-span-1 flex justify-end">
+            <button aria-label="Remove colour row" class="remove-row-btn p-1 rounded text-on-surface-variant hover:text-error hover:bg-error-container/40 transition-colors" type="button">
+              <span class="material-symbols-outlined text-body-md">delete</span>
+            </button>
+          </div>
+        `;
+        row.querySelector('.remove-row-btn').addEventListener('click', () => {
+          if (colourRows.children.length > 1) row.remove();
+        });
+        colourRows.appendChild(row);
+      }
+
+      function openModal(mode = 'add-fabric', fabricName = null) {
+        modalMode = mode;
+        targetFabricName = fabricName;
+        colourRows.innerHTML = '';
+
+        if (mode === 'add-colour' && fabricName) {
+          titleEl.textContent = `Add colour to ${fabricName}`;
+          subtitleEl.textContent = `New colours are added exclusively to ${fabricName} for Acme Sofas Ltd.`;
+          newFabricFields.classList.add('hidden');
+          addColourRow('', '', '#4D6B53');
+        } else if (mode === 'edit-fabric' && fabricName) {
+          const card = fabricsList.querySelector(`[data-fabric-card="${fabricName}"]`);
+          titleEl.textContent = `Edit ${fabricName}`;
+          subtitleEl.textContent = 'Update fabric specifications, supply pricing, or its independent colour list.';
+          newFabricFields.classList.remove('hidden');
+          if (card) {
+            document.getElementById('modal-fabric-name').value = card.querySelector('[data-fabric-title]').textContent.trim();
+            document.getElementById('modal-fabric-type').value = card.getAttribute('data-fabric-type') || 'velvet';
+            document.getElementById('modal-roll-width').value = card.getAttribute('data-roll-width') || '140';
+            supplySelect.value = card.getAttribute('data-supply') || 'customer';
+            costInput.value = card.getAttribute('data-cost') || '0.00';
+
+            const chips = Array.from(card.querySelectorAll('[data-colour-list] > span'));
+            if (chips.length) {
+              chips.forEach(chip => {
+                const swatch = chip.querySelector('span[style]');
+                const hex = rgbToHex(swatch ? swatch.style.backgroundColor : '');
+                const codeEl = chip.querySelector('.font-mono-code');
+                const code = codeEl ? codeEl.textContent.trim() : '';
+                const labelSpan = chip.children[1];
+                const fullText = labelSpan ? labelSpan.textContent.trim() : '';
+                const name = code ? fullText.slice(0, fullText.lastIndexOf(code)).trim() : fullText;
+                addColourRow(name, code, hex);
+              });
+            } else {
+              addColourRow('', '', '#1B5E63');
+            }
+          }
+        } else {
+          titleEl.textContent = 'Add fabric to Acme Sofas Ltd';
+          subtitleEl.textContent = 'Saved exclusively to this customer\u2019s fabric library.';
+          newFabricFields.classList.remove('hidden');
+          document.getElementById('modal-fabric-name').value = '';
+          document.getElementById('modal-roll-width').value = '140';
+          supplySelect.value = 'customer';
+          costInput.value = '0.00';
+          addColourRow('', '', '#1B5E63');
+          addColourRow('', '', '#C48B28');
+        }
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        modal.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        modal.setAttribute('aria-hidden', 'true');
+      }
+
+      function bindCardActions(card) {
+        const name = () => card.getAttribute('data-fabric-card');
+        card.querySelector('[data-add-colour]').addEventListener('click', () => openModal('add-colour', name()));
+        card.querySelector('[data-edit-fabric]').addEventListener('click', () => openModal('edit-fabric', name()));
+        const toggleBtn = card.querySelector('[data-toggle-active]');
+        toggleBtn.addEventListener('click', () => {
+          const archived = card.classList.toggle('opacity-60');
+          const badge = card.querySelector('[data-archived-badge]');
+          if (badge) badge.classList.toggle('hidden', !archived);
+          toggleBtn.textContent = archived ? 'Reactivate' : 'Deactivate';
+          toggleBtn.className = archived
+            ? 'font-semibold text-primary hover:underline'
+            : 'font-medium text-error hover:underline';
+        });
+      }
+
+      supplySelect.addEventListener('change', () => {
+        if (supplySelect.value === 'customer') {
+          costInput.value = '0.00';
+        } else if (parseFloat(costInput.value) === 0) {
+          costInput.value = '14.00';
+        }
+      });
+
+      document.getElementById('open-add-fabric-btn').addEventListener('click', () => openModal('add-fabric', null));
+      fabricsList.querySelectorAll('[data-fabric-card]').forEach(bindCardActions);
+      document.getElementById('add-colour-row-btn').addEventListener('click', () => addColourRow());
+      document.getElementById('close-fabric-modal').addEventListener('click', closeModal);
+      document.getElementById('cancel-fabric-modal').addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal(); });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const entries = Array.from(colourRows.children).map(row => ({
+          name: row.querySelector('.colour-name-input').value.trim(),
+          code: row.querySelector('.colour-code-input').value.trim() || 'NEW',
+          hex: row.querySelector('.colour-hex-input').value
+        })).filter(c => c.name.length > 0);
+
+        const buildChipsHtml = (list) => list.map(c => `
+          <span class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-label-sm text-on-surface">
+            <span class="w-3.5 h-3.5 rounded border border-outline-variant shrink-0" style="background-color: ${c.hex};"></span>
+            <span>${c.name} <span class="font-mono-code text-on-surface-variant">${c.code}</span></span>
+          </span>
+        `).join('');
+
+        const fabricTypeSelect = document.getElementById('modal-fabric-type');
+        const customTypeWrap = document.getElementById('modal-custom-type-wrap');
+        const customTypeInput = document.getElementById('modal-custom-type-input');
+
+        function resolveFabricType() {
+          if (fabricTypeSelect.value === '__custom__') {
+            const customVal = customTypeInput.value.trim().toLowerCase() || 'custom weave';
+            const exists = Array.from(fabricTypeSelect.options).some(o => o.value === customVal);
+            if (!exists) {
+              const opt = document.createElement('option');
+              opt.value = customVal;
+              opt.textContent = customVal.charAt(0).toUpperCase() + customVal.slice(1);
+              fabricTypeSelect.insertBefore(opt, fabricTypeSelect.lastElementChild);
+            }
+            fabricTypeSelect.value = customVal;
+            customTypeWrap.classList.add('hidden');
+            customTypeInput.value = '';
+            return customVal;
+          }
+          return fabricTypeSelect.value;
+        }
+
+        if (modalMode === 'add-colour' && targetFabricName) {
+          const card = fabricsList.querySelector(`[data-fabric-card="${targetFabricName}"]`);
+          if (card && entries.length) {
+            const list = card.querySelector('[data-colour-list]');
+            list.classList.remove('hidden');
+            list.insertAdjacentHTML('beforeend', buildChipsHtml(entries));
+            const countEl = card.querySelector('[data-colour-count]');
+            const current = parseInt(countEl.textContent, 10) || 0;
+            countEl.textContent = `${current + entries.length} colours`;
+          }
+        } else if (modalMode === 'edit-fabric' && targetFabricName) {
+          const card = fabricsList.querySelector(`[data-fabric-card="${targetFabricName}"]`);
+          if (card) {
+            const newName = document.getElementById('modal-fabric-name').value.trim() || targetFabricName;
+            const fabricType = resolveFabricType();
+            const rollWidth = document.getElementById('modal-roll-width').value || '140';
+            const isPike = supplySelect.value === 'pike';
+            const cost = parseFloat(costInput.value || '0').toFixed(2);
+            const supplyLabel = isPike ? `supplied by Pike (£${cost}/m)` : 'supplied by customer (£0.00/m)';
+
+            card.setAttribute('data-fabric-card', newName);
+            card.setAttribute('data-fabric-type', fabricType);
+            card.setAttribute('data-roll-width', rollWidth);
+            card.setAttribute('data-supply', supplySelect.value);
+            card.setAttribute('data-cost', cost);
+            card.querySelector('[data-fabric-title]').textContent = newName;
+            card.querySelector('[data-fabric-meta]').textContent = ` · ${fabricType} · ${rollWidth} cm roll · ${supplyLabel}`;
+
+            const list = card.querySelector('[data-colour-list]');
+            list.innerHTML = buildChipsHtml(entries);
+            list.classList.toggle('hidden', entries.length === 0);
+            card.querySelector('[data-colour-count]').textContent = `${entries.length} colour${entries.length === 1 ? '' : 's'}`;
+          }
+        } else {
+          const fabricName = document.getElementById('modal-fabric-name').value.trim() || 'New Customer Fabric';
+          const fabricType = resolveFabricType();
+          const rollWidth = document.getElementById('modal-roll-width').value || '140';
+          const isPike = supplySelect.value === 'pike';
+          const cost = parseFloat(costInput.value || '0').toFixed(2);
+          const supplyLabel = isPike ? `supplied by Pike (£${cost}/m)` : 'supplied by customer (£0.00/m)';
+
+          const card = document.createElement('div');
+          card.className = 'p-4 rounded-xl bg-surface-container-low border border-outline-variant/70 transition-opacity';
+          card.setAttribute('data-fabric-card', fabricName);
+          card.setAttribute('data-fabric-type', fabricType);
+          card.setAttribute('data-roll-width', rollWidth);
+          card.setAttribute('data-supply', supplySelect.value);
+          card.setAttribute('data-cost', cost);
+
+          card.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-body-sm font-semibold text-on-surface" data-fabric-title>${fabricName}</span>
+                <span class="text-label-sm text-on-surface-variant" data-fabric-meta> · ${fabricType} · ${rollWidth} cm roll · ${supplyLabel}</span>
+                <span class="hidden px-2 py-0.5 rounded-lg text-label-sm font-medium bg-surface-container-high text-on-surface-variant" data-archived-badge>Archived</span>
+              </div>
+              <div class="flex items-center gap-3 text-label-sm">
+                <span class="font-medium text-on-surface-variant tabular-nums" data-colour-count>${entries.length} colour${entries.length === 1 ? '' : 's'}</span>
+                <button class="font-semibold text-primary-container hover:text-primary" type="button" data-add-colour="${fabricName}">+ Add colour</button>
+                <button class="font-medium text-on-surface-variant hover:text-on-surface" type="button" data-edit-fabric="${fabricName}">Edit</button>
+                <button class="font-medium text-error hover:underline" type="button" data-toggle-active="${fabricName}">Deactivate</button>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2 ${entries.length ? '' : 'hidden'}" data-colour-list>${buildChipsHtml(entries)}</div>
+          `;
+          bindCardActions(card);
+          fabricsList.prepend(card);
+        }
+        closeModal();
+      });
+    })();
+  </script>
+
+  <!-- Customer Pricing Edit Modal -->
+  <div id="pricing-modal" aria-hidden="true" aria-labelledby="pricing-modal-title" class="fixed inset-0 z-50 hidden items-center justify-center bg-on-surface/40 p-4" role="dialog">
+    <div class="w-full max-w-lg rounded-xl bg-surface-container-lowest border border-outline-variant shadow-xl overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-outline-variant bg-surface-container-low">
+        <div>
+          <h3 id="pricing-modal-title" class="text-body-md font-bold font-headline text-on-surface">Edit pricing for Acme Sofas Ltd</h3>
+          <p class="text-label-sm text-on-surface-variant mt-0.5">Applies to new quotes only; historical orders remain locked.</p>
+        </div>
+        <button id="close-pricing-modal" aria-label="Close modal" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" type="button">
+          <span class="material-symbols-outlined text-title-lg">close</span>
+        </button>
+      </div>
+      <form id="pricing-modal-form" class="p-6 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-label-sm font-medium text-on-surface-variant mb-1.5" for="p-markup-input">Agreed markup (%)</label>
+            <input id="p-markup-input" class="w-full px-3 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant text-body-sm text-on-surface tabular-nums focus:outline-none focus:ring-2 focus:ring-primary-container/30" min="0" step="1" type="number" value="30">
+          </div>
+          <div>
+            <label class="block text-label-sm font-medium text-on-surface-variant mb-1.5" for="p-shipping-input">Shipping terms</label>
+            <select id="p-shipping-input" class="w-full px-3 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant text-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container/30">
+              <option value="At cost">At cost</option>
+              <option value="Included in margin">Included in margin</option>
+              <option value="Fixed £35 / delivery">Fixed £35 / delivery</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-label-sm font-medium text-on-surface-variant mb-1.5" for="p-labour-input">Labour rate (£ / hr)</label>
+            <input id="p-labour-input" class="w-full px-3 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant text-body-sm text-on-surface tabular-nums focus:outline-none focus:ring-2 focus:ring-primary-container/30" min="0" step="0.50" type="number" value="15.00">
+          </div>
+          <div>
+            <label class="block text-label-sm font-medium text-on-surface-variant mb-1.5" for="p-machine-input">Machine rate (£ / hr)</label>
+            <input id="p-machine-input" class="w-full px-3 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant text-body-sm text-on-surface tabular-nums focus:outline-none focus:ring-2 focus:ring-primary-container/30" min="0" step="0.50" type="number" value="25.00">
+          </div>
+        </div>
+        <div class="flex items-center justify-end gap-2.5 pt-4 border-t border-outline-variant/60">
+          <button id="cancel-pricing-modal" class="px-4 py-2 rounded-lg border border-outline-variant bg-surface-container-lowest text-body-sm font-medium text-on-surface hover:bg-surface-container transition-colors" type="button">Cancel</button>
+          <button class="px-4 py-2 rounded-lg bg-primary-container text-on-primary text-body-sm font-semibold hover:bg-primary transition-colors shadow-sm" type="submit">Save arrangement</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const pModal = document.getElementById('pricing-modal');
+      const openBtn = document.getElementById('edit-pricing-btn');
+      const closeBtn = document.getElementById('close-pricing-modal');
+      const cancelBtn = document.getElementById('cancel-pricing-modal');
+      const pForm = document.getElementById('pricing-modal-form');
+
+      function openPricing() {
+        pModal.classList.remove('hidden');
+        pModal.classList.add('flex');
+        pModal.setAttribute('aria-hidden', 'false');
+      }
+      function closePricing() {
+        pModal.classList.add('hidden');
+        pModal.classList.remove('flex');
+        pModal.setAttribute('aria-hidden', 'true');
+      }
+
+      openBtn.addEventListener('click', openPricing);
+      closeBtn.addEventListener('click', closePricing);
+      cancelBtn.addEventListener('click', closePricing);
+      pModal.addEventListener('click', (e) => { if (e.target === pModal) closePricing(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pModal.classList.contains('hidden')) closePricing(); });
+
+      pForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const markup = parseFloat(document.getElementById('p-markup-input').value || '30');
+        const margin = Math.round((markup / (100 + markup)) * 100);
+        const labour = parseFloat(document.getElementById('p-labour-input').value || '15').toFixed(2);
+        const machine = parseFloat(document.getElementById('p-machine-input').value || '25').toFixed(2);
+        const shipping = document.getElementById('p-shipping-input').value;
+
+        document.getElementById('pricing-markup-val').textContent = `${markup}%`;
+        document.getElementById('pricing-margin-sub').textContent = `${margin}% margin on base cost`;
+        document.getElementById('pricing-labour-val').textContent = `£${labour} / hr`;
+        document.getElementById('pricing-machine-val').textContent = `£${machine} / hr`;
+        document.getElementById('pricing-shipping-val').textContent = shipping;
+        closePricing();
+      });
+
+      const fabricTypeEl = document.getElementById('modal-fabric-type');
+      const customTypeWrap = document.getElementById('modal-custom-type-wrap');
+      fabricTypeEl.addEventListener('change', () => {
+        const isCustom = fabricTypeEl.value === '__custom__';
+        customTypeWrap.classList.toggle('hidden', !isCustom);
+        if (isCustom) document.getElementById('modal-custom-type-input').focus();
+      });
+    })();
+  </script>
+
+  <!-- Add Delivery Address Modal (auto-matches shipping rules) -->
+  <div id="address-modal" aria-hidden="true" aria-labelledby="address-modal-title" class="fixed inset-0 z-50 hidden items-center justify-center bg-on-surface/40 p-4" role="dialog">
+    <div class="w-full max-w-lg rounded-xl bg-surface-container-lowest border border-outline-variant shadow-xl overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-outline-variant bg-surface-container-low">
+        <div>
+          <h3 id="address-modal-title" class="text-body-md font-bold font-headline text-on-surface">Add delivery address</h3>
+          <p class="text-label-sm text-on-surface-variant mt-0.5">Shipping zone and rate are matched automatically from your shipping rules.</p>
+        </div>
+        <button id="close-address-modal" aria-label="Close modal" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" type="button">
+          <span class="material-symbols-outlined text-title-lg">close</span>
+        </button>
+      </div>
+      <form id="address-modal-form" class="p-6 space-y-4">
+        <div>
+          <label class="block text-label-sm font-medium text-on-surface-variant mb-1.5" for="addr-label">Address label</label>
+          <input id="addr-label" class="w-full px-3 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant text-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container/30" placeholder="e.g. London Mayfair Showroom" required type="text">
+        </div>
+        <div>
+          <label class="block text-label-sm font-medium text-on-surface-variant mb-1.5" for="addr-street">Street address</label>
+          <input id="addr-street" class="w-full px-3 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant text-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container/30" placeholder="e.g. 24 Conduit Street" required type="text">
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-label-sm font-medium text-on-surface-variant mb-1.5" for="addr-city">City / town</label>
+            <input id="addr-city" class="w-full px-3 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant text-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container/30" placeholder="e.g. London or Birmingham" required type="text">
+          </div>
+          <div>
+            <label class="block text-label-sm font-medium text-on-surface-variant mb-1.5" for="addr-postcode">Postcode</label>
+            <input id="addr-postcode" class="w-full px-3 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant text-body-sm font-mono-code text-on-surface uppercase focus:outline-none focus:ring-2 focus:ring-primary-container/30" placeholder="e.g. W1S 2XS or B1 1AA" required type="text">
+          </div>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-surface-container-low border border-outline-variant/80">
+          <div class="text-label-sm text-on-surface-variant">Matched shipping rule</div>
+          <div id="addr-matched-rule" class="text-body-sm font-semibold text-primary mt-0.5 tabular-nums">Outside London (UK_MAINLAND) · £25.00 per delivery + £0.40/book</div>
+          <div id="addr-matched-reason" class="text-label-sm text-on-surface-variant mt-0.5">Default UK mainland rule applied when postcode is outside London, Birmingham, and remote zones.</div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2.5 pt-4 border-t border-outline-variant/60">
+          <button id="cancel-address-modal" class="px-4 py-2 rounded-lg border border-outline-variant bg-surface-container-lowest text-body-sm font-medium text-on-surface hover:bg-surface-container transition-colors" type="button">Cancel</button>
+          <button class="px-4 py-2 rounded-lg bg-primary-container text-on-primary text-body-sm font-semibold hover:bg-primary transition-colors shadow-sm" type="submit">Save address</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const aModal = document.getElementById('address-modal');
+      const openBtn = document.getElementById('add-address-btn');
+      const closeBtn = document.getElementById('close-address-modal');
+      const cancelBtn = document.getElementById('cancel-address-modal');
+      const form = document.getElementById('address-modal-form');
+      const cityInput = document.getElementById('addr-city');
+      const postcodeInput = document.getElementById('addr-postcode');
+      const matchedRuleEl = document.getElementById('addr-matched-rule');
+      const matchedReasonEl = document.getElementById('addr-matched-reason');
+      const tbody = document.getElementById('customer-addresses-tbody');
+
+      function matchShippingRule(cityRaw, postcodeRaw) {
+        const city = (cityRaw || '').trim().toLowerCase();
+        const pc = (postcodeRaw || '').trim().toUpperCase();
+        const londonPrefixes = /^(EC|WC|SW|SE|E|N|W|NW)\d/;
+        const remotePrefixes = /^(IV|KW|HS|ZE)\d/;
+        const bhamPrefix = /^B\d/;
+
+        if (city.includes('london') || londonPrefixes.test(pc)) {
+          return {
+            label: 'Inside London',
+            code: 'LONDON_INSIDE',
+            rate: '£18.00 + £0.35/book',
+            reason: 'Matched rule ZONE_LONDON (London city or central/outer London postcode prefix).',
+            tone: 'text-primary'
+          };
+        }
+        if (city.includes('birmingham') || bhamPrefix.test(pc)) {
+          return {
+            label: 'Birmingham metro',
+            code: 'BIRMINGHAM',
+            rate: '£22.00 + £0.38/book',
+            reason: 'Matched rule ZONE_BIRMINGHAM (Birmingham city or B1–B99 postcode prefix).',
+            tone: 'text-primary'
+          };
+        }
+        if (remotePrefixes.test(pc) || city.includes('inverness')) {
+          return {
+            label: 'UK remote',
+            code: 'UK_REMOTE',
+            rate: '£45.00 + £0.70/book',
+            reason: 'Matched rule ZONE_REMOTE (Highlands & Islands postcode prefix).',
+            tone: 'text-warning'
+          };
+        }
+        return {
+          label: 'Outside London',
+          code: 'UK_MAINLAND',
+          rate: '£25.00 + £0.40/book',
+          reason: 'Matched rule ZONE_MAINLAND_DEFAULT (standard UK mainland outside London & Birmingham).',
+          tone: 'text-on-surface-variant'
+        };
+      }
+
+      function updatePreview() {
+        const res = matchShippingRule(cityInput.value, postcodeInput.value);
+        matchedRuleEl.textContent = `${res.label} (${res.code}) · ${res.rate}`;
+        matchedReasonEl.textContent = res.reason;
+      }
+
+      function openAddr() {
+        form.reset();
+        updatePreview();
+        aModal.classList.remove('hidden');
+        aModal.classList.add('flex');
+        aModal.setAttribute('aria-hidden', 'false');
+      }
+      function closeAddr() {
+        aModal.classList.add('hidden');
+        aModal.classList.remove('flex');
+        aModal.setAttribute('aria-hidden', 'true');
+      }
+
+      openBtn.addEventListener('click', openAddr);
+      closeBtn.addEventListener('click', closeAddr);
+      cancelBtn.addEventListener('click', closeAddr);
+      aModal.addEventListener('click', (e) => { if (e.target === aModal) closeAddr(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !aModal.classList.contains('hidden')) closeAddr(); });
+      cityInput.addEventListener('input', updatePreview);
+      postcodeInput.addEventListener('input', updatePreview);
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const label = document.getElementById('addr-label').value.trim();
+        const street = document.getElementById('addr-street').value.trim();
+        const city = cityInput.value.trim();
+        const pc = postcodeInput.value.trim().toUpperCase();
+        const rule = matchShippingRule(city, pc);
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="py-3 pr-4 font-semibold text-on-surface">${label}</td>
+          <td class="py-3 px-4 text-on-surface-variant">${street}</td>
+          <td class="py-3 px-4 text-on-surface">${city}, ${pc}</td>
+          <td class="py-3 px-4 ${rule.tone} font-medium">${rule.label} · ${rule.rate}</td>
+          <td class="py-3 pl-4 text-right text-success font-medium">Active</td>
+        `;
+        tbody.appendChild(tr);
+        closeAddr();
+      });
+    })();
+  </script>
+
+
+</body></html>

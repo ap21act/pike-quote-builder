@@ -1,0 +1,68 @@
+{
+  "fabricTypes": [
+    { "id": "velvet", "name": "Velvet", "active": true },
+    { "id": "chenille", "name": "Chenille", "active": true },
+    { "id": "faux-leather", "name": "Faux leather", "active": true },
+    { "id": "linen", "name": "Linen", "active": true }
+  ],
+  "bookFormats": [
+    {
+      "id": "a4", "code": "A4", "name": "A4 fabric book",
+      "pageWidthMm": 210, "pageHeightMm": 297, "isCustom": false,
+      "marginTopMm": 15, "marginBottomMm": 15, "marginLeftMm": 25, "marginRightMm": 10,
+      "gapRowMm": 10, "gapColMm": 10, "pages": 24, "active": true
+    },
+    {
+      "id": "a3", "code": "A3", "name": "A3 fabric book",
+      "pageWidthMm": 297, "pageHeightMm": 420, "isCustom": false,
+      "marginTopMm": 15, "marginBottomMm": 15, "marginLeftMm": 25, "marginRightMm": 10,
+      "gapRowMm": 10, "gapColMm": 10, "pages": 24, "active": true
+    },
+    {
+      "id": "a5", "code": "A5", "name": "A5 fabric book",
+      "pageWidthMm": 148, "pageHeightMm": 210, "isCustom": false,
+      "marginTopMm": 15, "marginBottomMm": 15, "marginLeftMm": 25, "marginRightMm": 10,
+      "gapRowMm": 10, "gapColMm": 10, "pages": 24, "active": true
+    },
+    {
+      "id": "custom", "code": "Custom", "name": "Custom fabric book",
+      "pageWidthMm": 0, "pageHeightMm": 0, "isCustom": true,
+      "marginTopMm": 15, "marginBottomMm": 15, "marginLeftMm": 25, "marginRightMm": 10,
+      "gapRowMm": 10, "gapColMm": 10, "pages": 24, "active": true
+    }
+  ],
+  "swatchShapes": [
+    { "id": "rectangle", "name": "Rectangle", "iconKey": "Rectangle", "active": true },
+    { "id": "circle", "name": "Circle", "iconKey": "Circle", "active": true },
+    { "id": "oval", "name": "Oval", "iconKey": "Oval", "active": true },
+    { "id": "triangle", "name": "Triangle", "iconKey": "Triangle", "active": true }
+  ],
+  "shippingZones": [
+    {
+      "id": "uk-mainland", "code": "UK_MAINLAND", "name": "UK mainland",
+      "postcodeAreas": [], "isDefault": true, "active": true
+    },
+    {
+      "id": "uk-remote", "code": "UK_REMOTE", "name": "UK remote",
+      "postcodeAreas": ["IV", "HS", "KW", "ZE", "BT", "IM", "GY", "JE"], "isDefault": false, "active": true
+    }
+  ],
+  "endUses": [
+    { "id": "eu-upholstery", "name": "Upholstery: three-piece suite", "active": true },
+    { "id": "eu-curtains", "name": "Curtains", "active": true },
+    { "id": "eu-bedding", "name": "Bedding", "active": true },
+    { "id": "eu-wallcovering", "name": "Wallcovering", "active": true }
+  ],
+  "nonWorkingDays": [
+    { "id": "nwd-2026-12-25", "day": "2026-12-25", "reason": "bank_holiday", "description": "Christmas Day" },
+    { "id": "nwd-2026-12-28", "day": "2026-12-28", "reason": "bank_holiday", "description": "Boxing Day (substitute day)" },
+    { "id": "nwd-2027-01-01", "day": "2027-01-01", "reason": "bank_holiday", "description": "New Year's Day" },
+    { "id": "nwd-2027-03-26", "day": "2027-03-26", "reason": "bank_holiday", "description": "Good Friday" },
+    { "id": "nwd-2027-03-29", "day": "2027-03-29", "reason": "bank_holiday", "description": "Easter Monday" },
+    { "id": "nwd-2027-05-03", "day": "2027-05-03", "reason": "bank_holiday", "description": "Early May bank holiday" },
+    { "id": "nwd-2027-05-31", "day": "2027-05-31", "reason": "bank_holiday", "description": "Spring bank holiday" },
+    { "id": "nwd-2027-08-30", "day": "2027-08-30", "reason": "bank_holiday", "description": "Summer bank holiday" },
+    { "id": "nwd-2027-12-27", "day": "2027-12-27", "reason": "bank_holiday", "description": "Christmas Day (substitute day)" },
+    { "id": "nwd-2027-12-28", "day": "2027-12-28", "reason": "bank_holiday", "description": "Boxing Day (substitute day)" }
+  ]
+}

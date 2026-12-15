@@ -1,0 +1,1425 @@
+[
+  {
+    "id": "q-2027-0001-r1",
+    "quoteNumber": "PQ-2027-0001",
+    "revision": 1,
+    "customerId": "c-acme",
+    "endUseId": "eu-upholstery",
+    "customerReference": "PO-4471",
+    "dateCreated": "2026-12-14",
+    "validUntil": "",
+    "dateRequired": "2027-01-04",
+    "notes": "Put swatches in colour-card order; deliver to Inverness first.",
+    "bookFormatId": "a4",
+    "quantity": 1000,
+    "swatchShapeId": "rectangle",
+    "swatchWidthMm": 150,
+    "swatchHeightMm": 150,
+    "selectedColourIds": [
+      "c-acme-hv-hv-012",
+      "c-acme-hv-hv-015",
+      "c-acme-hv-hv-018",
+      "c-acme-hv-hv-021",
+      "c-acme-hv-hv-024",
+      "c-acme-hv-hv-027",
+      "c-acme-hv-hv-030",
+      "c-acme-hv-hv-033",
+      "c-acme-bc-bc-101",
+      "c-acme-bc-bc-104",
+      "c-acme-bc-bc-107",
+      "c-acme-bc-bc-110",
+      "c-acme-bc-bc-113",
+      "c-acme-bc-bc-116"
+    ],
+    "deliveries": [
+      {
+        "addressId": "c-acme-addr-leeds",
+        "books": 300
+      },
+      {
+        "addressId": "c-acme-addr-glasgow",
+        "books": 250
+      },
+      {
+        "addressId": "c-acme-addr-manchester",
+        "books": 200
+      },
+      {
+        "addressId": "c-acme-addr-bristol",
+        "books": 150
+      },
+      {
+        "addressId": "c-acme-addr-inverness",
+        "books": 100
+      }
+    ],
+    "priceOverrides": {},
+    "overrideLog": [],
+    "status": "draft",
+    "createdBy": "u-jane"
+  },
+  {
+    "id": "q-2027-0003-r1",
+    "quoteNumber": "PQ-2027-0003",
+    "revision": 1,
+    "customerId": "c-kestrel",
+    "endUseId": "eu-curtains",
+    "customerReference": "Window display",
+    "dateCreated": "2026-12-14",
+    "validUntil": "",
+    "dateRequired": "2026-12-18",
+    "notes": "",
+    "bookFormatId": "a5",
+    "quantity": 40,
+    "swatchShapeId": "rectangle",
+    "swatchWidthMm": 80,
+    "swatchHeightMm": 80,
+    "selectedColourIds": [
+      "c-kes-ac-ac-01",
+      "c-kes-ac-ac-02",
+      "c-kes-ac-ac-03",
+      "c-kes-ac-ac-04",
+      "c-kes-ac-ac-05"
+    ],
+    "deliveries": [
+      {
+        "addressId": "c-kestrel-addr-northampton",
+        "books": 40
+      }
+    ],
+    "priceOverrides": {},
+    "overrideLog": [],
+    "status": "draft",
+    "createdBy": "u-jane"
+  },
+  {
+    "id": "q-2027-0002-r2",
+    "quoteNumber": "PQ-2027-0002",
+    "revision": 2,
+    "customerId": "c-oakline",
+    "endUseId": "eu-upholstery",
+    "customerReference": "OAK-2027-SS",
+    "dateCreated": "2026-12-14",
+    "validUntil": "2027-01-13",
+    "dateRequired": "2027-01-22",
+    "notes": "Revision 2: 50 more books for the head office.",
+    "bookFormatId": "a4",
+    "quantity": 500,
+    "swatchShapeId": "rectangle",
+    "swatchWidthMm": 100,
+    "swatchHeightMm": 100,
+    "selectedColourIds": [
+      "c-oak-fl-fl-01",
+      "c-oak-fl-fl-02",
+      "c-oak-fl-fl-03",
+      "c-oak-fl-fl-04",
+      "c-oak-fl-fl-05",
+      "c-oak-fl-fl-06",
+      "c-oak-hv-ohv-1",
+      "c-oak-hv-ohv-2",
+      "c-oak-hv-ohv-3",
+      "c-oak-hv-ohv-4"
+    ],
+    "deliveries": [
+      {
+        "addressId": "c-oakline-addr-hq",
+        "books": 400
+      },
+      {
+        "addressId": "c-oakline-addr-belfast",
+        "books": 100
+      }
+    ],
+    "priceOverrides": {},
+    "overrideLog": [],
+    "status": "sent",
+    "createdBy": "u-jane",
+    "replacesQuoteId": "q-2027-0002-r1",
+    "sentAt": "2026-12-14",
+    "lockedSnapshot": {
+      "pricedOn": "2026-12-14",
+      "priceListId": "pl-2027",
+      "priceListName": "2027 prices",
+      "setup": 37.5,
+      "labour": 756.25,
+      "machine": 138.89,
+      "materials": 1750,
+      "assembly": 500,
+      "formatCharge": 0,
+      "tooling": 0,
+      "fabricCost": 0,
+      "productionCost": 3182.64,
+      "leadTimeCost": 0,
+      "leadTimeBand": "Standard",
+      "leadTimeSurchargePct": 0,
+      "leadTimeExplanation": "26 working days from 14 Dec 2026, skipping weekends and the non-working days on 25 Dec, 28 Dec and 1 Jan → Standard band, 0%",
+      "ruleAdjustments": 0,
+      "ruleAdjustmentPcts": [],
+      "markupPct": 30,
+      "markupAmount": 954.79,
+      "priceBeforeShipping": 4137.43,
+      "shippingCost": 366,
+      "totalExclVat": 4503.43,
+      "perBook": 9.01,
+      "lines": [
+        {
+          "key": "setup",
+          "label": "1. Setup",
+          "computed": 37.5,
+          "value": 37.5,
+          "overridden": false
+        },
+        {
+          "key": "labour",
+          "label": "2. Swatch labour",
+          "computed": 756.25,
+          "value": 756.25,
+          "overridden": false
+        },
+        {
+          "key": "machine",
+          "label": "3. Machine time",
+          "computed": 138.89,
+          "value": 138.89,
+          "overridden": false
+        },
+        {
+          "key": "materials",
+          "label": "4. Book materials",
+          "computed": 1750,
+          "value": 1750,
+          "overridden": false
+        },
+        {
+          "key": "assembly",
+          "label": "5. Assembly",
+          "computed": 500,
+          "value": 500,
+          "overridden": false
+        },
+        {
+          "key": "format",
+          "label": "6. Format charge",
+          "computed": 0,
+          "value": 0,
+          "overridden": false
+        },
+        {
+          "key": "tooling",
+          "label": "7. Shape tooling",
+          "computed": 0,
+          "value": 0,
+          "overridden": false
+        },
+        {
+          "key": "fabric",
+          "label": "8. Fabric",
+          "computed": 0,
+          "value": 0,
+          "overridden": false
+        },
+        {
+          "key": "lead",
+          "label": "Lead time",
+          "computed": 0,
+          "value": 0,
+          "overridden": false
+        },
+        {
+          "key": "rules",
+          "label": "Rule adjustments",
+          "computed": 0,
+          "value": 0,
+          "overridden": false
+        },
+        {
+          "key": "shipping",
+          "label": "Shipping and handling",
+          "computed": 366,
+          "value": 366,
+          "overridden": false
+        }
+      ],
+      "overriddenKeys": [],
+      "selectedSwatchCount": 10,
+      "pikeSwatchCount": 0,
+      "bookCapacity": 48,
+      "layoutText": "A4 layout: 1 column × 2 rows per page × 24 pages",
+      "activeAddressCount": 2,
+      "deliveredBooks": 500,
+      "workingDaysCount": 26,
+      "deliveries": [
+        {
+          "addressId": "c-oakline-addr-hq",
+          "label": "Head office",
+          "zoneId": "uk-mainland",
+          "zoneName": "UK mainland",
+          "books": 400,
+          "shipping": 185,
+          "handling": 48,
+          "total": 233
+        },
+        {
+          "addressId": "c-oakline-addr-belfast",
+          "label": "Belfast showroom",
+          "zoneId": "uk-remote",
+          "zoneName": "UK remote",
+          "books": 100,
+          "shipping": 115,
+          "handling": 18,
+          "total": 133
+        }
+      ],
+      "fabricToSend": [
+        {
+          "fabricId": "c-oakline-fab-fenwick",
+          "fabricName": "Fenwick Faux Leather",
+          "fabricTypeName": "Faux leather",
+          "suppliedBy": "customer",
+          "colours": 6,
+          "metresPerColour": 4.3,
+          "totalMetres": 25.8,
+          "charge": 0
+        },
+        {
+          "fabricId": "c-oakline-fab-harlow",
+          "fabricName": "Harlow Velvet",
+          "fabricTypeName": "Velvet",
+          "suppliedBy": "customer",
+          "colours": 4,
+          "metresPerColour": 4,
+          "totalMetres": 16,
+          "charge": 0
+        }
+      ],
+      "ruleResults": [
+        {
+          "ruleId": "p27-max-swatches",
+          "code": "MAX_SWATCHES",
+          "label": "Distinct swatches fit in the book",
+          "action": "block",
+          "applies": false,
+          "adjustmentPct": null,
+          "message": "Too many swatches for this book. Choose smaller swatches or a bigger book.",
+          "detail": "10 distinct swatches · 48 fit in the book"
+        },
+        {
+          "ruleId": "p27-swatch-too-big",
+          "code": "SWATCH_TOO_BIG",
+          "label": "The swatch fits on one page",
+          "action": "block",
+          "applies": false,
+          "adjustmentPct": null,
+          "message": "This swatch is bigger than the page.",
+          "detail": "yes"
+        },
+        {
+          "ruleId": "p27-no-swatches",
+          "code": "NO_SWATCHES",
+          "label": "Colours chosen",
+          "action": "block",
+          "applies": false,
+          "adjustmentPct": null,
+          "message": "Choose at least one fabric colour.",
+          "detail": "10 distinct swatches"
+        },
+        {
+          "ruleId": "p27-min-quantity",
+          "code": "MIN_QUANTITY",
+          "label": "Books in the item",
+          "action": "block",
+          "applies": false,
+          "adjustmentPct": null,
+          "message": "The minimum order is 10 books.",
+          "detail": "500 books"
+        },
+        {
+          "ruleId": "p27-small-order",
+          "code": "SMALL_ORDER",
+          "label": "Books in the item",
+          "action": "adjust_price",
+          "applies": false,
+          "adjustmentPct": 10,
+          "message": "Fewer than 50 books: 10% small-order charge added.",
+          "detail": "500 books"
+        },
+        {
+          "ruleId": "p27-delivery-split",
+          "code": "DELIVERY_SPLIT",
+          "label": "Delivery quantities",
+          "action": "block",
+          "applies": false,
+          "adjustmentPct": null,
+          "message": "Delivery quantities must add up to the number of books.",
+          "detail": "500 allocated to deliveries · 500 books"
+        },
+        {
+          "ruleId": "p27-custom-size",
+          "code": "CUSTOM_SIZE_REQUIRED",
+          "label": "Custom book format",
+          "action": "block",
+          "applies": false,
+          "adjustmentPct": null,
+          "message": "Enter the page size for a custom book.",
+          "detail": "page size known"
+        }
+      ],
+      "blockers": [],
+      "warnings": [],
+      "canSend": true
+    },
+    "lockedCustomerName": "Oakline Furniture Ltd"
+  },
+  {
+    "id": "q-2027-0002-r1",
+    "quoteNumber": "PQ-2027-0002",
+    "revision": 1,
+    "customerId": "c-oakline",
+    "endUseId": "eu-upholstery",
+    "customerReference": "OAK-2027-SS",
+    "dateCreated": "2026-12-07",
+    "validUntil": "2027-01-07",
+    "dateRequired": "2027-01-22",
+    "notes": "",
+    "bookFormatId": "a4",
+    "quantity": 450,
+    "swatchShapeId": "rectangle",
+    "swatchWidthMm": 100,
+    "swatchHeightMm": 100,
+    "selectedColourIds": [
+      "c-oak-fl-fl-01",
+      "c-oak-fl-fl-02",
+      "c-oak-fl-fl-03",
+      "c-oak-fl-fl-04",
+      "c-oak-fl-fl-05",
+      "c-oak-fl-fl-06",
+      "c-oak-hv-ohv-1",
+      "c-oak-hv-ohv-2",
+      "c-oak-hv-ohv-3",
+      "c-oak-hv-ohv-4"
+    ],
+    "deliveries": [
+      {
+        "addressId": "c-oakline-addr-hq",
+        "books": 350
+      },
+      {
+        "addressId": "c-oakline-addr-belfast",
+        "books": 100
+      }
+    ],
+    "priceOverrides": {},
+    "overrideLog": [],
+    "status": "superseded",
+    "createdBy": "u-jane",
+    "sentAt": "2026-12-08",
+    "lockedSnapshot": {
+      "pricedOn": "2026-12-08",
+      "priceListId": "pl-2027",
+      "priceListName": "2027 prices",
+      "setup": 37.5,
+      "labour": 680.63,
+      "machine": 125,
+      "materials": 1575,
+      "assembly": 450,
+      "formatCharge": 0,
+      "tooling": 0,
+      "fabricCost": 0,
+      "productionCost": 2868.13,
+      "leadTimeCost": 0,
+      "leadTimeBand": "Standard",
+      "leadTimeSurchargePct": 0,
+      "leadTimeExplanation": "30 working days from 8 Dec 2026, skipping weekends and the non-working days on 25 Dec, 28 Dec and 1 Jan → Standard band, 0%",
+      "ruleAdjustments": 0,
+      "ruleAdjustmentPcts": [],
+      "markupPct": 30,
+      "markupAmount": 860.44,
+      "priceBeforeShipping": 3728.57,
+      "shippingCost": 341,
+      "totalExclVat": 4069.57,
+      "perBook": 9.04,
+      "lines": [
+        {
+          "key": "setup",
+          "label": "1. Setup",
+          "computed": 37.5,
+          "value": 37.5,
+          "overridden": false
+        },
+        {
+          "key": "labour",
+          "label": "2. Swatch labour",
+          "computed": 680.63,
+          "value": 680.63,
+          "overridden": false
+        },
+        {
+          "key": "machine",
+          "label": "3. Machine time",
+          "computed": 125,
+          "value": 125,
+          "overridden": false
+        },
+        {
+          "key": "materials",
+          "label": "4. Book materials",
+          "computed": 1575,
+          "value": 1575,
+          "overridden": false
+        },
+        {
+          "key": "assembly",
+          "label": "5. Assembly",
+          "computed": 450,
+          "value": 450,
+          "overridden": false
+        },
+        {
+          "key": "format",
+          "label": "6. Format charge",
+          "computed": 0,
+          "value": 0,
+          "overridden": false
+        },
+        {
+          "key": "tooling",
+          "label": "7. Shape tooling",
+          "computed": 0,
+          "value": 0,
+          "overridden": false
+        },
+        {
+          "key": "fabric",
+          "label": "8. Fabric",
+          "computed": 0,
+          "value": 0,
+          "overridden": false
+        },
+        {
+          "key": "lead",
+          "label": "Lead time",
+          "computed": 0,
+          "value": 0,
+          "overridden": false
+        },
+        {
+          "key": "rules",
+          "label": "Rule adjustments",
+          "computed": 0,
+          "value": 0,
+          "overridden": false
+        },
+        {
+          "key": "shipping",
+          "label": "Shipping and handling",
+          "computed": 341,
+          "value": 341,
+          "overridden": false
+        }
+      ],
+      "overriddenKeys": [],
+      "selectedSwatchCount": 10,
+      "pikeSwatchCount": 0,
+      "bookCapacity": 48,
+      "layoutText": "A4 layout: 1 column × 2 rows per page × 24 pages",
+      "activeAddressCount": 2,
+      "deliveredBooks": 450,
+      "workingDaysCount": 30,
+      "deliveries": [
+        {
+          "addressId": "c-oakline-addr-hq",
+          "label": "Head office",
+          "zoneId": "uk-mainland",
+          "zoneName": "UK mainland",
+          "books": 350,
+          "shipping": 165,
+          "handling": 43,
+          "total": 208
+        },
+        {
+          "addressId": "c-oakline-addr-belfast",
+          "label": "Belfast showroom",
+          "zoneId": "uk-remote",
+          "zoneName": "UK remote",
+          "books": 100,
+          "shipping": 115,
+          "handling": 18,
+          "total": 133
+        }
+      ],
+      "fabricToSend": [
+        {
+          "fabricId": "c-oakline-fab-fenwick",
+          "fabricName": "Fenwick Faux Leather",
+          "fabricTypeName": "Faux leather",
+          "suppliedBy": "customer",
+          "colours": 6,
+          "metresPerColour": 3.8,
+          "totalMetres": 22.8,
+          "charge": 0
+        },
+        {
+          "fabricId": "c-oakline-fab-harlow",
+          "fabricName": "Harlow Velvet",
+          "fabricTypeName": "Velvet",
+          "suppliedBy": "customer",
+          "colours": 4,
+          "metresPerColour": 3.7,
+          "totalMetres": 14.8,
+          "charge": 0
+        }
+      ],
+      "ruleResults": [
+        {
+          "ruleId": "p27-max-swatches",
+          "code": "MAX_SWATCHES",
+          "label": "Distinct swatches fit in the book",
+          "action": "block",
+          "applies": false,
+          "adjustmentPct": null,
+          "message": "Too many swatches for this book. Choose smaller swatches or a bigger book.",
+          "detail": "10 distinct swatches · 48 fit in the book"
+        },
+        {
+          "ruleId": "p27-swatch-too-big",
+          "code": "SWATCH_TOO_BIG",
+          "label": "The swatch fits on one page",
+          "action": "block",
+          "applies": false,
+          "adjustmentPct": null,
+          "message": "This swatch is bigger than the page.",
+          "detail": "yes"
+        },
+        {
+          "ruleId": "p27-no-swatches",
+          "code": "NO_SWATCHES",
+          "label": "Colours chosen",
+          "action": "block",
+          "applies": false,
+          "adjustmentPct": null,
+          "message": "Choose at least one fabric colour.",
+          "detail": "10 distinct swatches"
+        },
+        {
+          "ruleId": "p27-min-quantity",
+          "code": "MIN_QUANTITY",
+          "label": "Books in the item",
+          "action": "block",
+          "applies": false,
+          "adjustmentPct": null,
+          "message": "The minimum order is 10 books.",
+          "detail": "450 books"
+        },
+        {
+          "ruleId": "p27-small-order",
+          "code": "SMALL_ORDER",
+          "label": "Books in the item",
+          "action": "adjust_price",
+          "applies": false,
+          "adjustmentPct": 10,
+          "message": "Fewer than 50 books: 10% small-order charge added.",
+          "detail": "450 books"
+        },
+        {
+          "ruleId": "p27-delivery-split",
+          "code": "DELIVERY_SPLIT",
+          "label": "Delivery quantities",
+          "action": "block",
+          "applies": false,
+          "adjustmentPct": null,
+          "message": "Delivery quantities must add up to the number of books.",
+          "detail": "450 allocated to deliveries · 450 books"
+        },
+        {
+          "ruleId": "p27-custom-size",
+          "code": "CUSTOM_SIZE_REQUIRED",
+          "label": "Custom book format",
+          "action": "block",
+          "applies": false,
+          "adjustmentPct": null,
+          "message": "Enter the page size for a custom book.",
+          "detail": "page size known"
+        }
+      ],
+      "blockers": [],
+      "warnings": [],
+      "canSend": true
+    },
+    "lockedCustomerName": "Oakline Furniture Ltd"
+  },
+  {
+    "id": "q-2026-0148-r1",
+    "quoteNumber": "PQ-2026-0148",
+    "revision": 1,
+    "customerId": "c-marlow",
+    "endUseId": "eu-curtains",
+    "customerReference": "MI-AW27",
+    "dateCreated": "2026-10-30",
+    "validUntil": "2026-12-02",
+    "dateRequired": "2026-12-11",
+    "notes": "",
+    "bookFormatId": "a4",
+    "quantity": 2000,
+    "swatchShapeId": "rectangle",
+    "swatchWidthMm": 150,
+    "swatchHeightMm": 150,
+    "selectedColourIds": [
+      "c-mar-tl-tl-1",
+      "c-mar-tl-tl-2",
+      "c-mar-tl-tl-3",
+      "c-mar-tl-tl-4",
+      "c-mar-tl-tl-5",
+      "c-mar-tl-tl-6"
+    ],
+    "deliveries": [
+      {
+        "addressId": "c-marlow-addr-marlow",
+        "books": 1200
+      },
+      {
+        "addressId": "c-marlow-addr-york",
+        "books": 800
+      }
+    ],
+    "priceOverrides": {},
+    "overrideLog": [],
+    "status": "accepted",
+    "createdBy": "u-jane",
+    "sentAt": "2026-11-02",
+    "acceptedAt": "2026-11-06",
+    "lockedSnapshot": {
+      "pricedOn": "2026-11-02",
+      "priceListId": "pl-2026",
+      "priceListName": "2026 prices",
+      "setup": 21,
+      "labour": 1540,
+      "machine": 316.67,
+      "materials": 7000,
+      "assembly": 1866.67,
+      "formatCharge": 0,
+      "tooling": 0,
+      "fabricCost": 0,
+      "productionCost": 10744.34,
+      "leadTimeCost": 0,
+      "leadTimeBand": "Standard",
+      "leadTimeSurchargePct": 0,
+      "leadTimeExplanation": "29 working days from 2 Nov 2026, skipping weekends → Standard band, 0%",
+      "ruleAdjustments": 0,
+      "ruleAdjustmentPcts": [],
+      "markupPct": 30,
+      "markupAmount": 3223.3,
+      "priceBeforeShipping": 13967.64,
+      "shippingCost": 1023,
+      "totalExclVat": 14990.64,
+      "perBook": 7.5,
+      "lines": [
+        {
+          "key": "setup",
+          "label": "1. Setup",
+          "computed": 21,
+          "value": 21,
+          "overridden": false
+        },
+        {
+          "key": "labour",
+          "label": "2. Swatch labour",
+          "computed": 1540,
+          "value": 1540,
+          "overridden": false
+        },
+        {
+          "key": "machine",
+          "label": "3. Machine time",
+          "computed": 316.67,
+          "value": 316.67,
+          "overridden": false
+        },
+        {
+          "key": "materials",
+          "label": "4. Book materials",
+          "computed": 7000,
+          "value": 7000,
+          "overridden": false
+        },
+        {
+          "key": "assembly",
+          "label": "5. Assembly",
+          "computed": 1866.67,
+          "value": 1866.67,
+          "overridden": false
+        },
+        {
+          "key": "format",
+          "label": "6. Format charge",
+          "computed": 0,
+          "value": 0,
+          "overridden": false
+        },
+        {
+          "key": "tooling",
+          "label": "7. Shape tooling",
+          "computed": 0,
+          "value": 0,
+          "overridden": false
+        },
+        {
+          "key": "fabric",
+          "label": "8. Fabric",
+          "computed": 0,
+          "value": 0,
+          "overridden": false
+        },
+        {
+          "key": "lead",
+          "label": "Lead time",
+          "computed": 0,
+          "value": 0,
+          "overridden": false
+        },
+        {
+          "key": "rules",
+          "label": "Rule adjustments",
+          "computed": 0,
+          "value": 0,
+          "overridden": false
+        },
+        {
+          "key": "shipping",
+          "label": "Shipping and handling",
+          "computed": 1023,
+          "value": 1023,
+          "overridden": false
+        }
+      ],
+      "overriddenKeys": [],
+      "selectedSwatchCount": 6,
+      "pikeSwatchCount": 0,
+      "bookCapacity": 24,
+      "layoutText": "A4 layout: 1 column × 1 row per page × 24 pages",
+      "activeAddressCount": 2,
+      "deliveredBooks": 2000,
+      "workingDaysCount": 29,
+      "deliveries": [
+        {
+          "addressId": "c-marlow-addr-marlow",
+          "label": "Marlow store",
+          "zoneId": "uk-mainland",
+          "zoneName": "UK mainland",
+          "books": 1200,
+          "shipping": 480,
+          "handling": 127.5,
+          "total": 607.5
+        },
+        {
+          "addressId": "c-marlow-addr-york",
+          "label": "York store",
+          "zoneId": "uk-mainland",
+          "zoneName": "UK mainland",
+          "books": 800,
+          "shipping": 328,
+          "handling": 87.5,
+          "total": 415.5
+        }
+      ],
+      "fabricToSend": [
+        {
+          "fabricId": "c-marlow-fab-thames",
+          "fabricName": "Thames Linen",
+          "fabricTypeName": "Linen",
+          "suppliedBy": "customer",
+          "colours": 6,
+          "metresPerColour": 33.6,
+          "totalMetres": 201.6,
+          "charge": 0
+        }
+      ],
+      "ruleResults": [
+        {
+          "ruleId": "p26-max-swatches",
+          "code": "MAX_SWATCHES",
+          "label": "Distinct swatches fit in the book",
+          "action": "block",
+          "applies": false,
+          "adjustmentPct": null,
+          "message": "Too many swatches for this book. Choose smaller swatches or a bigger book.",
+          "detail": "6 distinct swatches · 24 fit in the book"
+        },
+        {
+          "ruleId": "p26-swatch-too-big",
+          "code": "SWATCH_TOO_BIG",
+          "label": "The swatch fits on one page",
+          "action": "block",
+          "applies": false,
+          "adjustmentPct": null,
+          "message": "This swatch is bigger than the page.",
+          "detail": "yes"
+        },
+        {
+          "ruleId": "p26-no-swatches",
+          "code": "NO_SWATCHES",
+          "label": "Colours chosen",
+          "action": "block",
+          "applies": false,
+          "adjustmentPct": null,
+          "message": "Choose at least one fabric colour.",
+          "detail": "6 distinct swatches"
+        },
+        {
+          "ruleId": "p26-min-quantity",
+          "code": "MIN_QUANTITY",
+          "label": "Books in the item",
+          "action": "block",
+          "applies": false,
+          "adjustmentPct": null,
+          "message": "The minimum order is 10 books.",
+          "detail": "2,000 books"
+        },
+        {
+          "ruleId": "p26-small-order",
+          "code": "SMALL_ORDER",
+          "label": "Books in the item",
+          "action": "adjust_price",
+          "applies": false,
+          "adjustmentPct": 10,
+          "message": "Fewer than 50 books: 10% small-order charge added.",
+          "detail": "2,000 books"
+        },
+        {
+          "ruleId": "p26-delivery-split",
+          "code": "DELIVERY_SPLIT",
+          "label": "Delivery quantities",
+          "action": "block",
+          "applies": false,
+          "adjustmentPct": null,
+          "message": "Delivery quantities must add up to the number of books.",
+          "detail": "2,000 allocated to deliveries · 2,000 books"
+        },
+        {
+          "ruleId": "p26-custom-size",
+          "code": "CUSTOM_SIZE_REQUIRED",
+          "label": "Custom book format",
+          "action": "block",
+          "applies": false,
+          "adjustmentPct": null,
+          "message": "Enter the page size for a custom book.",
+          "detail": "page size known"
+        }
+      ],
+      "blockers": [],
+      "warnings": [],
+      "canSend": true
+    },
+    "lockedCustomerName": "Marlow Interiors"
+  },
+  {
+    "id": "q-2026-0141-r1",
+    "quoteNumber": "PQ-2026-0141",
+    "revision": 1,
+    "customerId": "c-brightwater",
+    "endUseId": "eu-upholstery",
+    "customerReference": "",
+    "dateCreated": "2026-11-18",
+    "validUntil": "2026-12-18",
+    "dateRequired": "2026-11-27",
+    "notes": "",
+    "bookFormatId": "a4",
+    "quantity": 300,
+    "swatchShapeId": "circle",
+    "swatchWidthMm": 100,
+    "swatchHeightMm": 100,
+    "selectedColourIds": [
+      "c-bri-sv-sv-1",
+      "c-bri-sv-sv-2",
+      "c-bri-sv-sv-3"
+    ],
+    "deliveries": [
+      {
+        "addressId": "c-brightwater-addr-cardiff",
+        "books": 300
+      }
+    ],
+    "priceOverrides": {},
+    "overrideLog": [],
+    "status": "declined",
+    "createdBy": "u-jane",
+    "sentAt": "2026-11-18",
+    "lockedSnapshot": {
+      "pricedOn": "2026-11-18",
+      "priceListId": "pl-2026",
+      "priceListName": "2026 prices",
+      "setup": 10.5,
+      "labour": 177.45,
+      "machine": 30.88,
+      "materials": 1050,
+      "assembly": 280,
+      "formatCharge": 0,
+      "tooling": 80,
+      "fabricCost": 0,
+      "productionCost": 1628.83,
+      "leadTimeCost": 325.77,
+      "leadTimeBand": "Rush",
+      "leadTimeSurchargePct": 20,
+      "leadTimeExplanation": "7 working days from 18 Nov 2026, skipping weekends → Rush band, +20%",
+      "ruleAdjustments": 0,
+      "ruleAdjustmentPcts": [],
+      "markupPct": 30,
+      "markupAmount": 586.38,
+      "priceBeforeShipping": 2540.98,
+      "shippingCost": 175.5,
+      "totalExclVat": 2716.48,
+      "perBook": 9.05,
+      "lines": [
+        {
+          "key": "setup",
+          "label": "1. Setup",
+          "computed": 10.5,
+          "value": 10.5,
+          "overridden": false
+        },
+        {
+          "key": "labour",
+          "label": "2. Swatch labour",
+          "computed": 177.45,
+          "value": 177.45,
+          "overridden": false
+        },
+        {
+          "key": "machine",
+          "label": "3. Machine time",
+          "computed": 30.88,
+          "value": 30.88,
+          "overridden": false
+        },
+        {
+          "key": "materials",
+          "label": "4. Book materials",
+          "computed": 1050,
+          "value": 1050,
+          "overridden": false
+        },
+        {
+          "key": "assembly",
+          "label": "5. Assembly",
+          "computed": 280,
+          "value": 280,
+          "overridden": false
+        },
+        {
+          "key": "format",
+          "label": "6. Format charge",
+          "computed": 0,
+          "value": 0,
+          "overridden": false
+        },
+        {
+          "key": "tooling",
+          "label": "7. Shape tooling",
+          "computed": 80,
+          "value": 80,
+          "overridden": false
+        },
+        {
+          "key": "fabric",
+          "label": "8. Fabric",
+          "computed": 0,
+          "value": 0,
+          "overridden": false
+        },
+        {
+          "key": "lead",
+          "label": "Lead time",
+          "computed": 325.77,
+          "value": 325.77,
+          "overridden": false
+        },
+        {
+          "key": "rules",
+          "label": "Rule adjustments",
+          "computed": 0,
+          "value": 0,
+          "overridden": false
+        },
+        {
+          "key": "shipping",
+          "label": "Shipping and handling",
+          "computed": 175.5,
+          "value": 175.5,
+          "overridden": false
+        }
+      ],
+      "overriddenKeys": [],
+      "selectedSwatchCount": 3,
+      "pikeSwatchCount": 0,
+      "bookCapacity": 48,
+      "layoutText": "A4 layout: 1 column × 2 rows per page × 24 pages",
+      "activeAddressCount": 1,
+      "deliveredBooks": 300,
+      "workingDaysCount": 7,
+      "deliveries": [
+        {
+          "addressId": "c-brightwater-addr-cardiff",
+          "label": "Cardiff works",
+          "zoneId": "uk-mainland",
+          "zoneName": "UK mainland",
+          "books": 300,
+          "shipping": 138,
+          "handling": 37.5,
+          "total": 175.5
+        }
+      ],
+      "fabricToSend": [
+        {
+          "fabricId": "c-brightwater-fab-severn",
+          "fabricName": "Severn Velvet",
+          "fabricTypeName": "Velvet",
+          "suppliedBy": "customer",
+          "colours": 3,
+          "metresPerColour": 2.5,
+          "totalMetres": 7.5,
+          "charge": 0
+        }
+      ],
+      "ruleResults": [
+        {
+          "ruleId": "p26-max-swatches",
+          "code": "MAX_SWATCHES",
+          "label": "Distinct swatches fit in the book",
+          "action": "block",
+          "applies": false,
+          "adjustmentPct": null,
+          "message": "Too many swatches for this book. Choose smaller swatches or a bigger book.",
+          "detail": "3 distinct swatches · 48 fit in the book"
+        },
+        {
+          "ruleId": "p26-swatch-too-big",
+          "code": "SWATCH_TOO_BIG",
+          "label": "The swatch fits on one page",
+          "action": "block",
+          "applies": false,
+          "adjustmentPct": null,
+          "message": "This swatch is bigger than the page.",
+          "detail": "yes"
+        },
+        {
+          "ruleId": "p26-no-swatches",
+          "code": "NO_SWATCHES",
+          "label": "Colours chosen",
+          "action": "block",
+          "applies": false,
+          "adjustmentPct": null,
+          "message": "Choose at least one fabric colour.",
+          "detail": "3 distinct swatches"
+        },
+        {
+          "ruleId": "p26-min-quantity",
+          "code": "MIN_QUANTITY",
+          "label": "Books in the item",
+          "action": "block",
+          "applies": false,
+          "adjustmentPct": null,
+          "message": "The minimum order is 10 books.",
+          "detail": "300 books"
+        },
+        {
+          "ruleId": "p26-small-order",
+          "code": "SMALL_ORDER",
+          "label": "Books in the item",
+          "action": "adjust_price",
+          "applies": false,
+          "adjustmentPct": 10,
+          "message": "Fewer than 50 books: 10% small-order charge added.",
+          "detail": "300 books"
+        },
+        {
+          "ruleId": "p26-delivery-split",
+          "code": "DELIVERY_SPLIT",
+          "label": "Delivery quantities",
+          "action": "block",
+          "applies": false,
+          "adjustmentPct": null,
+          "message": "Delivery quantities must add up to the number of books.",
+          "detail": "300 allocated to deliveries · 300 books"
+        },
+        {
+          "ruleId": "p26-custom-size",
+          "code": "CUSTOM_SIZE_REQUIRED",
+          "label": "Custom book format",
+          "action": "block",
+          "applies": false,
+          "adjustmentPct": null,
+          "message": "Enter the page size for a custom book.",
+          "detail": "page size known"
+        }
+      ],
+      "blockers": [],
+      "warnings": [],
+      "canSend": true
+    },
+    "lockedCustomerName": "Brightwater Upholstery"
+  },
+  {
+    "id": "q-2026-0139-r1",
+    "quoteNumber": "PQ-2026-0139",
+    "revision": 1,
+    "customerId": "c-fernhill",
+    "endUseId": "eu-bedding",
+    "customerReference": "FF-Heath",
+    "dateCreated": "2026-10-09",
+    "validUntil": "2026-11-11",
+    "dateRequired": "2026-11-20",
+    "notes": "",
+    "bookFormatId": "a3",
+    "quantity": 800,
+    "swatchShapeId": "rectangle",
+    "swatchWidthMm": 120,
+    "swatchHeightMm": 120,
+    "selectedColourIds": [
+      "c-fer-hc-hc-1",
+      "c-fer-hc-hc-2",
+      "c-fer-hc-hc-3",
+      "c-fer-hc-hc-4",
+      "c-fer-hc-hc-5",
+      "c-fer-hc-hc-6",
+      "c-fer-hc-hc-7",
+      "c-fer-hc-hc-8"
+    ],
+    "deliveries": [
+      {
+        "addressId": "c-fernhill-addr-macclesfield",
+        "books": 500
+      },
+      {
+        "addressId": "c-fernhill-addr-london",
+        "books": 300
+      }
+    ],
+    "priceOverrides": {},
+    "overrideLog": [],
+    "status": "expired",
+    "createdBy": "u-jane",
+    "sentAt": "2026-10-12",
+    "lockedSnapshot": {
+      "pricedOn": "2026-10-12",
+      "priceListId": "pl-2026",
+      "priceListName": "2026 prices",
+      "setup": 28,
+      "labour": 746.67,
+      "machine": 168.89,
+      "materials": 4160,
+      "assembly": 933.33,
+      "formatCharge": 0,
+      "tooling": 0,
+      "fabricCost": 0,
+      "productionCost": 6036.89,
+      "leadTimeCost": 0,
+      "leadTimeBand": "Standard",
+      "leadTimeSurchargePct": 0,
+      "leadTimeExplanation": "29 working days from 12 Oct 2026, skipping weekends → Standard band, 0%",
+      "ruleAdjustments": 0,
+      "ruleAdjustmentPcts": [],
+      "markupPct": 30,
+      "markupAmount": 1811.07,
+      "priceBeforeShipping": 7847.96,
+      "shippingCost": 447,
+      "totalExclVat": 8294.96,
+      "perBook": 10.37,
+      "lines": [
+        {
+          "key": "setup",
+          "label": "1. Setup",
+          "computed": 28,
+          "value": 28,
+          "overridden": false
+        },
+        {
+          "key": "labour",
+          "label": "2. Swatch labour",
+          "computed": 746.67,
+          "value": 746.67,
+          "overridden": false
+        },
+        {
+          "key": "machine",
+          "label": "3. Machine time",
+          "computed": 168.89,
+          "value": 168.89,
+          "overridden": false
+        },
+        {
+          "key": "materials",
+          "label": "4. Book materials",
+          "computed": 4160,
+          "value": 4160,
+          "overridden": false
+        },
+        {
+          "key": "assembly",
+          "label": "5. Assembly",
+          "computed": 933.33,
+          "value": 933.33,
+          "overridden": false
+        },
+        {
+          "key": "format",
+          "label": "6. Format charge",
+          "computed": 0,
+          "value": 0,
+          "overridden": false
+        },
+        {
+          "key": "tooling",
+          "label": "7. Shape tooling",
+          "computed": 0,
+          "value": 0,
+          "overridden": false
+        },
+        {
+          "key": "fabric",
+          "label": "8. Fabric",
+          "computed": 0,
+          "value": 0,
+          "overridden": false
+        },
+        {
+          "key": "lead",
+          "label": "Lead time",
+          "computed": 0,
+          "value": 0,
+          "overridden": false
+        },
+        {
+          "key": "rules",
+          "label": "Rule adjustments",
+          "computed": 0,
+          "value": 0,
+          "overridden": false
+        },
+        {
+          "key": "shipping",
+          "label": "Shipping and handling",
+          "computed": 447,
+          "value": 447,
+          "overridden": false
+        }
+      ],
+      "overriddenKeys": [],
+      "selectedSwatchCount": 8,
+      "pikeSwatchCount": 0,
+      "bookCapacity": 144,
+      "layoutText": "A3 layout: 2 columns × 3 rows per page × 24 pages",
+      "activeAddressCount": 2,
+      "deliveredBooks": 800,
+      "workingDaysCount": 29,
+      "deliveries": [
+        {
+          "addressId": "c-fernhill-addr-macclesfield",
+          "label": "Macclesfield mill",
+          "zoneId": "uk-mainland",
+          "zoneName": "UK mainland",
+          "books": 500,
+          "shipping": 214,
+          "handling": 57.5,
+          "total": 271.5
+        },
+        {
+          "addressId": "c-fernhill-addr-london",
+          "label": "London studio",
+          "zoneId": "uk-mainland",
+          "zoneName": "UK mainland",
+          "books": 300,
+          "shipping": 138,
+          "handling": 37.5,
+          "total": 175.5
+        }
+      ],
+      "fabricToSend": [
+        {
+          "fabricId": "c-fernhill-fab-heath",
+          "fabricName": "Heath Chenille",
+          "fabricTypeName": "Chenille",
+          "suppliedBy": "customer",
+          "colours": 8,
+          "metresPerColour": 9.7,
+          "totalMetres": 77.6,
+          "charge": 0
+        }
+      ],
+      "ruleResults": [
+        {
+          "ruleId": "p26-max-swatches",
+          "code": "MAX_SWATCHES",
+          "label": "Distinct swatches fit in the book",
+          "action": "block",
+          "applies": false,
+          "adjustmentPct": null,
+          "message": "Too many swatches for this book. Choose smaller swatches or a bigger book.",
+          "detail": "8 distinct swatches · 144 fit in the book"
+        },
+        {
+          "ruleId": "p26-swatch-too-big",
+          "code": "SWATCH_TOO_BIG",
+          "label": "The swatch fits on one page",
+          "action": "block",
+          "applies": false,
+          "adjustmentPct": null,
+          "message": "This swatch is bigger than the page.",
+          "detail": "yes"
+        },
+        {
+          "ruleId": "p26-no-swatches",
+          "code": "NO_SWATCHES",
+          "label": "Colours chosen",
+          "action": "block",
+          "applies": false,
+          "adjustmentPct": null,
+          "message": "Choose at least one fabric colour.",
+          "detail": "8 distinct swatches"
+        },
+        {
+          "ruleId": "p26-min-quantity",
+          "code": "MIN_QUANTITY",
+          "label": "Books in the item",
+          "action": "block",
+          "applies": false,
+          "adjustmentPct": null,
+          "message": "The minimum order is 10 books.",
+          "detail": "800 books"
+        },
+        {
+          "ruleId": "p26-small-order",
+          "code": "SMALL_ORDER",
+          "label": "Books in the item",
+          "action": "adjust_price",
+          "applies": false,
+          "adjustmentPct": 10,
+          "message": "Fewer than 50 books: 10% small-order charge added.",
+          "detail": "800 books"
+        },
+        {
+          "ruleId": "p26-delivery-split",
+          "code": "DELIVERY_SPLIT",
+          "label": "Delivery quantities",
+          "action": "block",
+          "applies": false,
+          "adjustmentPct": null,
+          "message": "Delivery quantities must add up to the number of books.",
+          "detail": "800 allocated to deliveries · 800 books"
+        },
+        {
+          "ruleId": "p26-custom-size",
+          "code": "CUSTOM_SIZE_REQUIRED",
+          "label": "Custom book format",
+          "action": "block",
+          "applies": false,
+          "adjustmentPct": null,
+          "message": "Enter the page size for a custom book.",
+          "detail": "page size known"
+        }
+      ],
+      "blockers": [],
+      "warnings": [],
+      "canSend": true
+    },
+    "lockedCustomerName": "Fernhill Fabrics"
+  }
+]

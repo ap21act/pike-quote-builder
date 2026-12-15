@@ -1,0 +1,1441 @@
+<!DOCTYPE html><html lang="en-GB"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Pike Quote Builder — PQ-2027-0001</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Nunito+Sans:wght@600;700;800&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-container": "#00464a",
+            "surface-bright": "#f8f9f9",
+            "on-tertiary": "#ffffff",
+            "primary-fixed": "#b4ecf1",
+            "on-background": "#191c1c",
+            "on-primary-container": "#7cb3b7",
+            "outline-variant": "#bfc8c9",
+            "on-primary": "#ffffff",
+            "inverse-surface": "#2e3131",
+            "on-secondary-fixed": "#081f21",
+            "secondary-container": "#cce4e6",
+            "surface-dim": "#d9dada",
+            "on-primary-fixed": "#002022",
+            "surface-tint": "#2e676b",
+            "on-secondary-fixed-variant": "#354a4c",
+            "error": "#ba1a1a",
+            "secondary-fixed": "#cfe7e9",
+            "surface-container-low": "#f3f4f3",
+            "error-container": "#ffdad6",
+            "on-tertiary-container": "#db9b74",
+            "surface-container-highest": "#e1e3e2",
+            "on-tertiary-fixed": "#321300",
+            "tertiary-fixed": "#ffdbc8",
+            "on-surface": "#191c1c",
+            "surface-variant": "#e1e3e2",
+            "surface-container-high": "#e7e8e8",
+            "secondary": "#4c6264",
+            "on-surface-variant": "#404849",
+            "surface": "#f8f9f9",
+            "tertiary-fixed-dim": "#fbb88f",
+            "inverse-on-surface": "#f0f1f1",
+            "tertiary": "#441e02",
+            "on-error-container": "#93000a",
+            "secondary-fixed-dim": "#b3cbcd",
+            "tertiary-container": "#5f3314",
+            "on-secondary": "#ffffff",
+            "on-primary-fixed-variant": "#104e52",
+            "primary-fixed-dim": "#98d0d4",
+            "inverse-primary": "#98d0d4",
+            "background": "#f8f9f9",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-fixed-variant": "#693b1c",
+            "primary": "#002e31",
+            "outline": "#707979",
+            "on-error": "#ffffff",
+            "surface-container": "#edeeee",
+            "on-secondary-container": "#506669"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Nunito Sans"
+            ],
+            "display": [
+              "Nunito Sans"
+            ],
+            "body": [
+              "Inter"
+            ],
+            "label": [
+              "Inter"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8f9f9;
+      color: #191c1c;
+    }
+    .font-mono-code {
+      font-family: 'Source Code Pro', monospace;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      vertical-align: middle;
+    }
+    .linen-header {
+      background-image: repeating-linear-gradient(
+        0deg,
+        rgba(0, 46, 49, 0.015) 0px,
+        rgba(0, 46, 49, 0.015) 1px,
+        transparent 1px,
+        transparent 3px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        rgba(0, 46, 49, 0.015) 0px,
+        rgba(0, 46, 49, 0.015) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased min-h-screen flex">
+<!-- Left Sidebar Navigation (240px fixed) -->
+<aside class="w-60 shrink-0 bg-surface-container-low border-r border-outline-variant flex flex-col justify-between h-screen sticky top-0 p-4">
+<div>
+<!-- Brand Header -->
+<div class="px-2 pt-1 pb-5">
+<div class="text-xl font-bold font-headline text-primary tracking-tight">Pike Quote Builder</div>
+<div class="text-xs text-on-surface-variant mt-1">Today is 14 Dec 2026</div>
+</div>
+<!-- Primary Navigation -->
+<nav aria-label="Main navigation" class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-secondary-container/60 text-primary font-bold transition-colors duration-150" href="../quotes-list/QuotesList.html">
+<span class="material-symbols-outlined text-[20px]" data-icon="request_quote">request_quote</span>
+<span class="text-sm">Quotes</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="../customers-list/CustomersList.html">
+<span class="material-symbols-outlined text-[20px]" data-icon="group">group</span>
+<span class="text-sm">Customers</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="../products/Products.html">
+<span class="material-symbols-outlined text-[20px]" data-icon="chair">chair</span>
+<span class="text-sm">Products</span>
+</a>
+<!-- Admin Group -->
+<div class="pt-5 pb-1 px-3">
+<span class="text-[11px] font-semibold tracking-wider text-on-surface-variant/80">Admin</span>
+</div>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="../price-lists/PriceLists.html">
+<span class="material-symbols-outlined text-[20px]" data-icon="price_change">price_change</span>
+<span class="text-sm">Price lists</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="../shipping-rates/ShippingRates.html">
+<span class="material-symbols-outlined text-[20px]" data-icon="local_shipping">local_shipping</span>
+<span class="text-sm">Shipping rates</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="../book-formats/BookFormats.html">
+<span class="material-symbols-outlined text-[20px]" data-icon="menu_book">menu_book</span>
+<span class="text-sm">Book formats</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="../swatch-shapes/SwatchShapes.html">
+<span class="material-symbols-outlined text-[20px]" data-icon="shapes">shapes</span>
+<span class="text-sm">Swatch shapes</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="../rules/Rules.html">
+<span class="material-symbols-outlined text-[20px]" data-icon="rule">rule</span>
+<span class="text-sm">Rules</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="../non-working-days/NonWorkingDays.html">
+<span class="material-symbols-outlined text-[20px]" data-icon="event_busy">event_busy</span>
+<span class="text-sm">Non-working days</span>
+</a>
+</nav>
+</div>
+<!-- Signed in user -->
+<div class="pt-4 border-t border-outline-variant/60 px-2">
+<div class="flex items-center gap-3">
+<div aria-label="Jane Smith" class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center text-xs font-bold font-headline shrink-0">
+          JS
+        </div>
+<div class="min-w-0">
+<div class="text-sm font-semibold text-on-surface truncate">Jane Smith</div>
+<div class="text-xs text-on-surface-variant truncate">Designer</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col min-w-0">
+<!-- Top Header Bar (No border-b per Shell Border Ban; uses subtle shadow & linen texture) -->
+<header class="bg-surface linen-header sticky top-0 z-20 px-6 py-3.5 flex justify-between items-center shadow-sm">
+<div class="flex items-center gap-3">
+<h1 class="text-xl font-bold font-headline text-primary tracking-tight font-mono-code">PQ-2027-0001 · Rev 1</h1>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-medium bg-surface-container-high text-on-surface-variant border border-outline-variant/50">
+          Draft
+        </span>
+</div>
+<div class="flex items-center gap-2.5">
+<button class="px-3.5 py-2 rounded-lg text-sm font-medium text-on-surface bg-surface-container-lowest border border-outline-variant hover:bg-surface-container transition-colors duration-150" type="button">
+          Save draft
+        </button>
+<a class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium text-on-surface bg-surface-container-lowest border border-outline-variant hover:bg-surface-container transition-colors duration-150" href="../quote-preview/QuotePreview.html">
+<span class="material-symbols-outlined text-[18px]" data-icon="visibility">visibility</span>
+<span>Preview quote</span>
+</a>
+<button class="px-4 py-2 rounded-lg text-sm font-semibold text-on-primary bg-primary-container hover:bg-primary transition-colors duration-150" type="button">
+          Send quote
+        </button>
+</div>
+</header>
+<!-- Workspace Grid -->
+<main class="flex-1 p-6 max-w-[1440px] w-full mx-auto">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- LEFT COLUMN (approx 2/3 width -> 8 cols) -->
+<div class="lg:col-span-8 space-y-6">
+<!-- Card 1: Customer and job -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6">
+<div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+<h2 class="text-base font-bold font-headline text-on-surface">Customer and job</h2>
+<a class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-primary bg-secondary-container/70 hover:bg-secondary-container transition-colors" href="../customer-detail/CustomerDetail.html">
+<span class="material-symbols-outlined text-[16px]" data-icon="content_copy">content_copy</span>
+<span>Copy from previous order</span>
+</a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block text-xs font-medium text-on-surface-variant mb-1.5" for="customer-switcher">Customer</label>
+<select id="customer-switcher" class="w-full px-3 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant text-sm text-on-surface font-medium focus:outline-none focus:ring-2 focus:ring-primary-container/30 focus:border-primary-container">
+<option selected value="acme">Acme Sofas Ltd (furniture maker)</option>
+<option value="alder">Alder &amp; Loom Ltd (fabric brand)</option>
+<option value="bramwell">Bramwell Interiors (retailer)</option>
+</select>
+<p id="customer-contact-line" class="text-xs text-on-surface-variant mt-1">Contact: David Clarke · <a class="text-primary-container hover:underline" href="../customer-detail/CustomerDetail.html">View library</a></p>
+</div>
+<div>
+<label class="block text-xs font-medium text-on-surface-variant mb-1.5">Product</label>
+<select class="w-full px-3 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container/30 focus:border-primary-container">
+<option selected>Three-piece furniture suite</option>
+<option>Four-piece furniture suite</option>
+<option>Accent chair &amp; footstool</option>
+<option>Curtains &amp; drapery</option>
+<option>Bedding &amp; throws</option>
+<option>Wallcovering</option>
+</select>
+</div>
+<div>
+<label class="block text-xs font-medium text-on-surface-variant mb-1.5">Customer reference</label>
+<input class="w-full px-3 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant text-sm font-mono-code text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container/30 focus:border-primary-container" type="text" value="PO-4471">
+</div>
+<div>
+<label class="block text-xs font-medium text-on-surface-variant mb-1.5">Date required</label>
+<input class="w-full px-3 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container/30 focus:border-primary-container" type="text" value="4 Jan 2027">
+</div>
+<div class="sm:col-span-2">
+<div class="px-3 py-2 rounded-lg bg-[#FEF3DC] border border-[#9A5B00]/25 text-xs text-[#9A5B00] flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] shrink-0 mt-0.5" data-icon="schedule">schedule</span>
+<span>12 working days from today, skipping weekends and the bank holidays on 25 Dec, 28 Dec and 1 Jan → Priority band, +10%</span>
+</div>
+</div>
+<div class="sm:col-span-2">
+<label class="block text-xs font-medium text-on-surface-variant mb-1.5">Notes</label>
+<textarea class="w-full px-3 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container/30 focus:border-primary-container" rows="2">Put swatches in colour-card order; deliver to Inverness first.</textarea>
+</div>
+</div>
+</section>
+<!-- Card 2: Book -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6">
+<h2 class="text-base font-bold font-headline text-on-surface mb-4">Book</h2>
+<div class="grid grid-cols-1 sm:grid-cols-12 gap-5 items-start">
+<div class="sm:col-span-8">
+<label class="block text-xs font-medium text-on-surface-variant mb-1.5">Book format</label>
+<div aria-label="Book format" class="inline-flex p-1 rounded-lg bg-surface-container border border-outline-variant/60" role="group">
+<button class="format-btn px-4 py-1.5 rounded-md text-sm font-semibold bg-primary-container text-on-primary shadow-sm transition-colors" data-format="A4" type="button">A4</button>
+<button class="format-btn px-4 py-1.5 rounded-md text-sm font-medium text-on-surface-variant hover:text-on-surface transition-colors" data-format="A3" type="button">A3</button>
+<button class="format-btn px-4 py-1.5 rounded-md text-sm font-medium text-on-surface-variant hover:text-on-surface transition-colors" data-format="A5" type="button">A5</button>
+<button class="format-btn px-4 py-1.5 rounded-md text-sm font-medium text-on-surface-variant hover:text-on-surface transition-colors" data-format="Custom" type="button">Custom</button>
+</div>
+<p id="book-format-desc" class="text-xs text-on-surface-variant mt-2 tabular-nums">A4 fabric book · 210 × 297 mm · 24 pages</p>
+</div>
+<div class="sm:col-span-4">
+<label class="block text-xs font-medium text-on-surface-variant mb-1.5" for="book-qty-input">Quantity</label>
+<div class="relative">
+<input id="book-qty-input" class="w-full px-3 py-2 pr-14 rounded-lg bg-surface-container-lowest border border-outline-variant text-sm text-on-surface tabular-nums font-medium focus:outline-none focus:ring-2 focus:ring-primary-container/30 focus:border-primary-container" min="1" step="10" type="number" value="1000">
+<span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-on-surface-variant">books</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Card 3: Swatches -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6">
+<h2 class="text-base font-bold font-headline text-on-surface mb-4">Swatches</h2>
+<div class="grid grid-cols-1 sm:grid-cols-12 gap-5 items-start">
+<div class="sm:col-span-7">
+<label class="block text-xs font-medium text-on-surface-variant mb-1.5">Shape</label>
+<div aria-label="Swatch shape" class="inline-flex flex-wrap p-1 rounded-lg bg-surface-container border border-outline-variant/60 gap-1" role="group">
+<button class="shape-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-semibold bg-primary-container text-on-primary shadow-sm" data-shape="Rectangle" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="crop_square">crop_square</span>
+<span>Rectangle</span>
+</button>
+<button class="shape-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium text-on-surface-variant hover:text-on-surface" data-shape="Circle" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="circle">circle</span>
+<span>Circle</span>
+</button>
+<button class="shape-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium text-on-surface-variant hover:text-on-surface" data-shape="Oval" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="oval">fitbit_push_ups</span>
+<span>Oval</span>
+</button>
+<button class="shape-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium text-on-surface-variant hover:text-on-surface" data-shape="Triangle" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="change_history">change_history</span>
+<span>Triangle</span>
+</button>
+</div>
+</div>
+<div class="sm:col-span-5 grid grid-cols-2 gap-3">
+<div>
+<label class="block text-xs font-medium text-on-surface-variant mb-1.5">Width</label>
+<div class="relative">
+<input class="w-full px-3 py-2 pr-10 rounded-lg bg-surface-container-lowest border border-outline-variant text-sm text-on-surface tabular-nums focus:outline-none focus:ring-2 focus:ring-primary-container/30 focus:border-primary-container" type="text" value="150">
+<span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-on-surface-variant">mm</span>
+</div>
+</div>
+<div>
+<label class="block text-xs font-medium text-on-surface-variant mb-1.5">Height</label>
+<div class="relative">
+<input class="w-full px-3 py-2 pr-10 rounded-lg bg-surface-container-lowest border border-outline-variant text-sm text-on-surface tabular-nums focus:outline-none focus:ring-2 focus:ring-primary-container/30 focus:border-primary-container" type="text" value="150">
+<span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-on-surface-variant">mm</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Fit bar -->
+<div class="mt-5 pt-4 border-t border-outline-variant/60">
+<div class="flex justify-between items-center text-xs mb-1.5">
+<span id="fit-bar-label" class="font-semibold text-on-surface tabular-nums">14 of 24 fit</span>
+<span id="fit-bar-layout" class="text-on-surface-variant tabular-nums">A4 layout: 1 column × 1 row per page × 24 pages</span>
+</div>
+<div class="w-full h-2.5 bg-surface-container-high rounded-full overflow-hidden">
+<div id="fit-bar-fill" class="h-full bg-primary-container rounded-full transition-all duration-200" style="width: 58.33%;"></div>
+</div>
+</div>
+</section>
+<!-- Card 4: Fabrics -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6">
+<div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+<div>
+<h2 class="text-base font-bold font-headline text-on-surface">Fabrics</h2>
+<p id="fabrics-customer-subtitle" class="text-xs text-on-surface-variant mt-0.5">Acme Sofas Ltd&#39;s own fabrics only</p>
+</div>
+<button id="open-fabric-modal-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-outline-variant bg-surface-container-lowest text-xs font-medium text-on-surface hover:bg-surface-container transition-colors" type="button">
+<span class="material-symbols-outlined text-base">add</span>
+<span>Add fabric or colour</span>
+</button>
+</div>
+<div id="quote-fabrics-list" class="space-y-5">
+<!-- Group 1: Harlow Velvet -->
+<div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant/70">
+<div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+<div class="text-sm font-semibold text-on-surface">
+                    Harlow Velvet <span class="font-normal text-on-surface-variant">· velvet · supplied by customer</span>
+</div>
+<span class="text-xs font-semibold text-primary-container tabular-nums">8 of 8 selected</span>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-xs text-on-surface">
+<span class="w-3.5 h-3.5 rounded bg-[#1B5E63] border border-black/10 shrink-0"></span>
+<span>Teal <span class="font-mono-code text-on-surface-variant">HV-012</span></span>
+</span>
+<span class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-xs text-on-surface">
+<span class="w-3.5 h-3.5 rounded bg-[#C48B28] border border-black/10 shrink-0"></span>
+<span>Ochre <span class="font-mono-code text-on-surface-variant">HV-015</span></span>
+</span>
+<span class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-xs text-on-surface">
+<span class="w-3.5 h-3.5 rounded bg-[#B86B77] border border-black/10 shrink-0"></span>
+<span>Rose <span class="font-mono-code text-on-surface-variant">HV-018</span></span>
+</span>
+<span class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-xs text-on-surface">
+<span class="w-3.5 h-3.5 rounded bg-[#7A947E] border border-black/10 shrink-0"></span>
+<span>Sage <span class="font-mono-code text-on-surface-variant">HV-021</span></span>
+</span>
+<span class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-xs text-on-surface">
+<span class="w-3.5 h-3.5 rounded bg-[#1E2F4D] border border-black/10 shrink-0"></span>
+<span>Navy <span class="font-mono-code text-on-surface-variant">HV-024</span></span>
+</span>
+<span class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-xs text-on-surface">
+<span class="w-3.5 h-3.5 rounded bg-[#36393A] border border-black/10 shrink-0"></span>
+<span>Charcoal <span class="font-mono-code text-on-surface-variant">HV-027</span></span>
+</span>
+<span class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-xs text-on-surface">
+<span class="w-3.5 h-3.5 rounded bg-[#D4A024] border border-black/10 shrink-0"></span>
+<span>Mustard <span class="font-mono-code text-on-surface-variant">HV-030</span></span>
+</span>
+<span class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-xs text-on-surface">
+<span class="w-3.5 h-3.5 rounded bg-[#EFECE3] border border-black/15 shrink-0"></span>
+<span>Ivory <span class="font-mono-code text-on-surface-variant">HV-033</span></span>
+</span>
+</div>
+</div>
+<!-- Group 2: Brook Chenille -->
+<div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant/70">
+<div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+<div class="text-sm font-semibold text-on-surface">
+                    Brook Chenille <span class="font-normal text-on-surface-variant">· chenille · supplied by customer</span>
+</div>
+<span class="text-xs font-semibold text-primary-container tabular-nums">6 of 6 selected</span>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-xs text-on-surface">
+<span class="w-3.5 h-3.5 rounded bg-[#D8CBB8] border border-black/10 shrink-0"></span>
+<span>Oat <span class="font-mono-code text-on-surface-variant">BC-101</span></span>
+</span>
+<span class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-xs text-on-surface">
+<span class="w-3.5 h-3.5 rounded bg-[#5B6770] border border-black/10 shrink-0"></span>
+<span>Slate <span class="font-mono-code text-on-surface-variant">BC-104</span></span>
+</span>
+<span class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-xs text-on-surface">
+<span class="w-3.5 h-3.5 rounded bg-[#5E6E52] border border-black/10 shrink-0"></span>
+<span>Moss <span class="font-mono-code text-on-surface-variant">BC-107</span></span>
+</span>
+<span class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-xs text-on-surface">
+<span class="w-3.5 h-3.5 rounded bg-[#A96E5B] border border-black/10 shrink-0"></span>
+<span>Clay <span class="font-mono-code text-on-surface-variant">BC-110</span></span>
+</span>
+<span class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-xs text-on-surface">
+<span class="w-3.5 h-3.5 rounded bg-[#232A34] border border-black/10 shrink-0"></span>
+<span>Ink <span class="font-mono-code text-on-surface-variant">BC-113</span></span>
+</span>
+<span class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-xs text-on-surface">
+<span class="w-3.5 h-3.5 rounded bg-[#AFA9A0] border border-black/10 shrink-0"></span>
+<span>Pebble <span class="font-mono-code text-on-surface-variant">BC-116</span></span>
+</span>
+</div>
+</div>
+<!-- Group 3: Marlow Linen -->
+<div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant/70">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<div class="text-sm font-semibold text-on-surface">
+                    Marlow Linen <span class="font-normal text-on-surface-variant">· linen · supplied by Pike (charged per metre)</span>
+</div>
+<span class="text-xs font-medium text-on-surface-variant tabular-nums">0 of 4 selected</span>
+</div>
+</div>
+</div>
+<div id="swatch-total-summary" class="mt-4 pt-3 border-t border-outline-variant/60 text-xs font-medium text-on-surface-variant tabular-nums">
+              14 distinct swatches in each book (click any swatch to toggle)
+            </div>
+</section>
+<!-- Card 5: Deliveries -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6">
+<div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+<div>
+<h2 class="text-base font-bold font-headline text-on-surface">Deliveries</h2>
+<p id="deliveries-profile-subtitle" class="text-xs text-on-surface-variant mt-0.5 tabular-nums">3 of 5 company profile addresses included in this quote · Max allowed: 1,000 books</p>
+</div>
+<div class="relative flex items-center gap-2">
+<button id="scale-deliveries-btn" class="hidden px-2.5 py-1.5 rounded-lg border border-outline-variant bg-surface-container-lowest text-xs font-medium text-on-surface hover:bg-surface-container transition-colors" type="button">Scale to qty</button>
+<div class="relative">
+<button id="add-delivery-address-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-outline-variant bg-surface-container-lowest text-xs font-medium text-on-surface hover:bg-surface-container transition-colors" type="button">
+<span class="material-symbols-outlined text-base">add_location_alt</span>
+<span>Add address</span>
+</button>
+<div id="delivery-address-picker" class="hidden absolute right-0 mt-1.5 w-72 rounded-xl bg-surface-container-lowest border border-outline-variant shadow-lg z-30 p-2 space-y-1">
+<div class="px-2.5 py-1 text-xs font-semibold text-on-surface-variant">Company profile addresses</div>
+<div id="delivery-picker-list" class="space-y-1"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant text-xs font-semibold text-on-surface-variant">
+<th class="pb-2.5 pr-4">Address</th>
+<th class="pb-2.5 px-4">Zone</th>
+<th class="pb-2.5 px-4 text-right">Books (max <span id="deliveries-max-col" class="tabular-nums">1,000</span>)</th>
+<th class="pb-2.5 pl-2 text-right w-10"></th>
+</tr>
+</thead>
+<tbody id="deliveries-tbody" class="divide-y divide-outline-variant/50 text-sm">
+<tr data-addr-id="leeds">
+<td class="py-2 pr-4 font-medium text-on-surface">Leeds showroom</td>
+<td class="py-2 px-4 text-on-surface-variant">UK mainland</td>
+<td class="py-2 px-4 text-right">
+<input aria-label="Books for Leeds showroom" class="delivery-qty-input w-24 px-2.5 py-1 rounded-lg bg-surface-container-lowest border border-outline-variant text-sm text-on-surface text-right tabular-nums font-medium focus:outline-none focus:ring-2 focus:ring-primary-container/30" data-addr-id="leeds" data-zone="mainland" max="1000" min="0" step="10" type="number" value="450">
+</td>
+<td class="py-2 pl-2 text-right">
+<button aria-label="Remove Leeds showroom from quote" class="remove-delivery-btn p-1 rounded text-on-surface-variant hover:text-error transition-colors" type="button">
+<span class="material-symbols-outlined text-base">close</span>
+</button>
+</td>
+</tr>
+<tr data-addr-id="manchester">
+<td class="py-2 pr-4 font-medium text-on-surface">Manchester showroom</td>
+<td class="py-2 px-4 text-on-surface-variant">UK mainland</td>
+<td class="py-2 px-4 text-right">
+<input aria-label="Books for Manchester showroom" class="delivery-qty-input w-24 px-2.5 py-1 rounded-lg bg-surface-container-lowest border border-outline-variant text-sm text-on-surface text-right tabular-nums font-medium focus:outline-none focus:ring-2 focus:ring-primary-container/30" data-addr-id="manchester" data-zone="mainland" max="1000" min="0" step="10" type="number" value="350">
+</td>
+<td class="py-2 pl-2 text-right">
+<button aria-label="Remove Manchester showroom from quote" class="remove-delivery-btn p-1 rounded text-on-surface-variant hover:text-error transition-colors" type="button">
+<span class="material-symbols-outlined text-base">close</span>
+</button>
+</td>
+</tr>
+<tr data-addr-id="inverness">
+<td class="py-2 pr-4 font-medium text-on-surface">Inverness showroom</td>
+<td class="py-2 px-4 text-on-surface-variant">UK remote</td>
+<td class="py-2 px-4 text-right">
+<input aria-label="Books for Inverness showroom" class="delivery-qty-input w-24 px-2.5 py-1 rounded-lg bg-surface-container-lowest border border-outline-variant text-sm text-on-surface text-right tabular-nums font-medium focus:outline-none focus:ring-2 focus:ring-primary-container/30" data-addr-id="inverness" data-zone="remote" max="1000" min="0" step="10" type="number" value="200">
+</td>
+<td class="py-2 pl-2 text-right">
+<button aria-label="Remove Inverness showroom from quote" class="remove-delivery-btn p-1 rounded text-on-surface-variant hover:text-error transition-colors" type="button">
+<span class="material-symbols-outlined text-base">close</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="deliveries-summary-wrap" class="mt-4 pt-3 border-t border-outline-variant/60 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-success">
+<div class="flex items-center gap-2">
+<span id="deliveries-summary-icon" class="material-symbols-outlined text-[18px]" data-icon="check_circle">check_circle</span>
+<span id="deliveries-summary-text" class="tabular-nums">1,000 of 1,000 books allocated (0 remaining)</span>
+</div>
+<span id="deliveries-max-hint" class="text-on-surface-variant font-normal tabular-nums">Max allowed per quote: 1,000</span>
+</div>
+</section>
+</div>
+<!-- RIGHT COLUMN (approx 1/3 width -> 4 cols, sticky) -->
+<aside class="lg:col-span-4 space-y-6 lg:sticky lg:top-20">
+<!-- Price (live) -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<h2 class="text-base font-bold font-headline text-on-surface">Price (live)</h2>
+<span class="w-2 h-2 rounded-full bg-success" title="Live pricing"></span>
+</div>
+<button id="reset-price-overrides-btn" class="hidden text-xs font-semibold text-primary-container hover:text-primary transition-colors" type="button">Reset to auto</button>
+</div>
+<ol class="space-y-1.5 text-sm tabular-nums">
+<li class="flex items-center justify-between gap-2">
+<label class="text-on-surface-variant" for="price-setup">1. Setup</label>
+<div class="relative flex items-center">
+<span class="absolute left-2 text-xs text-on-surface-variant pointer-events-none">£</span>
+<input id="price-setup" data-price-key="setup" class="live-price-input w-28 pl-5 pr-2 py-0.5 rounded border border-transparent hover:border-outline-variant focus:border-primary-container bg-transparent focus:bg-surface-container-lowest text-right text-sm font-medium text-on-surface tabular-nums focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" min="0" step="0.01" type="number" value="52.50">
+</div>
+</li>
+<li class="flex items-center justify-between gap-2">
+<label class="text-on-surface-variant" for="price-labour">2. Swatch labour</label>
+<div class="relative flex items-center">
+<span class="absolute left-2 text-xs text-on-surface-variant pointer-events-none">£</span>
+<input id="price-labour" data-price-key="labour" class="live-price-input w-28 pl-5 pr-2 py-0.5 rounded border border-transparent hover:border-outline-variant focus:border-primary-container bg-transparent focus:bg-surface-container-lowest text-right text-sm font-medium text-on-surface tabular-nums focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" min="0" step="0.01" type="number" value="2050.00">
+</div>
+</li>
+<li class="flex items-center justify-between gap-2">
+<label class="text-on-surface-variant" for="price-machine">3. Machine time</label>
+<div class="relative flex items-center">
+<span class="absolute left-2 text-xs text-on-surface-variant pointer-events-none">£</span>
+<input id="price-machine" data-price-key="machine" class="live-price-input w-28 pl-5 pr-2 py-0.5 rounded border border-transparent hover:border-outline-variant focus:border-primary-container bg-transparent focus:bg-surface-container-lowest text-right text-sm font-medium text-on-surface tabular-nums focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" min="0" step="0.01" type="number" value="388.89">
+</div>
+</li>
+<li class="flex items-center justify-between gap-2">
+<label class="text-on-surface-variant" for="price-materials">4. Book materials</label>
+<div class="relative flex items-center">
+<span class="absolute left-2 text-xs text-on-surface-variant pointer-events-none">£</span>
+<input id="price-materials" data-price-key="materials" class="live-price-input w-28 pl-5 pr-2 py-0.5 rounded border border-transparent hover:border-outline-variant focus:border-primary-container bg-transparent focus:bg-surface-container-lowest text-right text-sm font-medium text-on-surface tabular-nums focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" min="0" step="0.01" type="number" value="3500.00">
+</div>
+</li>
+<li class="flex items-center justify-between gap-2">
+<label class="text-on-surface-variant" for="price-assembly">5. Assembly</label>
+<div class="relative flex items-center">
+<span class="absolute left-2 text-xs text-on-surface-variant pointer-events-none">£</span>
+<input id="price-assembly" data-price-key="assembly" class="live-price-input w-28 pl-5 pr-2 py-0.5 rounded border border-transparent hover:border-outline-variant focus:border-primary-container bg-transparent focus:bg-surface-container-lowest text-right text-sm font-medium text-on-surface tabular-nums focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" min="0" step="0.01" type="number" value="1000.00">
+</div>
+</li>
+<li class="flex items-center justify-between gap-2">
+<label class="text-on-surface-variant" for="price-format">6. Format charge</label>
+<div class="relative flex items-center">
+<span class="absolute left-2 text-xs text-on-surface-variant pointer-events-none">£</span>
+<input id="price-format" data-price-key="format" class="live-price-input w-28 pl-5 pr-2 py-0.5 rounded border border-transparent hover:border-outline-variant focus:border-primary-container bg-transparent focus:bg-surface-container-lowest text-right text-sm font-medium text-on-surface tabular-nums focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" min="0" step="0.01" type="number" value="0.00">
+</div>
+</li>
+<li class="flex items-center justify-between gap-2">
+<label class="text-on-surface-variant" for="price-tooling">7. Shape tooling</label>
+<div class="relative flex items-center">
+<span class="absolute left-2 text-xs text-on-surface-variant pointer-events-none">£</span>
+<input id="price-tooling" data-price-key="tooling" class="live-price-input w-28 pl-5 pr-2 py-0.5 rounded border border-transparent hover:border-outline-variant focus:border-primary-container bg-transparent focus:bg-surface-container-lowest text-right text-sm font-medium text-on-surface tabular-nums focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" min="0" step="0.01" type="number" value="0.00">
+</div>
+</li>
+<li class="flex items-center justify-between gap-2">
+<label class="text-on-surface-variant" for="price-fabric">8. Fabric <span id="price-fabric-note" class="text-xs">(customer supplies)</span></label>
+<div class="relative flex items-center">
+<span class="absolute left-2 text-xs text-on-surface-variant pointer-events-none">£</span>
+<input id="price-fabric" data-price-key="fabric" class="live-price-input w-28 pl-5 pr-2 py-0.5 rounded border border-transparent hover:border-outline-variant focus:border-primary-container bg-transparent focus:bg-surface-container-lowest text-right text-sm font-medium text-on-surface tabular-nums focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" min="0" step="0.01" type="number" value="0.00">
+</div>
+</li>
+</ol>
+<div class="my-4 pt-3 border-t border-outline-variant/60 space-y-1.5 text-sm tabular-nums">
+<div class="flex justify-between font-semibold text-on-surface">
+<span>Production cost</span>
+<span id="price-production">£6,991.39</span>
+</div>
+<div class="flex items-center justify-between gap-2 text-on-surface-variant">
+<label for="price-lead">Lead time: Priority +10%</label>
+<div class="relative flex items-center">
+<span class="absolute left-2 text-xs text-on-surface-variant pointer-events-none">£</span>
+<input id="price-lead" data-price-key="lead" class="live-price-input w-28 pl-5 pr-2 py-0.5 rounded border border-transparent hover:border-outline-variant focus:border-primary-container bg-transparent focus:bg-surface-container-lowest text-right text-sm text-on-surface tabular-nums focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" min="0" step="0.01" type="number" value="699.14">
+</div>
+</div>
+<div class="flex items-center justify-between gap-2 text-on-surface-variant">
+<label for="price-rules">Rule adjustments</label>
+<div class="relative flex items-center">
+<span class="absolute left-2 text-xs text-on-surface-variant pointer-events-none">£</span>
+<input id="price-rules" data-price-key="rules" class="live-price-input w-28 pl-5 pr-2 py-0.5 rounded border border-transparent hover:border-outline-variant focus:border-primary-container bg-transparent focus:bg-surface-container-lowest text-right text-sm text-on-surface tabular-nums focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" min="0" step="0.01" type="number" value="0.00">
+</div>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant">
+<label class="inline-flex items-center gap-1.5" for="quote-markup-input">
+<span>Markup</span>
+<input id="quote-markup-input" class="w-12 px-1.5 py-0.5 rounded border border-outline-variant bg-surface-container-lowest text-xs text-on-surface font-semibold tabular-nums text-right focus:outline-none focus:ring-2 focus:ring-primary-container/30" min="0" step="1" type="number" value="30">
+<span>%</span>
+</label>
+<span id="price-markup" class="text-on-surface">£2,307.16</span>
+</div>
+</div>
+<div class="my-4 pt-3 border-t border-outline-variant/60 space-y-1.5 text-sm tabular-nums">
+<div class="flex justify-between font-semibold text-on-surface">
+<span>Price before shipping</span>
+<span id="price-subtotal">£9,997.69</span>
+</div>
+<div class="flex items-center justify-between gap-2 text-on-surface-variant">
+<label id="price-shipping-label" for="price-shipping">Shipping and handling (3 addresses)</label>
+<div class="relative flex items-center">
+<span class="absolute left-2 text-xs text-on-surface-variant pointer-events-none">£</span>
+<input id="price-shipping" data-price-key="shipping" class="live-price-input w-28 pl-5 pr-2 py-0.5 rounded border border-transparent hover:border-outline-variant focus:border-primary-container bg-transparent focus:bg-surface-container-lowest text-right text-sm text-on-surface tabular-nums focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" min="0" step="0.01" type="number" value="658.00">
+</div>
+</div>
+</div>
+<div class="mt-4 pt-4 border-t border-outline-variant">
+<div class="flex items-baseline justify-between">
+<span class="text-sm font-semibold text-on-surface">Total</span>
+<div class="text-right">
+<div id="price-total" class="text-2xl font-extrabold font-headline text-primary tabular-nums">£10,655.69</div>
+<div class="text-xs text-on-surface-variant">excl. VAT</div>
+</div>
+</div>
+<div id="price-per-book" class="mt-2 text-right text-xs font-medium text-on-surface-variant tabular-nums">
+                £10.66 per book
+              </div>
+</div>
+</section>
+<!-- Rule checks -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6">
+<h2 class="text-base font-bold font-headline text-on-surface mb-3.5">Rule checks</h2>
+<ul class="space-y-2.5 text-xs">
+<li class="flex items-start gap-2">
+<span id="rule-max-icon" class="material-symbols-outlined text-[16px] text-[#1F6B45] shrink-0 mt-0.5" data-icon="check_circle">check_circle</span>
+<div class="flex-1 flex justify-between gap-2">
+<span id="rule-max-text" class="text-on-surface font-medium tabular-nums">Fits: 14 of 24 swatches</span>
+<span class="font-mono-code text-on-surface-variant">MAX_SWATCHES</span>
+</div>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-[#1F6B45] shrink-0 mt-0.5" data-icon="check_circle">check_circle</span>
+<div class="flex-1 flex justify-between gap-2">
+<span class="text-on-surface font-medium">Swatch fits the page</span>
+<span class="font-mono-code text-on-surface-variant">SWATCH_TOO_BIG</span>
+</div>
+</li>
+<li class="flex items-start gap-2">
+<span id="rule-min-icon" class="material-symbols-outlined text-[16px] text-[#1F6B45] shrink-0 mt-0.5" data-icon="check_circle">check_circle</span>
+<div class="flex-1 flex justify-between gap-2">
+<span id="rule-min-text" class="text-on-surface font-medium tabular-nums">At least 10 books</span>
+<span class="font-mono-code text-on-surface-variant">MIN_QUANTITY</span>
+</div>
+</li>
+<li class="flex items-start gap-2">
+<span id="rule-small-icon" class="material-symbols-outlined text-[16px] text-[#1F6B45] shrink-0 mt-0.5" data-icon="check_circle">check_circle</span>
+<div class="flex-1 flex justify-between gap-2">
+<span id="rule-small-text" class="text-on-surface font-medium tabular-nums">Not a small order: 1,000 books</span>
+<span class="font-mono-code text-on-surface-variant">SMALL_ORDER</span>
+</div>
+</li>
+<li class="flex items-start gap-2">
+<span id="rule-split-icon" class="material-symbols-outlined text-[16px] text-[#1F6B45] shrink-0 mt-0.5" data-icon="check_circle">check_circle</span>
+<div class="flex-1 flex justify-between gap-2">
+<span id="rule-split-text" class="text-on-surface font-medium tabular-nums">Deliveries add up: 1,000 of 1,000</span>
+<span class="font-mono-code text-on-surface-variant">DELIVERY_SPLIT</span>
+</div>
+</li>
+</ul>
+</section>
+</aside>
+</div>
+</main>
+<!-- Footer Strip -->
+<footer class="bg-surface border-t border-outline-variant px-6 py-3 flex flex-wrap justify-between items-center gap-4 text-xs text-on-surface-variant">
+<span>Priced with 2027 prices (live since 1 Dec 2026). Costs and rules come from the price list; this screen only reads them.</span>
+<div class="flex items-center gap-4">
+<span>Pike Textiles Ltd</span>
+<a class="hover:text-on-surface transition-colors duration-150" href="#">Price lists</a>
+<a class="hover:text-on-surface transition-colors duration-150" href="#">Rules</a>
+<a class="hover:text-on-surface transition-colors duration-150" href="#">Support</a>
+</div>
+</footer>
+</div>
+<script>
+    (() => {
+      const FORMAT_SPECS = {
+        A4: { desc: 'A4 fabric book · 210 × 297 mm · 24 pages', layout: 'A4 layout: 1 column × 1 row per page × 24 pages', maxSwatches: 24, matPerBook: 3.50, formatCharge: 0 },
+        A3: { desc: 'A3 fabric book · 297 × 420 mm · 32 pages', layout: 'A3 layout: 2 columns × 1 row per page × 16 pages', maxSwatches: 32, matPerBook: 4.60, formatCharge: 75 },
+        A5: { desc: 'A5 fabric book · 148 × 210 mm · 16 pages', layout: 'A5 layout: 1 column × 1 row per page × 16 pages', maxSwatches: 16, matPerBook: 2.80, formatCharge: 0 },
+        Custom: { desc: 'Custom fabric book · 240 × 300 mm · 20 pages', layout: 'Custom layout: 1 column × 1 row per page × 20 pages', maxSwatches: 20, matPerBook: 4.10, formatCharge: 120 }
+      };
+      const SHAPE_TOOLING = { Rectangle: 0, Circle: 45, Oval: 55, Triangle: 45 };
+
+      let currentFormat = 'A4';
+      let currentShape = 'Rectangle';
+
+      const qtyInput = document.getElementById('book-qty-input');
+      const markupInput = document.getElementById('quote-markup-input');
+      const fabricsList = document.getElementById('quote-fabrics-list');
+
+      const fmtMoney = (n) => '£' + n.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+      function bindSwatchChips(container) {
+        container.querySelectorAll('.flex.flex-wrap.gap-2 > span').forEach(chip => {
+          if (chip.dataset.bound) return;
+          chip.dataset.bound = '1';
+          chip.dataset.selected = 'true';
+          chip.classList.add('cursor-pointer', 'select-none', 'transition-opacity');
+          chip.addEventListener('click', () => {
+            const next = chip.dataset.selected !== 'true';
+            chip.dataset.selected = String(next);
+            chip.classList.toggle('opacity-45', !next);
+            chip.classList.toggle('border-dashed', !next);
+            recalculateQuote();
+          });
+        });
+      }
+
+      function setRuleState(iconId, ok, warn = false) {
+        const icon = document.getElementById(iconId);
+        if (!icon) return;
+        icon.textContent = ok ? 'check_circle' : (warn ? 'warning' : 'error');
+        icon.className = `material-symbols-outlined text-[16px] shrink-0 mt-0.5 ${ok ? 'text-success' : (warn ? 'text-warning' : 'text-error')}`;
+      }
+
+      const manualOverrides = {};
+      let currentCustomerKey = 'acme';
+
+      const CUSTOMERS = {
+        acme: {
+          name: 'Acme Sofas Ltd',
+          contact: 'David Clarke',
+          markup: 30,
+          books: 1000,
+          fabrics: [
+            { name: 'Harlow Velvet', meta: 'velvet · supplied by customer', selectedAll: true, colours: [
+              { name: 'Teal', code: 'HV-012', hex: '#1B5E63' }, { name: 'Ochre', code: 'HV-015', hex: '#C48B28' },
+              { name: 'Rose', code: 'HV-018', hex: '#B86B77' }, { name: 'Sage', code: 'HV-021', hex: '#7A947E' },
+              { name: 'Navy', code: 'HV-024', hex: '#1E2F4D' }, { name: 'Charcoal', code: 'HV-027', hex: '#36393A' },
+              { name: 'Mustard', code: 'HV-030', hex: '#D4A024' }, { name: 'Ivory', code: 'HV-033', hex: '#EFECE3' }
+            ]},
+            { name: 'Brook Chenille', meta: 'chenille · supplied by customer', selectedAll: true, colours: [
+              { name: 'Oat', code: 'BC-101', hex: '#D8CBB8' }, { name: 'Slate', code: 'BC-104', hex: '#5B6770' },
+              { name: 'Moss', code: 'BC-107', hex: '#5E6E52' }, { name: 'Clay', code: 'BC-110', hex: '#A96E5B' },
+              { name: 'Ink', code: 'BC-113', hex: '#232A34' }, { name: 'Pebble', code: 'BC-116', hex: '#AFA9A0' }
+            ]},
+            { name: 'Marlow Linen', meta: 'linen · supplied by Pike (charged per metre)', selectedAll: false, colours: [] }
+          ],
+          profileAddresses: [
+            { id: 'leeds', label: 'Leeds showroom', zone: 'UK mainland', zoneKey: 'mainland', defaultBooks: 450 },
+            { id: 'glasgow', label: 'Glasgow showroom', zone: 'UK mainland', zoneKey: 'mainland', defaultBooks: 0 },
+            { id: 'manchester', label: 'Manchester showroom', zone: 'UK mainland', zoneKey: 'mainland', defaultBooks: 350 },
+            { id: 'bristol', label: 'Bristol showroom', zone: 'UK mainland', zoneKey: 'mainland', defaultBooks: 0 },
+            { id: 'inverness', label: 'Inverness showroom', zone: 'UK remote', zoneKey: 'remote', defaultBooks: 200 }
+          ],
+          defaultDeliveryIds: ['leeds', 'manchester', 'inverness']
+        },
+        alder: {
+          name: 'Alder & Loom Ltd',
+          contact: 'Hannah Reid',
+          markup: 25,
+          books: 500,
+          fabrics: [
+            { name: 'Harlow Velvet', meta: 'velvet · supplied by Alder & Loom (own record)', selectedAll: true, colours: [
+              { name: 'Cobalt', code: 'AL-201', hex: '#244A7C' }, { name: 'Terracotta', code: 'AL-202', hex: '#B85D43' },
+              { name: 'Olive', code: 'AL-203', hex: '#5C6B47' }, { name: 'Sand', code: 'AL-204', hex: '#D6C6A8' }
+            ]},
+            { name: 'Cheshire Wool', meta: 'wool · supplied by Pike (charged per metre)', selectedAll: true, colours: [
+              { name: 'Heather', code: 'CW-01', hex: '#7D6B7D' }, { name: 'Flint', code: 'CW-02', hex: '#54585A' },
+              { name: 'Oatmeal', code: 'CW-03', hex: '#DDD6C7' }, { name: 'Pine', code: 'CW-04', hex: '#2F4D3F' }
+            ]}
+          ],
+          profileAddresses: [
+            { id: 'macclesfield', label: 'Macclesfield Mill', zone: 'UK mainland', zoneKey: 'mainland', defaultBooks: 350 },
+            { id: 'london', label: 'London Showroom', zone: 'UK mainland', zoneKey: 'mainland', defaultBooks: 150 },
+            { id: 'bristol-al', label: 'Bristol Depot', zone: 'UK mainland', zoneKey: 'mainland', defaultBooks: 0 },
+            { id: 'cardiff-al', label: 'Cardiff Studio', zone: 'UK mainland', zoneKey: 'mainland', defaultBooks: 0 }
+          ],
+          defaultDeliveryIds: ['macclesfield', 'london']
+        },
+        bramwell: {
+          name: 'Bramwell Interiors',
+          contact: 'Oliver Grant',
+          markup: 35,
+          books: 300,
+          fabrics: [
+            { name: 'Yorkshire Bouclé', meta: 'bouclé · supplied by customer', selectedAll: true, colours: [
+              { name: 'Chalk', code: 'YB-10', hex: '#EAE6DF' }, { name: 'Espresso', code: 'YB-12', hex: '#4B3832' },
+              { name: 'Fern', code: 'YB-14', hex: '#557153' }, { name: 'Amber', code: 'YB-16', hex: '#C68B30' },
+              { name: 'Petrol', code: 'YB-18', hex: '#23535D' }
+            ]},
+            { name: 'Dales Herringbone', meta: 'linen · supplied by customer', selectedAll: true, colours: [
+              { name: 'Ash', code: 'DH-01', hex: '#9A9B96' }, { name: 'Dusk', code: 'DH-02', hex: '#4C5B6E' },
+              { name: 'Russet', code: 'DH-03', hex: '#8F4737' }
+            ]}
+          ],
+          profileAddresses: [
+            { id: 'york', label: 'York Flagship', zone: 'UK mainland', zoneKey: 'mainland', defaultBooks: 200 },
+            { id: 'harrogate', label: 'Harrogate Studio', zone: 'UK mainland', zoneKey: 'mainland', defaultBooks: 100 },
+            { id: 'edinburgh', label: 'Edinburgh Store', zone: 'UK mainland', zoneKey: 'mainland', defaultBooks: 0 },
+            { id: 'leeds-br', label: 'Leeds Warehouse', zone: 'UK mainland', zoneKey: 'mainland', defaultBooks: 0 }
+          ],
+          defaultDeliveryIds: ['york', 'harrogate']
+        }
+      };
+
+      const delivTbody = document.getElementById('deliveries-tbody');
+      const addDelivBtn = document.getElementById('add-delivery-address-btn');
+      const delivPicker = document.getElementById('delivery-address-picker');
+      const delivPickerList = document.getElementById('delivery-picker-list');
+      const scaleDelivBtn = document.getElementById('scale-deliveries-btn');
+      const resetPriceBtn = document.getElementById('reset-price-overrides-btn');
+
+      function getPriceVal(key, autoVal) {
+        if (Object.prototype.hasOwnProperty.call(manualOverrides, key)) {
+          return manualOverrides[key];
+        }
+        const input = document.querySelector(`.live-price-input[data-price-key="${key}"]`);
+        if (input && document.activeElement !== input) {
+          input.value = autoVal.toFixed(2);
+        }
+        return autoVal;
+      }
+
+      function updateOverrideUI() {
+        const hasOverrides = Object.keys(manualOverrides).length > 0;
+        resetPriceBtn.classList.toggle('hidden', !hasOverrides);
+        document.querySelectorAll('.live-price-input').forEach(inp => {
+          const isOverridden = Object.prototype.hasOwnProperty.call(manualOverrides, inp.dataset.priceKey);
+          inp.classList.toggle('border-primary-container/50', isOverridden);
+          inp.classList.toggle('text-primary', isOverridden);
+          inp.classList.toggle('font-semibold', isOverridden);
+          inp.classList.toggle('border-transparent', !isOverridden);
+        });
+      }
+
+      function renderDeliveryPicker() {
+        const cust = CUSTOMERS[currentCustomerKey] || CUSTOMERS.acme;
+        const activeIds = new Set(Array.from(delivTbody.querySelectorAll('tr')).map(r => r.dataset.addrId));
+        delivPickerList.innerHTML = '';
+
+        cust.profileAddresses.forEach(addr => {
+          const isAdded = activeIds.has(addr.id);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.disabled = isAdded;
+          btn.className = `w-full text-left px-2.5 py-2 rounded-lg text-xs flex items-center justify-between gap-2 transition-colors ${isAdded ? 'opacity-50 cursor-default bg-surface-container-low text-on-surface-variant' : 'hover:bg-surface-container text-on-surface'}`;
+          btn.innerHTML = `
+            <div>
+              <div class="font-medium">${addr.label}</div>
+              <div class="text-on-surface-variant">${addr.zone}</div>
+            </div>
+            <span class="text-xs font-semibold ${isAdded ? 'text-on-surface-variant' : 'text-primary'}">${isAdded ? 'Added' : '+ Add'}</span>
+          `;
+          if (!isAdded) {
+            btn.addEventListener('click', () => {
+              const books = Math.max(1, parseInt(qtyInput.value, 10) || 0);
+              const allocated = Array.from(delivTbody.querySelectorAll('.delivery-qty-input'))
+                .reduce((sum, inp) => sum + Math.max(0, parseInt(inp.value, 10) || 0), 0);
+              const remaining = Math.max(0, books - allocated);
+              appendDeliveryRow(addr, remaining);
+              delivPicker.classList.add('hidden');
+              recalculateQuote();
+            });
+          }
+          delivPickerList.appendChild(btn);
+        });
+      }
+
+      function appendDeliveryRow(addr, qty) {
+        const tr = document.createElement('tr');
+        tr.dataset.addrId = addr.id;
+        tr.innerHTML = `
+          <td class="py-2 pr-4 font-medium text-on-surface">${addr.label}</td>
+          <td class="py-2 px-4 text-on-surface-variant">${addr.zone}</td>
+          <td class="py-2 px-4 text-right">
+            <input aria-label="Books for ${addr.label}" class="delivery-qty-input w-24 px-2.5 py-1 rounded-lg bg-surface-container-lowest border border-outline-variant text-sm text-on-surface text-right tabular-nums font-medium focus:outline-none focus:ring-2 focus:ring-primary-container/30" data-addr-id="${addr.id}" data-zone="${addr.zoneKey}" max="${Math.max(1, parseInt(qtyInput.value, 10) || 0)}" min="0" step="10" type="number" value="${qty}">
+          </td>
+          <td class="py-2 pl-2 text-right">
+            <button aria-label="Remove ${addr.label} from quote" class="remove-delivery-btn p-1 rounded text-on-surface-variant hover:text-error transition-colors" type="button">
+              <span class="material-symbols-outlined text-base">close</span>
+            </button>
+          </td>
+        `;
+        const qtyEl = tr.querySelector('.delivery-qty-input');
+        qtyEl.addEventListener('input', () => handleDeliveryInput(qtyEl));
+        tr.querySelector('.remove-delivery-btn').addEventListener('click', () => {
+          tr.remove();
+          recalculateQuote();
+        });
+        delivTbody.appendChild(tr);
+      }
+
+      function handleDeliveryInput(changedInput) {
+        const books = Math.max(1, parseInt(qtyInput.value, 10) || 0);
+        const allInputs = Array.from(delivTbody.querySelectorAll('.delivery-qty-input'));
+        const otherSum = allInputs
+          .filter(inp => inp !== changedInput)
+          .reduce((sum, inp) => sum + Math.max(0, parseInt(inp.value, 10) || 0), 0);
+        const maxForRow = Math.max(0, books - otherSum);
+        let val = Math.max(0, parseInt(changedInput.value, 10) || 0);
+        if (val > maxForRow) {
+          val = maxForRow;
+          changedInput.value = val;
+        }
+        recalculateQuote();
+      }
+
+      addDelivBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        renderDeliveryPicker();
+        delivPicker.classList.toggle('hidden');
+      });
+      document.addEventListener('click', (e) => {
+        if (!delivPicker.classList.contains('hidden') && !delivPicker.contains(e.target) && e.target !== addDelivBtn) {
+          delivPicker.classList.add('hidden');
+        }
+      });
+
+      scaleDelivBtn.addEventListener('click', () => {
+        const books = Math.max(1, parseInt(qtyInput.value, 10) || 0);
+        const inputs = Array.from(delivTbody.querySelectorAll('.delivery-qty-input'));
+        if (!inputs.length) return;
+        const currentSum = inputs.reduce((s, i) => s + Math.max(0, parseInt(i.value, 10) || 0), 0);
+        if (currentSum === 0) {
+          const even = Math.floor(books / inputs.length);
+          let rem = books - even * inputs.length;
+          inputs.forEach((inp, idx) => {
+            inp.value = even + (idx === 0 ? rem : 0);
+          });
+        } else {
+          let running = 0;
+          inputs.forEach((inp, idx) => {
+            if (idx === inputs.length - 1) {
+              inp.value = Math.max(0, books - running);
+            } else {
+              const scaled = Math.round((Math.max(0, parseInt(inp.value, 10) || 0) / currentSum) * books);
+              const clamped = Math.min(scaled, Math.max(0, books - running));
+              inp.value = clamped;
+              running += clamped;
+            }
+          });
+        }
+        recalculateQuote();
+      });
+
+      delivTbody.querySelectorAll('.delivery-qty-input').forEach(inp => {
+        inp.addEventListener('input', () => handleDeliveryInput(inp));
+      });
+      delivTbody.querySelectorAll('.remove-delivery-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          btn.closest('tr').remove();
+          recalculateQuote();
+        });
+      });
+
+      document.querySelectorAll('.live-price-input').forEach(inp => {
+        inp.addEventListener('input', () => {
+          const key = inp.dataset.priceKey;
+          if (!key) return;
+          if (inp.value.trim() === '') {
+            delete manualOverrides[key];
+          } else {
+            manualOverrides[key] = Math.max(0, parseFloat(inp.value) || 0);
+          }
+          updateOverrideUI();
+          recalculateQuote();
+        });
+      });
+
+      resetPriceBtn.addEventListener('click', () => {
+        Object.keys(manualOverrides).forEach(k => delete manualOverrides[k]);
+        updateOverrideUI();
+        recalculateQuote();
+      });
+
+      function recalculateQuote() {
+        const cust = CUSTOMERS[currentCustomerKey] || CUSTOMERS.acme;
+        const spec = FORMAT_SPECS[currentFormat] || FORMAT_SPECS.A4;
+        const books = Math.max(1, parseInt(qtyInput.value, 10) || 0);
+        const markupPct = Math.max(0, parseFloat(markupInput.value) || 0);
+
+        let selectedSwatches = 0;
+        let pikeSwatches = 0;
+
+        Array.from(fabricsList.children).forEach(group => {
+          const chips = Array.from(group.querySelectorAll('.flex.flex-wrap.gap-2 > span'));
+          const selectedInGroup = chips.filter(c => c.dataset.selected !== 'false').length;
+          const totalInGroup = chips.length || 4;
+          selectedSwatches += selectedInGroup;
+
+          const headerText = group.textContent || '';
+          if (headerText.includes('supplied by Pike')) {
+            pikeSwatches += selectedInGroup;
+          }
+
+          const countBadge = group.querySelector('.tabular-nums');
+          if (countBadge) {
+            countBadge.textContent = `${selectedInGroup} of ${totalInGroup} selected`;
+            countBadge.className = selectedInGroup > 0
+              ? 'text-xs font-semibold text-primary-container tabular-nums'
+              : 'text-xs font-medium text-on-surface-variant tabular-nums';
+          }
+        });
+
+        // Fit bar & format descriptions
+        document.getElementById('book-format-desc').textContent = spec.desc;
+        document.getElementById('fit-bar-layout').textContent = spec.layout;
+        document.getElementById('fit-bar-label').textContent = `${selectedSwatches} of ${spec.maxSwatches} fit`;
+        const fitPct = Math.min(100, (selectedSwatches / spec.maxSwatches) * 100);
+        const fitFill = document.getElementById('fit-bar-fill');
+        fitFill.style.width = `${fitPct.toFixed(2)}%`;
+        fitFill.className = `h-full rounded-full transition-all duration-200 ${selectedSwatches > spec.maxSwatches ? 'bg-error' : 'bg-primary-container'}`;
+        document.getElementById('swatch-total-summary').textContent = `${selectedSwatches} distinct swatches in each book (click any swatch to toggle)`;
+
+        // Cost engine with live override support
+        const setup = getPriceVal('setup', 52.50);
+        const labour = getPriceVal('labour', books * selectedSwatches * (2050.00 / 14000));
+        const machine = getPriceVal('machine', books * selectedSwatches * (388.89 / 14000));
+        const materials = getPriceVal('materials', books * spec.matPerBook);
+        const assembly = getPriceVal('assembly', books * 1.00);
+        const formatCharge = getPriceVal('format', spec.formatCharge);
+        const tooling = getPriceVal('tooling', SHAPE_TOOLING[currentShape] || 0);
+        const fabricCost = getPriceVal('fabric', pikeSwatches > 0 ? books * pikeSwatches * 0.24 : 0);
+
+        // Delivery allocations, per-quote address count & max allowed constraints
+        const deliveryInputs = Array.from(delivTbody.querySelectorAll('.delivery-qty-input'));
+        let allocatedBooks = 0;
+        let activeAddresses = 0;
+        let autoShipping = 0;
+        deliveryInputs.forEach(inp => {
+          const qty = Math.max(0, parseInt(inp.value, 10) || 0);
+          allocatedBooks += qty;
+          if (qty > 0) {
+            activeAddresses += 1;
+            const isRemote = inp.dataset.zone === 'remote';
+            autoShipping += (isRemote ? 35.00 : 20.00) + qty * (isRemote ? 0.78 : 0.58);
+          }
+        });
+        deliveryInputs.forEach(inp => {
+          const own = Math.max(0, parseInt(inp.value, 10) || 0);
+          const otherSum = allocatedBooks - own;
+          inp.max = String(Math.max(0, books - otherSum));
+        });
+
+        const shipping = getPriceVal('shipping', autoShipping);
+        const production = setup + labour + machine + materials + assembly + formatCharge + tooling + fabricCost;
+        const leadTime = getPriceVal('lead', production * 0.10);
+        const ruleAdj = getPriceVal('rules', books < 50 ? 25.00 : 0.00);
+        const markup = (production + leadTime + ruleAdj) * (markupPct / 100);
+        const subtotal = production + leadTime + ruleAdj + markup;
+        const total = subtotal + shipping;
+        const perBook = total / books;
+
+        document.getElementById('price-fabric-note').textContent = pikeSwatches > 0 ? '(includes Pike-supplied)' : '(customer supplies)';
+        document.getElementById('price-production').textContent = fmtMoney(production);
+        document.getElementById('price-markup').textContent = fmtMoney(markup);
+        document.getElementById('price-subtotal').textContent = fmtMoney(subtotal);
+        document.getElementById('price-shipping-label').textContent = `Shipping and handling (${activeAddresses} address${activeAddresses === 1 ? '' : 'es'})`;
+        document.getElementById('price-total').textContent = fmtMoney(total);
+        document.getElementById('price-per-book').textContent = `${fmtMoney(perBook)} per book`;
+
+        // Deliveries header & max allowed indicators
+        const totalProfileCount = cust.profileAddresses.length;
+        const quoteAddrCount = deliveryInputs.length;
+        const remaining = books - allocatedBooks;
+        document.getElementById('deliveries-profile-subtitle').textContent =
+          `${quoteAddrCount} of ${totalProfileCount} company profile addresses included in this quote · Max allowed: ${books.toLocaleString('en-GB')} books`;
+        document.getElementById('deliveries-max-col').textContent = books.toLocaleString('en-GB');
+        document.getElementById('deliveries-max-hint').textContent = `Max allowed per quote: ${books.toLocaleString('en-GB')}`;
+        scaleDelivBtn.classList.toggle('hidden', allocatedBooks === books || quoteAddrCount === 0);
+
+        // Rule checks & Deliveries sync
+        const fitsOk = selectedSwatches <= spec.maxSwatches;
+        setRuleState('rule-max-icon', fitsOk);
+        document.getElementById('rule-max-text').textContent = fitsOk
+          ? `Fits: ${selectedSwatches} of ${spec.maxSwatches} swatches`
+          : `Over capacity: ${selectedSwatches} of ${spec.maxSwatches} swatches`;
+
+        const minOk = books >= 10;
+        setRuleState('rule-min-icon', minOk);
+        document.getElementById('rule-min-text').textContent = minOk
+          ? 'At least 10 books'
+          : `Below minimum: ${books} of 10 books`;
+
+        const smallOk = books >= 50;
+        setRuleState('rule-small-icon', smallOk, !smallOk);
+        document.getElementById('rule-small-text').textContent = smallOk
+          ? `Not a small order: ${books.toLocaleString('en-GB')} books`
+          : `Small order surcharge (+£25): ${books} books`;
+
+        const splitOk = allocatedBooks === books;
+        const overAllocated = allocatedBooks > books;
+        setRuleState('rule-split-icon', splitOk, !splitOk && !overAllocated);
+        document.getElementById('rule-split-text').textContent = splitOk
+          ? `Deliveries add up: ${allocatedBooks.toLocaleString('en-GB')} of ${books.toLocaleString('en-GB')}`
+          : (overAllocated
+              ? `Over max allowed: ${allocatedBooks.toLocaleString('en-GB')} vs ${books.toLocaleString('en-GB')} books`
+              : `Deliveries: ${allocatedBooks.toLocaleString('en-GB')} allocated vs ${books.toLocaleString('en-GB')} books`);
+
+        const delivWrap = document.getElementById('deliveries-summary-wrap');
+        const delivIcon = document.getElementById('deliveries-summary-icon');
+        delivWrap.className = `mt-4 pt-3 border-t border-outline-variant/60 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold ${splitOk ? 'text-success' : (overAllocated ? 'text-error' : 'text-warning')}`;
+        delivIcon.textContent = splitOk ? 'check_circle' : (overAllocated ? 'error' : 'warning');
+        document.getElementById('deliveries-summary-text').textContent = overAllocated
+          ? `${allocatedBooks.toLocaleString('en-GB')} of ${books.toLocaleString('en-GB')} books allocated (exceeds max by ${Math.abs(remaining).toLocaleString('en-GB')})`
+          : `${allocatedBooks.toLocaleString('en-GB')} of ${books.toLocaleString('en-GB')} books allocated (${remaining.toLocaleString('en-GB')} remaining)`;
+      }
+
+      document.querySelectorAll('.format-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.format-btn').forEach(b => {
+            b.className = 'format-btn px-4 py-1.5 rounded-md text-sm font-medium text-on-surface-variant hover:text-on-surface transition-colors';
+          });
+          btn.className = 'format-btn px-4 py-1.5 rounded-md text-sm font-semibold bg-primary-container text-on-primary shadow-sm transition-colors';
+          currentFormat = btn.dataset.format || 'A4';
+          recalculateQuote();
+        });
+      });
+
+      document.querySelectorAll('.shape-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.shape-btn').forEach(b => {
+            b.className = 'shape-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium text-on-surface-variant hover:text-on-surface';
+          });
+          btn.className = 'shape-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-semibold bg-primary-container text-on-primary shadow-sm';
+          currentShape = btn.dataset.shape || 'Rectangle';
+          recalculateQuote();
+        });
+      });
+
+      qtyInput.addEventListener('input', recalculateQuote);
+      markupInput.addEventListener('input', recalculateQuote);
+      bindSwatchChips(fabricsList);
+
+      const customerSwitcher = document.getElementById('customer-switcher');
+      customerSwitcher.addEventListener('change', () => {
+        currentCustomerKey = customerSwitcher.value || 'acme';
+        const cust = CUSTOMERS[currentCustomerKey] || CUSTOMERS.acme;
+        document.getElementById('customer-contact-line').innerHTML =
+          `Contact: ${cust.contact} · <a class="text-primary-container hover:underline" href="../customer-detail/CustomerDetail.html">View library</a>`;
+        document.getElementById('fabrics-customer-subtitle').textContent = `${cust.name}\u2019s own fabrics only`;
+        document.getElementById('quote-fabric-modal-title').textContent = `Add fabric or colour to ${cust.name}`;
+
+        qtyInput.value = cust.books;
+        markupInput.value = cust.markup;
+
+        fabricsList.innerHTML = '';
+        const existingSelect = document.getElementById('q-existing-fabric');
+        existingSelect.innerHTML = '';
+
+        cust.fabrics.forEach((f, idx) => {
+          const opt = document.createElement('option');
+          opt.value = String(idx);
+          opt.textContent = f.name;
+          existingSelect.appendChild(opt);
+
+          const group = document.createElement('div');
+          group.className = 'p-4 rounded-xl bg-surface-container-low border border-outline-variant/70';
+          const chipsHtml = f.colours.map(c => `
+            <span class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-xs text-on-surface">
+              <span class="w-3.5 h-3.5 rounded border border-outline-variant shrink-0" style="background-color: ${c.hex};"></span>
+              <span>${c.name} <span class="font-mono-code text-on-surface-variant">${c.code}</span></span>
+            </span>
+          `).join('');
+          const countTotal = f.colours.length || 4;
+          const countSel = f.selectedAll ? f.colours.length : 0;
+
+          group.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2 ${f.colours.length ? 'mb-3' : ''}">
+              <div class="text-sm font-semibold text-on-surface">
+                ${f.name} <span class="font-normal text-on-surface-variant">· ${f.meta}</span>
+              </div>
+              <span class="text-xs font-semibold text-primary-container tabular-nums">${countSel} of ${countTotal} selected</span>
+            </div>
+            ${f.colours.length ? `<div class="flex flex-wrap gap-2">${chipsHtml}</div>` : ''}
+          `;
+          fabricsList.appendChild(group);
+          bindSwatchChips(group);
+        });
+
+        delivTbody.innerHTML = '';
+        cust.defaultDeliveryIds.forEach(addrId => {
+          const addr = cust.profileAddresses.find(a => a.id === addrId);
+          if (addr) appendDeliveryRow(addr, addr.defaultBooks);
+        });
+
+        recalculateQuote();
+      });
+
+      // Modal for adding fabric or colours
+      const modal = document.getElementById('quote-fabric-modal');
+      const openBtn = document.getElementById('open-fabric-modal-btn');
+      const closeBtn = document.getElementById('close-quote-fabric-modal');
+      const cancelBtn = document.getElementById('cancel-quote-fabric-modal');
+      const modeRadios = document.querySelectorAll('input[name="quote-fabric-mode"]');
+      const newFields = document.getElementById('quote-new-fabric-fields');
+      const existingFields = document.getElementById('quote-existing-fabric-fields');
+      const colourRows = document.getElementById('quote-modal-colour-rows');
+      const addRowBtn = document.getElementById('quote-add-colour-row-btn');
+      const form = document.getElementById('quote-fabric-modal-form');
+
+      function addColourRow(name = '', code = '', hex = '#1B5E63') {
+        const row = document.createElement('div');
+        row.className = 'grid grid-cols-12 gap-2 items-center';
+        row.innerHTML = `
+          <div class="col-span-5">
+            <input class="q-colour-name w-full px-3 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container/30" placeholder="Colour name" type="text" value="${name}">
+          </div>
+          <div class="col-span-4">
+            <input class="q-colour-code w-full px-3 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-sm font-mono-code text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container/30" placeholder="Code" type="text" value="${code}">
+          </div>
+          <div class="col-span-2 flex items-center justify-center">
+            <input aria-label="Swatch colour" class="q-colour-hex w-9 h-8 rounded border border-outline-variant cursor-pointer bg-surface-container-lowest p-0.5" type="color" value="${hex}">
+          </div>
+          <div class="col-span-1 flex justify-end">
+            <button aria-label="Remove colour" class="q-remove-row p-1 rounded text-on-surface-variant hover:text-error" type="button">
+              <span class="material-symbols-outlined text-base">delete</span>
+            </button>
+          </div>
+        `;
+        row.querySelector('.q-remove-row').addEventListener('click', () => {
+          if (colourRows.children.length > 1) row.remove();
+        });
+        colourRows.appendChild(row);
+      }
+
+      function openModal() {
+        colourRows.innerHTML = '';
+        addColourRow('', '', '#1B5E63');
+        addColourRow('', '', '#C48B28');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        modal.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        modal.setAttribute('aria-hidden', 'true');
+      }
+
+      modeRadios.forEach(r => {
+        r.addEventListener('change', () => {
+          if (r.value === 'new' && r.checked) {
+            newFields.classList.remove('hidden');
+            existingFields.classList.add('hidden');
+          } else if (r.checked) {
+            newFields.classList.add('hidden');
+            existingFields.classList.remove('hidden');
+          }
+        });
+      });
+
+      openBtn.addEventListener('click', openModal);
+      closeBtn.addEventListener('click', closeModal);
+      cancelBtn.addEventListener('click', closeModal);
+      addRowBtn.addEventListener('click', () => addColourRow());
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal(); });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const mode = document.querySelector('input[name="quote-fabric-mode"]:checked').value;
+        const entries = Array.from(colourRows.children).map(row => ({
+          name: row.querySelector('.q-colour-name').value.trim(),
+          code: row.querySelector('.q-colour-code').value.trim() || 'NEW',
+          hex: row.querySelector('.q-colour-hex').value
+        })).filter(c => c.name.length > 0);
+
+        const chipsHtml = entries.map(c => `
+          <span class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-xs text-on-surface">
+            <span class="w-3.5 h-3.5 rounded border border-outline-variant shrink-0" style="background-color: ${c.hex};"></span>
+            <span>${c.name} <span class="font-mono-code text-on-surface-variant">${c.code}</span></span>
+          </span>
+        `).join('');
+
+        if (mode === 'new') {
+          const fabricName = document.getElementById('q-fabric-name').value.trim() || 'New Fabric';
+          const qTypeSelect = document.getElementById('q-fabric-type');
+          const qCustomWrap = document.getElementById('q-custom-type-wrap');
+          const qCustomInput = document.getElementById('q-custom-type-input');
+          let fabricType = qTypeSelect.value;
+          if (fabricType === '__custom__') {
+            fabricType = qCustomInput.value.trim().toLowerCase() || 'custom weave';
+            if (!Array.from(qTypeSelect.options).some(o => o.value === fabricType)) {
+              const opt = document.createElement('option');
+              opt.value = fabricType;
+              opt.textContent = fabricType.charAt(0).toUpperCase() + fabricType.slice(1);
+              qTypeSelect.insertBefore(opt, qTypeSelect.lastElementChild);
+            }
+            qTypeSelect.value = fabricType;
+            qCustomWrap.classList.add('hidden');
+            qCustomInput.value = '';
+          }
+          const supply = document.getElementById('q-fabric-supply').value === 'pike' ? 'supplied by Pike (charged per metre)' : 'supplied by customer';
+          const block = document.createElement('div');
+          block.className = 'p-4 rounded-xl bg-surface-container-low border border-outline-variant/70';
+          block.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="text-sm font-semibold text-on-surface">
+                ${fabricName} <span class="font-normal text-on-surface-variant">· ${fabricType} · ${supply}</span>
+              </div>
+              <span class="text-xs font-semibold text-primary-container tabular-nums">${entries.length} of ${entries.length} selected</span>
+            </div>
+            <div class="flex flex-wrap gap-2">${chipsHtml}</div>
+          `;
+          fabricsList.appendChild(block);
+          bindSwatchChips(block);
+        } else {
+          const selectedIndex = parseInt(document.getElementById('q-existing-fabric').value, 10) || 0;
+          const targetGroup = fabricsList.children[selectedIndex];
+          if (targetGroup && entries.length) {
+            let chipWrap = targetGroup.querySelector('.flex.flex-wrap.gap-2');
+            if (!chipWrap) {
+              chipWrap = document.createElement('div');
+              chipWrap.className = 'flex flex-wrap gap-2 mt-3';
+              targetGroup.appendChild(chipWrap);
+            }
+            chipWrap.insertAdjacentHTML('beforeend', chipsHtml);
+            bindSwatchChips(targetGroup);
+          }
+        }
+        recalculateQuote();
+        closeModal();
+      });
+
+      const qTypeEl = document.getElementById('q-fabric-type');
+      const qCustomWrapEl = document.getElementById('q-custom-type-wrap');
+      qTypeEl.addEventListener('change', () => {
+        const isCustom = qTypeEl.value === '__custom__';
+        qCustomWrapEl.classList.toggle('hidden', !isCustom);
+        if (isCustom) document.getElementById('q-custom-type-input').focus();
+      });
+    })();
+  </script>
+
+  <!-- Add Fabric or Colour Modal -->
+  <div id="quote-fabric-modal" aria-hidden="true" aria-labelledby="quote-fabric-modal-title" class="fixed inset-0 z-50 hidden items-center justify-center bg-on-surface/40 p-4" role="dialog">
+    <div class="w-full max-w-xl rounded-xl bg-surface-container-lowest border border-outline-variant shadow-xl overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-outline-variant bg-surface-container-low">
+        <div>
+          <h3 id="quote-fabric-modal-title" class="text-base font-bold font-headline text-on-surface">Add fabric or colour to Acme Sofas Ltd</h3>
+          <p class="text-xs text-on-surface-variant mt-0.5">Added to Acme Sofas Ltd&#39;s library and included in this quote.</p>
+        </div>
+        <button id="close-quote-fabric-modal" aria-label="Close modal" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" type="button">
+          <span class="material-symbols-outlined text-lg">close</span>
+        </button>
+      </div>
+
+      <form id="quote-fabric-modal-form" class="p-6 space-y-5 max-h-[75vh] overflow-y-auto">
+        <div class="flex items-center gap-4 text-sm">
+          <label class="inline-flex items-center gap-2 cursor-pointer font-medium text-on-surface">
+            <input checked class="accent-primary-container" name="quote-fabric-mode" type="radio" value="new">
+            <span>New fabric &amp; colours</span>
+          </label>
+          <label class="inline-flex items-center gap-2 cursor-pointer font-medium text-on-surface">
+            <input class="accent-primary-container" name="quote-fabric-mode" type="radio" value="existing">
+            <span>Add colours to existing fabric</span>
+          </label>
+        </div>
+
+        <div id="quote-new-fabric-fields" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-on-surface-variant mb-1.5" for="q-fabric-name">Fabric name</label>
+            <input id="q-fabric-name" class="w-full px-3 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container/30" placeholder="e.g. Clifton Bouclé" type="text">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-on-surface-variant mb-1.5" for="q-fabric-type">Type (customer-specific)</label>
+            <select id="q-fabric-type" class="w-full px-3 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container/30">
+              <option value="velvet">Velvet</option>
+              <option value="chenille">Chenille</option>
+              <option value="linen">Linen</option>
+              <option value="bouclé">Bouclé</option>
+              <option value="__custom__">+ Add custom type...</option>
+            </select>
+            <div id="q-custom-type-wrap" class="hidden mt-2">
+              <input id="q-custom-type-input" class="w-full px-3 py-1.5 rounded-lg bg-surface-container-lowest border border-primary-container text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container/30" placeholder="e.g. Mohair" type="text">
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-on-surface-variant mb-1.5" for="q-fabric-supply">Supplied by</label>
+            <select id="q-fabric-supply" class="w-full px-3 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container/30">
+              <option value="customer">Customer</option>
+              <option value="pike">Pike (per metre)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="quote-existing-fabric-fields" class="hidden">
+          <label class="block text-xs font-medium text-on-surface-variant mb-1.5" for="q-existing-fabric">Select fabric in Acme Sofas Ltd&#39;s library</label>
+          <select id="q-existing-fabric" class="w-full px-3 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container/30">
+            <option value="0">Harlow Velvet</option>
+            <option value="1">Brook Chenille</option>
+            <option value="2">Marlow Linen</option>
+          </select>
+        </div>
+
+        <div class="pt-2 border-t border-outline-variant/60">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-sm font-semibold text-on-surface">Colours</span>
+            <button id="quote-add-colour-row-btn" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-primary bg-secondary-container/70 hover:bg-secondary-container transition-colors" type="button">
+              <span class="material-symbols-outlined text-sm">add</span>
+              <span>Add row</span>
+            </button>
+          </div>
+          <div id="quote-modal-colour-rows" class="space-y-2.5"></div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2.5 pt-4 border-t border-outline-variant/60">
+          <button id="cancel-quote-fabric-modal" class="px-4 py-2 rounded-lg border border-outline-variant bg-surface-container-lowest text-sm font-medium text-on-surface hover:bg-surface-container transition-colors" type="button">Cancel</button>
+          <button class="px-4 py-2 rounded-lg bg-primary-container text-on-primary text-sm font-semibold hover:bg-primary transition-colors shadow-sm" type="submit">Save &amp; add to quote</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</body></html>

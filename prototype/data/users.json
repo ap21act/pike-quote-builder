@@ -1,0 +1,5 @@
+[
+  { "id": "u-jane", "name": "Jane Smith", "role": "designer" },
+  { "id": "u-sam", "name": "Sam Patel", "role": "admin" },
+  { "id": "u-alex", "name": "Alex Morgan", "role": "admin" }
+]

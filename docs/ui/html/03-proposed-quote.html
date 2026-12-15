@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en-GB"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pike Quote Builder — Quotation PQ-2027-0001</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Nunito+Sans:wght@600;700;800&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "outline-variant": "#bfc8c9",
+            "background": "#f8f9f9",
+            "surface-container-high": "#e7e8e8",
+            "secondary-container": "#cce4e6",
+            "surface-container-low": "#f3f4f3",
+            "on-surface": "#191c1c",
+            "on-secondary-container": "#506669",
+            "inverse-on-surface": "#f0f1f1",
+            "on-tertiary-fixed": "#321300",
+            "inverse-primary": "#98d0d4",
+            "secondary-fixed-dim": "#b3cbcd",
+            "surface-variant": "#e1e3e2",
+            "outline": "#707979",
+            "on-error-container": "#93000a",
+            "primary": "#002e31",
+            "surface-dim": "#d9dada",
+            "surface-container-lowest": "#ffffff",
+            "primary-container": "#00464a",
+            "surface-container": "#edeeee",
+            "primary-fixed": "#b4ecf1",
+            "secondary-fixed": "#cfe7e9",
+            "on-primary-container": "#7cb3b7",
+            "on-secondary-fixed-variant": "#354a4c",
+            "on-primary-fixed": "#002022",
+            "error-container": "#ffdad6",
+            "on-tertiary-fixed-variant": "#693b1c",
+            "on-secondary-fixed": "#081f21",
+            "surface-container-highest": "#e1e3e2",
+            "on-tertiary": "#ffffff",
+            "on-surface-variant": "#404849",
+            "on-primary": "#ffffff",
+            "error": "#ba1a1a",
+            "tertiary-container": "#5f3314",
+            "surface-tint": "#2e676b",
+            "on-primary-fixed-variant": "#104e52",
+            "secondary": "#4c6264",
+            "tertiary-fixed": "#ffdbc8",
+            "on-secondary": "#ffffff",
+            "on-tertiary-container": "#db9b74",
+            "on-error": "#ffffff",
+            "primary-fixed-dim": "#98d0d4",
+            "tertiary-fixed-dim": "#fbb88f",
+            "surface": "#f8f9f9",
+            "surface-bright": "#f8f9f9",
+            "on-background": "#191c1c",
+            "inverse-surface": "#2e3131",
+            "tertiary": "#441e02"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Nunito Sans"
+            ],
+            "display": [
+              "Nunito Sans"
+            ],
+            "body": [
+              "Inter"
+            ],
+            "label": [
+              "Inter"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 20px;
+      line-height: 1;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .font-mono-code {
+      font-family: 'Source Code Pro', monospace;
+    }
+    @media print {
+      aside, header.no-print {
+        display: none !important;
+      }
+      main {
+        margin-left: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+      }
+      .a4-sheet {
+        box-shadow: none !important;
+        border: none !important;
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-secondary-container selection:text-on-secondary-fixed">
+<div class="min-h-screen flex">
+<!-- Left Sidebar Navigation (240px fixed) -->
+<aside class="fixed left-0 top-0 h-screen w-60 bg-surface-container-low dark:bg-inverse-surface border-r border-outline-variant dark:border-outline z-30">
+<div class="flex flex-col justify-between h-full p-4 w-60">
+<div class="space-y-6">
+<!-- Brand Title -->
+<div class="px-2 pt-2">
+<span class="text-xl font-bold font-headline text-primary dark:text-inverse-primary tracking-tight">Pike Quote Builder</span>
+</div>
+<!-- Primary Navigation -->
+<nav aria-label="Primary navigation" class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-secondary-container/70 text-primary dark:text-inverse-primary font-bold transition-colors duration-150" data-icon="request_quote" href="#quotes">
+<span class="material-symbols-outlined text-primary">request_quote</span>
+<span class="text-sm">Quotes</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" data-icon="group" href="#customers">
+<span class="material-symbols-outlined">group</span>
+<span class="text-sm font-medium">Customers</span>
+</a>
+<!-- Admin Group -->
+<div class="pt-5 pb-1 px-3">
+<span class="text-xs font-semibold tracking-wider text-on-surface-variant/80">Admin</span>
+</div>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" data-icon="price_change" href="#price-lists">
+<span class="material-symbols-outlined">price_change</span>
+<span class="text-sm font-medium">Price lists</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" data-icon="rule" href="#rules">
+<span class="material-symbols-outlined">rule</span>
+<span class="text-sm font-medium">Rules</span>
+</a>
+</nav>
+</div>
+<!-- Signed in user at bottom -->
+<div class="pt-4 border-t border-outline-variant/60 px-2">
+<div class="flex items-center gap-3">
+<div aria-label="Jane Smith" class="w-9 h-9 rounded-full bg-primary-container text-on-primary flex items-center justify-center text-xs font-bold font-headline shrink-0">
+              JS
+            </div>
+<div class="min-w-0">
+<p class="text-sm font-semibold text-on-surface truncate">Jane Smith</p>
+<p class="text-xs text-on-surface-variant truncate">Designer</p>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-60 flex-1 min-w-0 bg-surface-container flex flex-col">
+<!-- Top Toolbar -->
+<header class="no-print sticky top-0 z-20 bg-surface/95 backdrop-blur-sm border-b border-outline-variant px-8 py-3.5 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<button class="inline-flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-150" data-icon="arrow_back" type="button">
+<span class="material-symbols-outlined">arrow_back</span>
+<span>Back to quote</span>
+</button>
+</div>
+<div class="flex items-center gap-3">
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-outline-variant bg-surface-container-lowest text-sm font-medium text-on-surface hover:bg-surface-container-low transition-colors duration-150" data-icon="download" type="button">
+<span class="material-symbols-outlined">download</span>
+<span>Download PDF</span>
+</button>
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary-container text-on-primary text-sm font-medium hover:bg-primary transition-colors duration-150 shadow-sm" data-icon="print" onclick="window.print()" type="button">
+<span class="material-symbols-outlined">print</span>
+<span>Print</span>
+</button>
+</div>
+</header>
+<!-- Centred A4 Print Preview Canvas -->
+<div class="flex-1 py-8 px-6 md:px-10 flex justify-center items-start overflow-y-auto">
+<article class="a4-sheet w-full max-w-[794px] bg-surface-container-lowest border border-outline-variant shadow-sm rounded-xl p-10 md:p-12 text-on-surface">
+<!-- Document Top Header -->
+<div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 pb-6 border-b border-outline-variant">
+<div>
+<p class="text-sm font-semibold text-primary tracking-wide">Pike Textiles</p>
+<h1 class="text-3xl font-extrabold font-headline text-on-surface mt-1 tracking-tight">Quotation</h1>
+</div>
+<div class="sm:text-right text-xs text-on-surface-variant leading-relaxed">
+<p class="font-medium text-on-surface">
+                Quote <span class="font-mono-code font-semibold">PQ-2027-0001</span> rev 1 · Date 14 Dec 2026 · Valid until 13 Jan 2027 · Prepared by Jane Smith
+              </p>
+</div>
+</div>
+<!-- To & The Job Sections -->
+<div class="grid grid-cols-1 gap-6 py-6 border-b border-outline-variant/70">
+<div>
+<h2 class="text-xs font-bold font-headline text-primary uppercase tracking-wider mb-1.5">To</h2>
+<p class="text-sm text-on-surface leading-relaxed">
+                Acme Sofas Ltd, attn. John Doe, 12 Mill Lane, Unit 4, Peterborough PE1 1AB, United Kingdom. VAT GB123456789. Your reference: PO-4471. End use: Upholstery: three-piece suite.
+              </p>
+</div>
+<div>
+<h2 class="text-xs font-bold font-headline text-primary uppercase tracking-wider mb-1.5">The job</h2>
+<p class="text-sm text-on-surface leading-relaxed">
+                1,000 A4 fabric books, 24 pages each, with 14 swatches per book, 150 × 150 mm rectangles. Harlow Velvet in 8 colours (Teal, Ochre, Rose, Sage, Navy, Charcoal, Mustard, Ivory) and Brook Chenille in 6 colours (Oat, Slate, Moss, Clay, Ink, Pebble). Required by 4 Jan 2027 (Priority, 12 working days).
+              </p>
+</div>
+</div>
+<!-- Price Table -->
+<section class="py-6 border-b border-outline-variant/70">
+<h2 class="text-sm font-bold font-headline text-on-surface mb-3">Price</h2>
+<div class="overflow-x-auto">
+<table class="w-full text-sm border-collapse">
+<thead>
+<tr class="border-b border-outline-variant text-left text-xs font-semibold text-on-surface-variant">
+<th class="py-2 pr-4 font-semibold">Description</th>
+<th class="py-2 pl-4 text-right font-semibold">Amount</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/40 tabular-nums">
+<tr>
+<td class="py-2 pr-4 text-on-surface">1. Setup</td>
+<td class="py-2 pl-4 text-right text-on-surface">£52.50</td>
+</tr>
+<tr>
+<td class="py-2 pr-4 text-on-surface">2. Swatch labour</td>
+<td class="py-2 pl-4 text-right text-on-surface">£2,050.00</td>
+</tr>
+<tr>
+<td class="py-2 pr-4 text-on-surface">3. Machine time</td>
+<td class="py-2 pl-4 text-right text-on-surface">£388.89</td>
+</tr>
+<tr>
+<td class="py-2 pr-4 text-on-surface">4. Book materials</td>
+<td class="py-2 pl-4 text-right text-on-surface">£3,500.00</td>
+</tr>
+<tr>
+<td class="py-2 pr-4 text-on-surface">5. Assembly</td>
+<td class="py-2 pl-4 text-right text-on-surface">£1,000.00</td>
+</tr>
+<tr>
+<td class="py-2 pr-4 text-on-surface">6. Format charge</td>
+<td class="py-2 pl-4 text-right text-on-surface">£0.00</td>
+</tr>
+<tr>
+<td class="py-2 pr-4 text-on-surface">7. Shape tooling</td>
+<td class="py-2 pl-4 text-right text-on-surface">£0.00</td>
+</tr>
+<tr>
+<td class="py-2 pr-4 text-on-surface">8. Fabric</td>
+<td class="py-2 pl-4 text-right text-on-surface">£0.00 (customer supplies)</td>
+</tr>
+<tr class="bg-surface-container-low/70 font-medium">
+<td class="py-2.5 pr-4 text-on-surface">Production cost</td>
+<td class="py-2.5 pl-4 text-right text-on-surface">£6,991.39</td>
+</tr>
+<tr>
+<td class="py-2 pr-4 text-on-surface">Lead time: Priority +10%</td>
+<td class="py-2 pl-4 text-right text-on-surface">£699.14</td>
+</tr>
+<tr>
+<td class="py-2 pr-4 text-on-surface">Markup 30%</td>
+<td class="py-2 pl-4 text-right text-on-surface">£2,307.16</td>
+</tr>
+<tr class="border-t border-outline-variant font-semibold bg-surface-container-low">
+<td class="py-2.5 pr-4 text-on-surface">Price before shipping</td>
+<td class="py-2.5 pl-4 text-right text-on-surface">£9,997.69</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Delivery Schedule Table -->
+<section class="py-6 border-b border-outline-variant/70">
+<h2 class="text-sm font-bold font-headline text-on-surface mb-3">Delivery schedule</h2>
+<div class="overflow-x-auto">
+<table class="w-full text-sm border-collapse">
+<thead>
+<tr class="border-b border-outline-variant text-left text-xs font-semibold text-on-surface-variant">
+<th class="py-2 pr-3 font-semibold">Address</th>
+<th class="py-2 px-3 font-semibold">Zone</th>
+<th class="py-2 px-3 text-right font-semibold">Books</th>
+<th class="py-2 px-3 text-right font-semibold">Shipping</th>
+<th class="py-2 px-3 text-right font-semibold">Handling</th>
+<th class="py-2 pl-3 text-right font-semibold">Total</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/40 tabular-nums">
+<tr>
+<td class="py-2 pr-3 text-on-surface">Leeds showroom</td>
+<td class="py-2 px-3 text-on-surface-variant">UK mainland</td>
+<td class="py-2 px-3 text-right text-on-surface">300</td>
+<td class="py-2 px-3 text-right text-on-surface">£145.00</td>
+<td class="py-2 px-3 text-right text-on-surface">£38.00</td>
+<td class="py-2 pl-3 text-right font-medium text-on-surface">£183.00</td>
+</tr>
+<tr>
+<td class="py-2 pr-3 text-on-surface">Glasgow showroom</td>
+<td class="py-2 px-3 text-on-surface-variant">UK mainland</td>
+<td class="py-2 px-3 text-right text-on-surface">250</td>
+<td class="py-2 px-3 text-right text-on-surface">£125.00</td>
+<td class="py-2 px-3 text-right text-on-surface">£33.00</td>
+<td class="py-2 pl-3 text-right font-medium text-on-surface">£158.00</td>
+</tr>
+<tr>
+<td class="py-2 pr-3 text-on-surface">Manchester showroom</td>
+<td class="py-2 px-3 text-on-surface-variant">UK mainland</td>
+<td class="py-2 px-3 text-right text-on-surface">200</td>
+<td class="py-2 px-3 text-right text-on-surface">£105.00</td>
+<td class="py-2 px-3 text-right text-on-surface">£28.00</td>
+<td class="py-2 pl-3 text-right font-medium text-on-surface">£133.00</td>
+</tr>
+<tr>
+<td class="py-2 pr-3 text-on-surface">Bristol showroom</td>
+<td class="py-2 px-3 text-on-surface-variant">UK mainland</td>
+<td class="py-2 px-3 text-right text-on-surface">150</td>
+<td class="py-2 px-3 text-right text-on-surface">£85.00</td>
+<td class="py-2 px-3 text-right text-on-surface">£23.00</td>
+<td class="py-2 pl-3 text-right font-medium text-on-surface">£108.00</td>
+</tr>
+<tr>
+<td class="py-2 pr-3 text-on-surface">Inverness showroom</td>
+<td class="py-2 px-3 text-on-surface-variant">UK remote</td>
+<td class="py-2 px-3 text-right text-on-surface">100</td>
+<td class="py-2 px-3 text-right text-on-surface">£115.00</td>
+<td class="py-2 px-3 text-right text-on-surface">£18.00</td>
+<td class="py-2 pl-3 text-right font-medium text-on-surface">£133.00</td>
+</tr>
+<tr class="border-t border-outline-variant bg-surface-container-low font-semibold">
+<td class="py-2.5 pr-3 text-on-surface">Total</td>
+<td class="py-2.5 px-3"></td>
+<td class="py-2.5 px-3 text-right text-on-surface">1,000</td>
+<td class="py-2.5 px-3 text-right text-on-surface">£575.00</td>
+<td class="py-2.5 px-3 text-right text-on-surface">£140.00</td>
+<td class="py-2.5 pl-3 text-right text-on-surface">£715.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Highlighted Total Box -->
+<div class="my-6 p-4 rounded-lg bg-secondary-container/50 border border-primary/20 flex items-center justify-between">
+<p class="text-base font-bold font-headline text-primary tabular-nums">
+              Total £10,712.69 excluding VAT · £10.71 per book
+            </p>
+</div>
+<!-- Fabric to Send Table -->
+<section class="py-4 border-b border-outline-variant/70">
+<h2 class="text-sm font-bold font-headline text-on-surface mb-3">Fabric to send</h2>
+<div class="overflow-x-auto">
+<table class="w-full text-sm border-collapse">
+<thead>
+<tr class="border-b border-outline-variant text-left text-xs font-semibold text-on-surface-variant">
+<th class="py-2 pr-4 font-semibold">Fabric</th>
+<th class="py-2 px-4 text-right font-semibold">Colours</th>
+<th class="py-2 px-4 text-right font-semibold">Metres per colour</th>
+<th class="py-2 pl-4 text-right font-semibold">Total</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/40 tabular-nums">
+<tr>
+<td class="py-2 pr-4 text-on-surface">Harlow Velvet</td>
+<td class="py-2 px-4 text-right text-on-surface">8</td>
+<td class="py-2 px-4 text-right text-on-surface">18.5 m</td>
+<td class="py-2 pl-4 text-right font-medium text-on-surface">148.0 m</td>
+</tr>
+<tr>
+<td class="py-2 pr-4 text-on-surface">Brook Chenille</td>
+<td class="py-2 px-4 text-right text-on-surface">6</td>
+<td class="py-2 px-4 text-right text-on-surface">18.5 m</td>
+<td class="py-2 pl-4 text-right font-medium text-on-surface">111.0 m</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="mt-2.5 text-xs text-on-surface-variant">
+              Please send each colour as an uncut length. Metres include 10% for spoilage.
+            </p>
+</section>
+<!-- Notes Section -->
+<section class="py-5 border-b border-outline-variant/70">
+<h2 class="text-sm font-bold font-headline text-on-surface mb-1.5">Notes</h2>
+<p class="text-sm text-on-surface">
+              Put swatches in colour-card order; deliver to Inverness first.
+            </p>
+</section>
+<!-- Document Footer -->
+<footer class="pt-5 text-xs text-on-surface-variant">
+<p>Prices exclude VAT. Payment within 30 days. Priced with 2027 prices. This quote is valid until 13 Jan 2027.</p>
+</footer>
+</article>
+</div>
+</main>
+</div>
+</body></html>

@@ -1,0 +1,572 @@
+// Pike Textiles quote prototype: data model.
+// Paste into https://dbdiagram.io to view and export. Hover a column to see its example value.
+//
+// Four groups:
+//   1. People and customers: who uses the system, who we quote for, where books go, their own fabrics.
+//   2. Catalogue: what exists (fabric types, book formats, swatch shapes, shipping zones, end uses,
+//      non-working days), plus settings that are not prices.
+//   3. Price list: what things cost and the rules, versioned. A new price list never changes old quotes.
+//   4. Quotes: a quote has items (a book format, a swatch shape and size, a quantity); each item has
+//      swatches (which fabric colours go in it) and deliveries (how many books go to which address).
+//      A draft quote can also have prices changed by hand, and keeps a log of every change.
+//
+// Principles:
+//   - Catalogue rows are archived (is_active = false), never deleted, so old quotes still make sense.
+//   - A live price list is read-only; a change means a new list. A quote uses the live list valid on
+//     the day it is priced (today for a draft) and keeps it once sent.
+//   - Rules can warn, block or adjust the price. Each rule compares one measure (such as books or
+//     distinct swatches) with a number or with another measure, so a new rule is a new row, not
+//     new code. Price adjustments multiply (open question for Pike).
+//   - Rules and one-off charges (format, tooling) apply per quote item.
+//   - How many swatches fit in a book is calculated from the page layout and the swatch size.
+//   - The engine writes lead_time_band_id, total_price and price_breakdown; nobody types them in.
+//     On a draft, a person can type over a price line instead. Every change is logged with who
+//     made it and when (quote_price_overrides, quote_override_log).
+//   - Sent quotes are locked; a change creates a new revision.
+//   - The customer supplies the fabric by default, as Pike's terms say; if Pike supplies it, the
+//     quote charges for it by the metre. Each customer's fabrics and colours are theirs alone, even
+//     when another customer has one with the same name. A quote only uses its own customer's
+//     fabrics and delivery addresses (checked on screen and by the engine).
+//   - The margin the brief asks for is a markup on cost (30% markup = 23% margin), added to the
+//     base price only. Shipping and handling are added at cost (the brief can be read both ways:
+//     open question for Pike).
+//   - Deliveries to the same address across a quote's items are charged once (assumption: the brief
+//     doesn't say how Pike ships). UK deliveries only for now.
+// The pricing formula is in docs/pricing-model.md.
+// The prototype (prototype/) keeps this same data in JSON files in prototype/data/ instead of a
+// database, and builds one item per quote.
+// All example names, emails, phone numbers and addresses are made up.
+
+Project pike_cpq {
+  database_type: 'PostgreSQL'
+  Note: 'Configure-Price-Quote for Pike Textiles sampling products'
+}
+
+// ======================= 1. People and customers =======================
+
+Enum user_role {
+  designer [note: 'creates and sends quotes']
+  admin [note: 'also edits and approves price lists and rules']
+  viewer [note: 'read-only']
+}
+
+Table users {
+  id integer [pk, increment]
+  full_name varchar [not null, note: 'e.g. Jane Smith']
+  email varchar [not null, unique, note: 'e.g. jane.smith@example.com']
+  role user_role [not null, default: 'designer', note: 'e.g. designer; permissions come from the role']
+  is_active boolean [not null, default: true, note: 'e.g. true']
+  created_at timestamp [not null, default: `now()`, note: 'e.g. 2026-12-12 09:00']
+  last_login_at timestamp [note: 'e.g. 2026-12-14 08:45']
+}
+
+Enum customer_type {
+  fabric_brand
+  furniture_maker
+  retailer
+  other
+}
+
+Table customers {
+  id integer [pk, increment]
+  company_name varchar [not null, note: 'e.g. Acme Sofas Ltd']
+  customer_type customer_type [not null, note: 'e.g. furniture_maker']
+  contact_name varchar [not null, note: 'e.g. John Doe']
+  email varchar [not null, note: 'e.g. john.doe@example.com']
+  phone varchar [note: 'e.g. 07700 900123']
+  billing_address_line1 varchar [not null, note: 'e.g. 12 Mill Lane; one billing address per customer']
+  billing_address_line2 varchar [note: 'e.g. Unit 4']
+  billing_city varchar [not null, note: 'e.g. Peterborough']
+  billing_postcode varchar [not null, note: 'e.g. PE1 1AB']
+  billing_country varchar [not null, default: 'United Kingdom', note: 'e.g. United Kingdom']
+  vat_number varchar [note: 'e.g. GB123456789']
+  payment_terms_days integer [not null, default: 30, note: 'e.g. 30 = pays within 30 days']
+  notes text [note: 'e.g. Deliveries before 10am only']
+  is_active boolean [not null, default: true, note: 'e.g. true; archive instead of delete']
+  created_at timestamp [not null, default: `now()`, note: 'e.g. 2026-12-12 09:30']
+}
+
+Table delivery_addresses {
+  id integer [pk, increment]
+  customer_id integer [not null, note: 'e.g. 1 (Acme Sofas Ltd); a customer can have many']
+  label varchar [not null, note: 'e.g. Leeds showroom (others: Glasgow, Manchester, Bristol, Inverness showrooms)']
+  address_line1 varchar [not null, note: 'e.g. 5 Canal Street']
+  address_line2 varchar [note: 'e.g. Unit 2']
+  city varchar [not null, note: 'e.g. Leeds']
+  postcode varchar [not null, note: 'e.g. LS1 4AB']
+  country varchar [not null, default: 'United Kingdom', note: 'e.g. United Kingdom; UK only for now']
+  shipping_zone_id integer [not null, note: 'e.g. 1 (UK mainland); Inverness (IV) would be 2 (UK remote). Suggested from the postcode area (shipping_zones.postcode_areas) when the address is entered, and can be changed']
+  is_default boolean [not null, default: false, note: 'e.g. true for the usual delivery address']
+  is_active boolean [not null, default: true, note: 'e.g. true; archive instead of delete']
+}
+
+Enum fabric_supplier {
+  customer [note: 'the default, as the Pike terms say; no fabric charge']
+  pike [note: 'Pike buys the fabric and the quote charges for it by the metre']
+}
+
+Table materials {
+  id integer [pk, increment]
+  customer_id integer [not null, note: 'e.g. 1 (Acme Sofas Ltd); the customer owns and supplies this fabric, and only their quotes can use it']
+  fabric_type_id integer [not null, note: 'e.g. 1 (velvet)']
+  name varchar [not null, note: 'e.g. Harlow Velvet (another: Brook Chenille). Unique per customer only: if two customers each have a Harlow Velvet, they are two separate rows, never shared']
+  roll_width_cm integer [not null, note: 'e.g. 140; needed to work out the metres of fabric needed']
+  supplied_by fabric_supplier [not null, default: 'customer', note: 'e.g. customer. If pike, the quote charges the metres needed at the fabric type price_per_metre']
+  is_active boolean [not null, default: true, note: 'e.g. true']
+
+  indexes {
+    (customer_id, name) [unique]
+  }
+}
+
+Table material_colours {
+  id integer [pk, increment]
+  material_id integer [not null, note: 'e.g. 1 (Harlow Velvet); so each colour belongs to one customer, through its material']
+  colour_name varchar [not null, note: 'e.g. Teal (Harlow Velvet has 8 colours: Teal, Ochre, Rose...)']
+  colour_code varchar [note: 'e.g. HV-012, the customer code']
+  display_hex varchar [note: 'e.g. #1f6f6b; only for the colour chip on screen, no effect on the price']
+  is_active boolean [not null, default: true, note: 'e.g. true']
+
+  indexes {
+    (material_id, colour_name) [unique]
+  }
+
+  Note: '''
+  OPEN QUESTION FOR PIKE: does a colour change the cost? Some colours may need extra care,
+  e.g. white or pale fabric marks easily, dark velvet shows crush marks.
+  Assumption for now: no. Cost depends on the fabric type only; every colour of a material costs the same.
+  If yes: add a care level here (normal or extra_care, describing the colour) and an
+  extra-care factor in the price list (e.g. 1.15), applied only to swatches of those colours.
+  '''
+}
+
+// ======================= 2. Catalogue: what exists =======================
+
+Table fabric_types {
+  id integer [pk, increment]
+  name varchar [not null, unique, note: 'e.g. velvet (others: chenille, faux leather, linen). A kind of fabric, shared by all customers because costs are set per fabric type. The fabrics each customer owns are in materials']
+  is_active boolean [not null, default: true, note: 'e.g. true']
+}
+
+Enum product_type {
+  fabric_book
+  wallpaper_book
+  blind_binder
+  hanger
+  ring_set
+  cuttings
+  hanging_length
+}
+
+Table product_formats {
+  id integer [pk, increment]
+  product_type product_type [not null, note: 'e.g. fabric_book; only fabric books are built in the prototype']
+  code varchar [not null, unique, note: 'e.g. A4 (others: A3, A5, Custom); the short name on screen']
+  name varchar [not null, unique, note: 'e.g. A4 fabric book (others: A3, A5, Custom fabric book)']
+  is_custom boolean [not null, default: false, note: 'e.g. false; true means the page size is entered on the quote item']
+  page_width_mm integer [note: 'e.g. 210; empty for custom']
+  page_height_mm integer [note: 'e.g. 297; empty for custom']
+  margin_top_mm integer [not null, note: 'e.g. 15']
+  margin_bottom_mm integer [not null, note: 'e.g. 15']
+  margin_left_mm integer [not null, note: 'e.g. 25; wider on the binding side']
+  margin_right_mm integer [not null, note: 'e.g. 10']
+  row_gap_mm integer [not null, note: 'e.g. 10 between rows of swatches']
+  column_gap_mm integer [not null, note: 'e.g. 10 between columns of swatches']
+  pages integer [not null, note: 'e.g. 24. Swatches that fit = columns x rows per page x pages, worked out from the swatch size (see pricing-model.md)']
+  is_active boolean [not null, default: true, note: 'e.g. true']
+
+  Note: '''
+  KNOWN LIMIT: the page layout is catalogue data, not versioned with the price list.
+  Editing it changes the swatch limit (MAX_SWATCHES) for every open draft at once.
+  Sent quotes are safe because they keep their saved price_breakdown.
+  Accepted for now because layouts rarely change.
+  '''
+}
+
+Table swatch_shapes {
+  id integer [pk, increment]
+  name varchar [not null, unique, note: 'e.g. rectangle (others: circle, oval, triangle). Any shape is fitted by its bounding box: width x height']
+  is_active boolean [not null, default: true, note: 'e.g. true']
+}
+
+Table shipping_zones {
+  id integer [pk, increment]
+  code varchar [not null, unique, note: 'e.g. UK_MAINLAND (other: UK_REMOTE). UK only for now']
+  name varchar [not null, note: 'e.g. UK mainland']
+  postcode_areas "text[]" [not null, default: '{}', note: 'e.g. {} for UK mainland; {IV, HS, KW, ZE, BT, IM, GY, JE} for UK remote. The letters at the start of a postcode, used to suggest the zone for a new delivery address']
+  is_default boolean [not null, default: false, note: 'e.g. true for UK mainland: suggested when no zone lists the postcode area. One zone only']
+  is_active boolean [not null, default: true, note: 'e.g. true']
+}
+
+Table end_uses {
+  id integer [pk, increment]
+  name varchar [not null, unique, note: 'e.g. Upholstery: three-piece suite (others: Curtains, Bedding, Wallcovering)']
+  is_active boolean [not null, default: true, note: 'e.g. true']
+}
+
+Enum non_working_reason {
+  bank_holiday [note: 'loaded from the GOV.UK bank holiday list']
+  shutdown [note: 'added by an admin, e.g. the factory closes between Christmas and New Year']
+}
+
+Table non_working_days {
+  id integer [pk, increment]
+  day date [not null, unique, note: 'e.g. 2026-12-28. Weekends are always skipped, so only weekdays are listed']
+  reason non_working_reason [not null, note: 'e.g. bank_holiday']
+  description varchar [note: 'e.g. Boxing Day (substitute day)']
+}
+
+Table settings {
+  code varchar [pk, note: 'e.g. quote_validity_days']
+  value varchar [not null, note: 'e.g. 30']
+
+  Note: '''
+  Settings that are not prices, so they are not versioned with the price list.
+  For now only quote_validity_days: how many days a sent quote stays valid.
+  '''
+}
+
+// ======================= 3. Price list: what it costs, and the rules =======================
+
+Enum price_list_status {
+  draft [note: 'being edited; never used for pricing']
+  live [note: 'approved and read-only; applies from valid_from until the next live list starts']
+  retired [note: 'no longer used for new quotes; kept so old quotes can still be explained']
+}
+
+Table price_lists {
+  id integer [pk, increment]
+  name varchar [not null, note: 'e.g. 2027 prices']
+  valid_from date [not null, note: 'e.g. 2026-12-01, so the example quote sent on 14 Dec 2026 uses it; applies until the next live list starts']
+  status price_list_status [not null, default: 'draft', note: 'e.g. live. A draft goes live only when another admin approves it, every cost below is filled in and valid_from is not in the past. A live list is read-only: a change means a new list. A live list whose valid_from is still to come is shown as Scheduled']
+  created_by integer [not null, note: 'e.g. 2 (Sam Patel, admin)']
+  approved_by integer [note: 'e.g. 3 (Alex Morgan, admin); never the admin in created_by. Empty while draft']
+  approved_at timestamp [note: 'e.g. 2026-12-01 16:00']
+  notes text [note: 'e.g. Draft: labour and machine rates up 50p an hour']
+}
+
+Table fabric_type_costs {
+  id integer [pk, increment]
+  price_list_id integer [not null, note: 'e.g. 1 (2027 prices)']
+  fabric_type_id integer [not null, note: 'e.g. 1 (velvet)']
+  handling_factor decimal(4,2) [not null, note: 'e.g. 1.30 = velvet takes 30% longer to cut and finish']
+  waste_pct decimal(5,2) [not null, note: 'e.g. 10; extra fabric needed for spoilage']
+  price_per_metre decimal(10,2) [note: 'e.g. 18.00 for velvet. Charged only for fabric Pike supplies (materials.supplied_by = pike). Empty if Pike never supplies this type; a quote that needs it then stops with a clear message']
+
+  indexes {
+    (price_list_id, fabric_type_id) [unique]
+  }
+}
+
+Table product_format_costs {
+  id integer [pk, increment]
+  price_list_id integer [not null, note: 'e.g. 1 (2027 prices)']
+  product_format_id integer [not null, note: 'e.g. 1 (A4 fabric book)']
+  unit_cost decimal(10,2) [not null, note: 'e.g. 3.50; cover, boards, binding, labels for one book']
+  assembly_minutes decimal(6,2) [not null, note: 'e.g. 4 per book']
+  setup_charge decimal(10,2) [not null, default: 0, note: 'e.g. 0 for A4; 150.00 once per quote item for a custom size']
+
+  indexes {
+    (price_list_id, product_format_id) [unique]
+  }
+}
+
+Table swatch_shape_costs {
+  id integer [pk, increment]
+  price_list_id integer [not null, note: 'e.g. 1 (2027 prices)']
+  swatch_shape_id integer [not null, note: 'e.g. 1 (rectangle)']
+  time_factor decimal(4,2) [not null, note: 'e.g. 1.00 rectangle; 1.30 circle (slower to cut)']
+  extra_waste_pct decimal(5,2) [not null, note: 'e.g. 0 for every shape for now. Only for fabric lost outside the bounding box, such as space a cutting die needs between pieces. Not for the corners of a circle: the fabric sum already counts the whole box']
+  tooling_charge decimal(10,2) [not null, default: 0, note: 'e.g. 0 rectangle; 80.00 once per quote item for a circle cutting die']
+
+  indexes {
+    (price_list_id, swatch_shape_id) [unique]
+  }
+}
+
+Table rates {
+  id integer [pk, increment]
+  price_list_id integer [not null, note: 'e.g. 1 (2027 prices)']
+  code varchar [not null, note: 'e.g. labour_per_hour (others: machine_per_hour, setup_minutes_per_colour, labour_seconds_per_swatch, machine_seconds_per_swatch, markup_pct, handling_per_delivery, handling_per_unit). markup_pct is the margin the brief asks for, added as a markup on cost: 30% markup = 23% margin']
+  value decimal(10,2) [not null, note: 'e.g. 15.00']
+  unit varchar [not null, note: 'e.g. GBP per hour (others: minutes, seconds, percent, GBP)']
+
+  indexes {
+    (price_list_id, code) [unique]
+  }
+}
+
+Table shipping_rates {
+  id integer [pk, increment]
+  price_list_id integer [not null, note: 'e.g. 1 (2027 prices)']
+  shipping_zone_id integer [not null, note: 'e.g. 1 (UK mainland)']
+  charge_per_delivery decimal(10,2) [not null, note: 'e.g. 25.00 mainland, 45.00 remote, once for each address a quote delivers to, even when several items go there']
+  charge_per_unit decimal(10,2) [not null, note: 'e.g. 0.40 mainland, 0.70 remote, for each book in that delivery']
+
+  indexes {
+    (price_list_id, shipping_zone_id) [unique]
+  }
+}
+
+Table lead_time_bands {
+  id integer [pk, increment]
+  price_list_id integer [not null, note: 'e.g. 1 (2027 prices)']
+  name varchar [not null, note: 'e.g. Priority (others: Standard, Rush, Express)']
+  min_working_days integer [not null, note: 'e.g. 10. Bands: Standard 15+, Priority 10+, Rush 5+, Express 3+. The engine picks the band with the highest minimum the job meets; under 3 days nothing matches, so it cannot be quoted']
+  surcharge_pct decimal(5,2) [not null, note: 'e.g. 10 (Standard 0, Priority 10, Rush 20, Express 35)']
+
+  indexes {
+    (price_list_id, min_working_days) [unique]
+  }
+}
+
+Enum rule_action {
+  warn [note: 'show a warning, allow the quote']
+  block [note: 'stop the quote until fixed']
+  adjust_price [note: 'change the price by adjustment_pct']
+}
+
+Enum rule_measure {
+  books [note: 'books in the quote item']
+  distinct_swatches [note: 'different fabric colours in the item']
+  book_capacity [note: 'swatches that fit in the book, worked out from the page layout and the swatch size']
+  swatch_fits_page [note: '1 if one swatch fits on a page, 0 if not']
+  delivered_books [note: 'books given a delivery address']
+  custom_size_missing [note: '1 if a custom book has no page size yet, 0 if not']
+  working_days [note: 'working days from the pricing date to the date required']
+  pike_supplied_colours [note: 'colours whose fabric Pike supplies']
+}
+
+Enum rule_operator {
+  lt [note: 'less than']
+  lte [note: 'less than or equal to']
+  gt [note: 'more than']
+  gte [note: 'more than or equal to']
+  eq [note: 'equal to']
+  neq [note: 'not equal to']
+}
+
+Table rules {
+  id integer [pk, increment]
+  price_list_id integer [not null, note: 'e.g. 1 (2027 prices)']
+  code varchar [not null, note: 'e.g. SMALL_ORDER (others: MAX_SWATCHES, SWATCH_TOO_BIG, NO_SWATCHES, MIN_QUANTITY, DELIVERY_SPLIT, CUSTOM_SIZE_REQUIRED). Every rule is checked per quote item']
+  label varchar [not null, note: 'e.g. Books in the item; what the rule checks, shown in the rule checks on screen']
+  measure rule_measure [not null, note: 'e.g. books']
+  operator rule_operator [not null, note: 'e.g. lt. The rule applies when: measure, operator, then limit_value or limit_measure (books lt 50)']
+  limit_value decimal(10,2) [note: 'e.g. 50 for SMALL_ORDER, 10 for MIN_QUANTITY. Empty when limit_measure is used']
+  limit_measure rule_measure [note: 'e.g. book_capacity for MAX_SWATCHES (distinct_swatches gt book_capacity); books for DELIVERY_SPLIT (delivered_books neq books). Empty when limit_value is used']
+  action rule_action [not null, note: 'e.g. adjust_price']
+  adjustment_pct decimal(6,2) [note: 'e.g. +10 for SMALL_ORDER; a negative number would be a discount. Adjustments multiply together (open question for Pike)']
+  message varchar [not null, note: 'e.g. Fewer than 50 books: 10% small-order charge added']
+  is_active boolean [not null, default: true, note: 'e.g. true']
+
+  indexes {
+    (price_list_id, code) [unique]
+  }
+
+  Note: '''
+  A rule applies when its measure, compared with its limit, is true. The limit is a number
+  (limit_value) or another measure (limit_measure): exactly one of the two is filled in.
+  The list of measures (rule_measure) is the only part of a rule that lives in code. A new rule
+  over an existing measure is a new row with no code change, e.g. warn when Pike supplies the
+  fabric: pike_supplied_colours gt 0.
+  '''
+}
+
+// ======================= 4. Quotes =======================
+
+Enum quote_status {
+  draft
+  sent
+  accepted
+  declined
+  expired
+  superseded [note: 'replaced by a newer revision']
+}
+
+Table quotes {
+  id integer [pk, increment]
+  quote_number varchar [not null, note: 'e.g. PQ-2027-0001; shared by all revisions of the same quote']
+  revision integer [not null, default: 1, note: 'e.g. 1; a change to a sent quote creates revision 2']
+  replaces_quote_id integer [note: 'e.g. empty for revision 1; revision 2 points at revision 1']
+  customer_id integer [not null, note: 'e.g. 1 (Acme Sofas Ltd, contact John Doe); billing address comes from the customer']
+  created_by integer [not null, note: 'e.g. 1 (Jane Smith, designer)']
+  price_list_id integer [not null, note: 'e.g. 1 (2027 prices); the live list valid on the day the quote is priced: today for a draft, fixed once sent. A new revision picks again']
+  end_use_id integer [not null, note: 'e.g. 1 (Upholstery: three-piece suite)']
+  customer_reference varchar [note: 'e.g. PO-4471 or Harlow collection']
+  notes text [note: 'e.g. Put swatches in colour-card order; deliver to Inverness first. Any other requirements from the customer: printed on the quote, no effect on the price']
+  date_required date [not null, note: 'e.g. 2027-01-04 = 12 working days after it was sent on 14 Dec 2026, skipping weekends and non_working_days']
+  lead_time_band_id integer [note: 'e.g. 2 (Priority, +10%); set by the engine from sent_at (today for a draft) and date_required']
+  status quote_status [not null, default: 'draft', note: 'e.g. draft; sent quotes are locked']
+  total_price decimal(12,2) [note: 'e.g. 10712.69 excluding VAT; written by the engine when the quote is sent']
+  price_breakdown jsonb [note: 'every price line, each item price, the band and the fabric metres, exactly as sent, with any line changed by hand marked; written with total_price, so a sent quote never changes even if the engine does']
+  customer_name_as_sent varchar [note: 'e.g. Acme Sofas Ltd; copied when the quote is sent, so renaming the customer later does not change a sent quote']
+  created_at timestamp [not null, default: `now()`, note: 'e.g. 2026-12-14 10:15']
+  sent_at timestamp [note: 'e.g. 2026-12-14 11:00; empty while draft. Lead time and valid_until count from this day']
+  accepted_at timestamp [note: 'e.g. 2026-12-18 14:20; the lead-time band is checked again on this day']
+  valid_until date [note: 'e.g. 2027-01-13: sent_at plus quote_validity_days (30) from settings']
+
+  indexes {
+    (quote_number, revision) [unique]
+  }
+}
+
+Table quote_items {
+  id integer [pk, increment]
+  quote_id integer [not null, note: 'e.g. 1 (PQ-2027-0001 rev 1)']
+  product_format_id integer [not null, note: 'e.g. 1 (A4 fabric book)']
+  quantity integer [not null, note: 'e.g. 1000 books']
+  swatch_shape_id integer [not null, note: 'e.g. 1 (rectangle)']
+  swatch_width_mm integer [not null, note: 'e.g. 150; for any shape, the width of its bounding box']
+  swatch_height_mm integer [not null, note: 'e.g. 150; for any shape, the height of its bounding box']
+  custom_page_width_mm integer [note: 'only for a custom format, e.g. 250']
+  custom_page_height_mm integer [note: 'only for a custom format, e.g. 320']
+}
+
+Table quote_item_swatches {
+  id integer [pk, increment]
+  quote_item_id integer [not null, note: 'e.g. 1 (1000 A4 fabric books)']
+  material_colour_id integer [not null, note: 'e.g. 1 (Harlow Velvet, Teal). One row per distinct swatch: 8 velvet colours + 6 chenille colours = 14 rows. Must be one of the quote customer fabrics (checked on screen and by the engine)']
+
+  indexes {
+    (quote_item_id, material_colour_id) [unique]
+  }
+}
+
+Table quote_deliveries {
+  id integer [pk, increment]
+  quote_item_id integer [not null, note: 'e.g. 1 (1000 A4 fabric books)']
+  delivery_address_id integer [not null, note: 'e.g. 1 (Leeds showroom); must belong to the quote customer (checked on screen and by the engine)']
+  quantity integer [not null, note: 'e.g. 300 to Leeds; also 250 Glasgow, 200 Manchester, 150 Bristol, 100 Inverness. Must add up to the item quantity (DELIVERY_SPLIT rule)']
+
+  indexes {
+    (quote_item_id, delivery_address_id) [unique]
+  }
+
+  Note: '''
+  Deliveries to the same address across a quote's items are charged as one delivery: the
+  per-delivery shipping and handling once, the per-book charges for every book.
+  Assumption: the brief doesn't say how Pike ships several items. Open question for Pike.
+  '''
+}
+
+Enum price_line {
+  setup [note: 'line 1 in pricing-model.md']
+  labour [note: 'line 2, swatch labour']
+  machine [note: 'line 3, machine time']
+  materials [note: 'line 4, book materials']
+  assembly [note: 'line 5']
+  format_charge [note: 'line 6']
+  tooling [note: 'line 7, shape tooling']
+  fabric [note: 'line 8, fabric Pike supplies']
+  lead_time [note: 'the lead-time surcharge']
+  rule_adjustments
+  markup_pct [note: 'a percentage; every other line is an amount in GBP']
+  shipping [note: 'shipping and handling']
+}
+
+Table quote_price_overrides {
+  id integer [pk, increment]
+  quote_id integer [not null, note: 'e.g. 1 (PQ-2027-0001 rev 1); draft quotes only']
+  line price_line [not null, note: 'e.g. setup']
+  value decimal(12,2) [not null, note: 'e.g. 60.00, typed over the engine figure of 52.50. Removing the change deletes the row']
+
+  indexes {
+    (quote_id, line) [unique]
+  }
+
+  Note: '''
+  Prices a person has typed over the engine figures on a draft quote. Each replaces one of the
+  quote price lines (the total across its items); the lines after it are worked out again from
+  the new value. Once the quote is sent, price_breakdown keeps them, marked as changed by hand.
+  '''
+}
+
+Table quote_override_log {
+  id integer [pk, increment]
+  quote_id integer [not null, note: 'e.g. 1 (PQ-2027-0001 rev 1)']
+  line price_line [not null, note: 'e.g. setup']
+  from_value decimal(12,2) [not null, note: 'e.g. 52.50; the value before the change (the engine figure if it had not been changed)']
+  to_value decimal(12,2) [note: 'e.g. 60.00; empty when the change was removed']
+  changed_by integer [not null, note: 'e.g. 1 (Jane Smith, designer)']
+  changed_at timestamp [not null, default: `now()`, note: 'e.g. 2026-12-14 10:40']
+
+  Note: 'One row for every change to quote_price_overrides. Rows are only added, never edited, so it is always clear who changed a price, when, and from what.'
+}
+
+// ======================= Relationships =======================
+
+Ref: delivery_addresses.customer_id > customers.id
+Ref: delivery_addresses.shipping_zone_id > shipping_zones.id
+Ref: materials.customer_id > customers.id
+Ref: materials.fabric_type_id > fabric_types.id
+Ref: material_colours.material_id > materials.id
+Ref: price_lists.created_by > users.id
+Ref: price_lists.approved_by > users.id
+Ref: fabric_type_costs.price_list_id > price_lists.id [delete: cascade]
+Ref: fabric_type_costs.fabric_type_id > fabric_types.id
+Ref: product_format_costs.price_list_id > price_lists.id [delete: cascade]
+Ref: product_format_costs.product_format_id > product_formats.id
+Ref: swatch_shape_costs.price_list_id > price_lists.id [delete: cascade]
+Ref: swatch_shape_costs.swatch_shape_id > swatch_shapes.id
+Ref: rates.price_list_id > price_lists.id [delete: cascade]
+Ref: shipping_rates.price_list_id > price_lists.id [delete: cascade]
+Ref: shipping_rates.shipping_zone_id > shipping_zones.id
+Ref: lead_time_bands.price_list_id > price_lists.id [delete: cascade]
+Ref: rules.price_list_id > price_lists.id [delete: cascade]
+Ref: quotes.replaces_quote_id > quotes.id
+Ref: quotes.customer_id > customers.id
+Ref: quotes.created_by > users.id
+Ref: quotes.price_list_id > price_lists.id
+Ref: quotes.end_use_id > end_uses.id
+Ref: quotes.lead_time_band_id > lead_time_bands.id
+Ref: quote_items.quote_id > quotes.id [delete: cascade]
+Ref: quote_items.product_format_id > product_formats.id
+Ref: quote_items.swatch_shape_id > swatch_shapes.id
+Ref: quote_item_swatches.quote_item_id > quote_items.id [delete: cascade]
+Ref: quote_item_swatches.material_colour_id > material_colours.id
+Ref: quote_deliveries.quote_item_id > quote_items.id [delete: cascade]
+Ref: quote_deliveries.delivery_address_id > delivery_addresses.id
+Ref: quote_price_overrides.quote_id > quotes.id [delete: cascade]
+Ref: quote_override_log.quote_id > quotes.id [delete: cascade]
+Ref: quote_override_log.changed_by > users.id
+
+// ======================= Groups (shown as boxes in dbdiagram.io) =======================
+
+TableGroup people_and_customers {
+  users
+  customers
+  delivery_addresses
+  materials
+  material_colours
+}
+
+TableGroup catalogue {
+  fabric_types
+  product_formats
+  swatch_shapes
+  shipping_zones
+  end_uses
+  non_working_days
+  settings
+}
+
+TableGroup price_list {
+  price_lists
+  fabric_type_costs
+  product_format_costs
+  swatch_shape_costs
+  rates
+  shipping_rates
+  lead_time_bands
+  rules
+}
+
+TableGroup quoting {
+  quotes
+  quote_items
+  quote_item_swatches
+  quote_deliveries
+  quote_price_overrides
+  quote_override_log
+}

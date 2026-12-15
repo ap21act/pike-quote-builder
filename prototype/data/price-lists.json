@@ -1,0 +1,689 @@
+[
+  {
+    "id": "pl-2027-spring",
+    "name": "Spring 2027 prices",
+    "validFrom": "2027-03-01",
+    "status": "draft",
+    "createdBy": "u-sam",
+    "approvedBy": null,
+    "approvedAt": null,
+    "notes": "Draft: labour and machine rates up 50p an hour. Not used for pricing until approved.",
+    "rates": {
+      "labourPerHour": 15.5,
+      "machinePerHour": 20.5,
+      "setupMinutesPerColour": 15,
+      "labourSecondsPerSwatch": 30,
+      "machineSecondsPerSwatch": 5,
+      "markupPct": 30,
+      "handlingPerDelivery": 8.0,
+      "handlingPerUnit": 0.1
+    },
+    "fabricTypeCosts": [
+      {
+        "fabricTypeId": "velvet",
+        "handlingFactor": 1.3,
+        "wastePct": 10,
+        "pricePerMetre": 18.0
+      },
+      {
+        "fabricTypeId": "chenille",
+        "handlingFactor": 1.0,
+        "wastePct": 10,
+        "pricePerMetre": 14.0
+      },
+      {
+        "fabricTypeId": "faux-leather",
+        "handlingFactor": 1.15,
+        "wastePct": 8,
+        "pricePerMetre": 16.0
+      },
+      {
+        "fabricTypeId": "linen",
+        "handlingFactor": 1.1,
+        "wastePct": 12,
+        "pricePerMetre": 12.0
+      }
+    ],
+    "formatCosts": [
+      {
+        "formatId": "a4",
+        "unitCost": 3.5,
+        "assemblyMinutes": 4,
+        "setupCharge": 0
+      },
+      {
+        "formatId": "a3",
+        "unitCost": 5.2,
+        "assemblyMinutes": 5,
+        "setupCharge": 0
+      },
+      {
+        "formatId": "a5",
+        "unitCost": 2.4,
+        "assemblyMinutes": 3,
+        "setupCharge": 0
+      },
+      {
+        "formatId": "custom",
+        "unitCost": 4.5,
+        "assemblyMinutes": 6,
+        "setupCharge": 150.0
+      }
+    ],
+    "shapeCosts": [
+      {
+        "shapeId": "rectangle",
+        "timeFactor": 1.0,
+        "extraWastePct": 0,
+        "toolingCharge": 0
+      },
+      {
+        "shapeId": "circle",
+        "timeFactor": 1.3,
+        "extraWastePct": 0,
+        "toolingCharge": 80.0
+      },
+      {
+        "shapeId": "oval",
+        "timeFactor": 1.25,
+        "extraWastePct": 0,
+        "toolingCharge": 80.0
+      },
+      {
+        "shapeId": "triangle",
+        "timeFactor": 1.2,
+        "extraWastePct": 0,
+        "toolingCharge": 60.0
+      }
+    ],
+    "shippingRates": [
+      {
+        "zoneId": "uk-mainland",
+        "chargePerDelivery": 25.0,
+        "chargePerUnit": 0.4
+      },
+      {
+        "zoneId": "uk-remote",
+        "chargePerDelivery": 45.0,
+        "chargePerUnit": 0.7
+      }
+    ],
+    "leadTimeBands": [
+      {
+        "id": "s27-standard",
+        "band": "Standard",
+        "minWorkingDays": 15,
+        "surchargePct": 0
+      },
+      {
+        "id": "s27-priority",
+        "band": "Priority",
+        "minWorkingDays": 10,
+        "surchargePct": 10
+      },
+      {
+        "id": "s27-rush",
+        "band": "Rush",
+        "minWorkingDays": 5,
+        "surchargePct": 20
+      },
+      {
+        "id": "s27-express",
+        "band": "Express",
+        "minWorkingDays": 3,
+        "surchargePct": 35
+      }
+    ],
+    "rules": [
+      {
+        "id": "s27-max-swatches",
+        "code": "MAX_SWATCHES",
+        "label": "Distinct swatches fit in the book",
+        "measure": "distinct_swatches",
+        "operator": "gt",
+        "limit": null,
+        "limitMeasure": "book_capacity",
+        "action": "block",
+        "adjustmentPct": null,
+        "message": "Too many swatches for this book. Choose smaller swatches or a bigger book.",
+        "active": true
+      },
+      {
+        "id": "s27-swatch-too-big",
+        "code": "SWATCH_TOO_BIG",
+        "label": "The swatch fits on one page",
+        "measure": "swatch_fits_page",
+        "operator": "eq",
+        "limit": 0,
+        "limitMeasure": null,
+        "action": "block",
+        "adjustmentPct": null,
+        "message": "This swatch is bigger than the page.",
+        "active": true
+      },
+      {
+        "id": "s27-no-swatches",
+        "code": "NO_SWATCHES",
+        "label": "Colours chosen",
+        "measure": "distinct_swatches",
+        "operator": "lt",
+        "limit": 1,
+        "limitMeasure": null,
+        "action": "block",
+        "adjustmentPct": null,
+        "message": "Choose at least one fabric colour.",
+        "active": true
+      },
+      {
+        "id": "s27-min-quantity",
+        "code": "MIN_QUANTITY",
+        "label": "Books in the item",
+        "measure": "books",
+        "operator": "lt",
+        "limit": 10,
+        "limitMeasure": null,
+        "action": "block",
+        "adjustmentPct": null,
+        "message": "The minimum order is 10 books.",
+        "active": true
+      },
+      {
+        "id": "s27-small-order",
+        "code": "SMALL_ORDER",
+        "label": "Books in the item",
+        "measure": "books",
+        "operator": "lt",
+        "limit": 50,
+        "limitMeasure": null,
+        "action": "adjust_price",
+        "adjustmentPct": 10,
+        "message": "Fewer than 50 books: 10% small-order charge added.",
+        "active": true
+      },
+      {
+        "id": "s27-delivery-split",
+        "code": "DELIVERY_SPLIT",
+        "label": "Delivery quantities",
+        "measure": "delivered_books",
+        "operator": "neq",
+        "limit": null,
+        "limitMeasure": "books",
+        "action": "block",
+        "adjustmentPct": null,
+        "message": "Delivery quantities must add up to the number of books.",
+        "active": true
+      },
+      {
+        "id": "s27-custom-size",
+        "code": "CUSTOM_SIZE_REQUIRED",
+        "label": "Custom book format",
+        "measure": "custom_size_missing",
+        "operator": "eq",
+        "limit": 1,
+        "limitMeasure": null,
+        "action": "block",
+        "adjustmentPct": null,
+        "message": "Enter the page size for a custom book.",
+        "active": true
+      }
+    ]
+  },
+  {
+    "id": "pl-2027",
+    "name": "2027 prices",
+    "validFrom": "2026-12-01",
+    "status": "live",
+    "createdBy": "u-sam",
+    "approvedBy": "u-alex",
+    "approvedAt": "2026-12-01T16:00:00",
+    "notes": "The rates in docs/pricing-model.md. Estimated values, to be replaced by Pike's real figures.",
+    "rates": {
+      "labourPerHour": 15.0,
+      "machinePerHour": 20.0,
+      "setupMinutesPerColour": 15,
+      "labourSecondsPerSwatch": 30,
+      "machineSecondsPerSwatch": 5,
+      "markupPct": 30,
+      "handlingPerDelivery": 8.0,
+      "handlingPerUnit": 0.1
+    },
+    "fabricTypeCosts": [
+      {
+        "fabricTypeId": "velvet",
+        "handlingFactor": 1.3,
+        "wastePct": 10,
+        "pricePerMetre": 18.0
+      },
+      {
+        "fabricTypeId": "chenille",
+        "handlingFactor": 1.0,
+        "wastePct": 10,
+        "pricePerMetre": 14.0
+      },
+      {
+        "fabricTypeId": "faux-leather",
+        "handlingFactor": 1.15,
+        "wastePct": 8,
+        "pricePerMetre": 16.0
+      },
+      {
+        "fabricTypeId": "linen",
+        "handlingFactor": 1.1,
+        "wastePct": 12,
+        "pricePerMetre": 12.0
+      }
+    ],
+    "formatCosts": [
+      {
+        "formatId": "a4",
+        "unitCost": 3.5,
+        "assemblyMinutes": 4,
+        "setupCharge": 0
+      },
+      {
+        "formatId": "a3",
+        "unitCost": 5.2,
+        "assemblyMinutes": 5,
+        "setupCharge": 0
+      },
+      {
+        "formatId": "a5",
+        "unitCost": 2.4,
+        "assemblyMinutes": 3,
+        "setupCharge": 0
+      },
+      {
+        "formatId": "custom",
+        "unitCost": 4.5,
+        "assemblyMinutes": 6,
+        "setupCharge": 150.0
+      }
+    ],
+    "shapeCosts": [
+      {
+        "shapeId": "rectangle",
+        "timeFactor": 1.0,
+        "extraWastePct": 0,
+        "toolingCharge": 0
+      },
+      {
+        "shapeId": "circle",
+        "timeFactor": 1.3,
+        "extraWastePct": 0,
+        "toolingCharge": 80.0
+      },
+      {
+        "shapeId": "oval",
+        "timeFactor": 1.25,
+        "extraWastePct": 0,
+        "toolingCharge": 80.0
+      },
+      {
+        "shapeId": "triangle",
+        "timeFactor": 1.2,
+        "extraWastePct": 0,
+        "toolingCharge": 60.0
+      }
+    ],
+    "shippingRates": [
+      {
+        "zoneId": "uk-mainland",
+        "chargePerDelivery": 25.0,
+        "chargePerUnit": 0.4
+      },
+      {
+        "zoneId": "uk-remote",
+        "chargePerDelivery": 45.0,
+        "chargePerUnit": 0.7
+      }
+    ],
+    "leadTimeBands": [
+      {
+        "id": "p27-standard",
+        "band": "Standard",
+        "minWorkingDays": 15,
+        "surchargePct": 0
+      },
+      {
+        "id": "p27-priority",
+        "band": "Priority",
+        "minWorkingDays": 10,
+        "surchargePct": 10
+      },
+      {
+        "id": "p27-rush",
+        "band": "Rush",
+        "minWorkingDays": 5,
+        "surchargePct": 20
+      },
+      {
+        "id": "p27-express",
+        "band": "Express",
+        "minWorkingDays": 3,
+        "surchargePct": 35
+      }
+    ],
+    "rules": [
+      {
+        "id": "p27-max-swatches",
+        "code": "MAX_SWATCHES",
+        "label": "Distinct swatches fit in the book",
+        "measure": "distinct_swatches",
+        "operator": "gt",
+        "limit": null,
+        "limitMeasure": "book_capacity",
+        "action": "block",
+        "adjustmentPct": null,
+        "message": "Too many swatches for this book. Choose smaller swatches or a bigger book.",
+        "active": true
+      },
+      {
+        "id": "p27-swatch-too-big",
+        "code": "SWATCH_TOO_BIG",
+        "label": "The swatch fits on one page",
+        "measure": "swatch_fits_page",
+        "operator": "eq",
+        "limit": 0,
+        "limitMeasure": null,
+        "action": "block",
+        "adjustmentPct": null,
+        "message": "This swatch is bigger than the page.",
+        "active": true
+      },
+      {
+        "id": "p27-no-swatches",
+        "code": "NO_SWATCHES",
+        "label": "Colours chosen",
+        "measure": "distinct_swatches",
+        "operator": "lt",
+        "limit": 1,
+        "limitMeasure": null,
+        "action": "block",
+        "adjustmentPct": null,
+        "message": "Choose at least one fabric colour.",
+        "active": true
+      },
+      {
+        "id": "p27-min-quantity",
+        "code": "MIN_QUANTITY",
+        "label": "Books in the item",
+        "measure": "books",
+        "operator": "lt",
+        "limit": 10,
+        "limitMeasure": null,
+        "action": "block",
+        "adjustmentPct": null,
+        "message": "The minimum order is 10 books.",
+        "active": true
+      },
+      {
+        "id": "p27-small-order",
+        "code": "SMALL_ORDER",
+        "label": "Books in the item",
+        "measure": "books",
+        "operator": "lt",
+        "limit": 50,
+        "limitMeasure": null,
+        "action": "adjust_price",
+        "adjustmentPct": 10,
+        "message": "Fewer than 50 books: 10% small-order charge added.",
+        "active": true
+      },
+      {
+        "id": "p27-delivery-split",
+        "code": "DELIVERY_SPLIT",
+        "label": "Delivery quantities",
+        "measure": "delivered_books",
+        "operator": "neq",
+        "limit": null,
+        "limitMeasure": "books",
+        "action": "block",
+        "adjustmentPct": null,
+        "message": "Delivery quantities must add up to the number of books.",
+        "active": true
+      },
+      {
+        "id": "p27-custom-size",
+        "code": "CUSTOM_SIZE_REQUIRED",
+        "label": "Custom book format",
+        "measure": "custom_size_missing",
+        "operator": "eq",
+        "limit": 1,
+        "limitMeasure": null,
+        "action": "block",
+        "adjustmentPct": null,
+        "message": "Enter the page size for a custom book.",
+        "active": true
+      }
+    ]
+  },
+  {
+    "id": "pl-2026",
+    "name": "2026 prices",
+    "validFrom": "2026-01-01",
+    "status": "retired",
+    "createdBy": "u-sam",
+    "approvedBy": "u-alex",
+    "approvedAt": "2025-12-15T11:30:00",
+    "notes": "Last year's list, kept so quotes sent in 2026 can still be explained.",
+    "rates": {
+      "labourPerHour": 14.0,
+      "machinePerHour": 19.0,
+      "setupMinutesPerColour": 15,
+      "labourSecondsPerSwatch": 30,
+      "machineSecondsPerSwatch": 5,
+      "markupPct": 30,
+      "handlingPerDelivery": 7.5,
+      "handlingPerUnit": 0.1
+    },
+    "fabricTypeCosts": [
+      {
+        "fabricTypeId": "velvet",
+        "handlingFactor": 1.3,
+        "wastePct": 10,
+        "pricePerMetre": 18.0
+      },
+      {
+        "fabricTypeId": "chenille",
+        "handlingFactor": 1.0,
+        "wastePct": 10,
+        "pricePerMetre": 14.0
+      },
+      {
+        "fabricTypeId": "faux-leather",
+        "handlingFactor": 1.15,
+        "wastePct": 8,
+        "pricePerMetre": 16.0
+      },
+      {
+        "fabricTypeId": "linen",
+        "handlingFactor": 1.1,
+        "wastePct": 12,
+        "pricePerMetre": 12.0
+      }
+    ],
+    "formatCosts": [
+      {
+        "formatId": "a4",
+        "unitCost": 3.5,
+        "assemblyMinutes": 4,
+        "setupCharge": 0
+      },
+      {
+        "formatId": "a3",
+        "unitCost": 5.2,
+        "assemblyMinutes": 5,
+        "setupCharge": 0
+      },
+      {
+        "formatId": "a5",
+        "unitCost": 2.4,
+        "assemblyMinutes": 3,
+        "setupCharge": 0
+      },
+      {
+        "formatId": "custom",
+        "unitCost": 4.5,
+        "assemblyMinutes": 6,
+        "setupCharge": 150.0
+      }
+    ],
+    "shapeCosts": [
+      {
+        "shapeId": "rectangle",
+        "timeFactor": 1.0,
+        "extraWastePct": 0,
+        "toolingCharge": 0
+      },
+      {
+        "shapeId": "circle",
+        "timeFactor": 1.3,
+        "extraWastePct": 0,
+        "toolingCharge": 80.0
+      },
+      {
+        "shapeId": "oval",
+        "timeFactor": 1.25,
+        "extraWastePct": 0,
+        "toolingCharge": 80.0
+      },
+      {
+        "shapeId": "triangle",
+        "timeFactor": 1.2,
+        "extraWastePct": 0,
+        "toolingCharge": 60.0
+      }
+    ],
+    "shippingRates": [
+      {
+        "zoneId": "uk-mainland",
+        "chargePerDelivery": 24.0,
+        "chargePerUnit": 0.38
+      },
+      {
+        "zoneId": "uk-remote",
+        "chargePerDelivery": 43.0,
+        "chargePerUnit": 0.65
+      }
+    ],
+    "leadTimeBands": [
+      {
+        "id": "p26-standard",
+        "band": "Standard",
+        "minWorkingDays": 15,
+        "surchargePct": 0
+      },
+      {
+        "id": "p26-priority",
+        "band": "Priority",
+        "minWorkingDays": 10,
+        "surchargePct": 10
+      },
+      {
+        "id": "p26-rush",
+        "band": "Rush",
+        "minWorkingDays": 5,
+        "surchargePct": 20
+      },
+      {
+        "id": "p26-express",
+        "band": "Express",
+        "minWorkingDays": 3,
+        "surchargePct": 35
+      }
+    ],
+    "rules": [
+      {
+        "id": "p26-max-swatches",
+        "code": "MAX_SWATCHES",
+        "label": "Distinct swatches fit in the book",
+        "measure": "distinct_swatches",
+        "operator": "gt",
+        "limit": null,
+        "limitMeasure": "book_capacity",
+        "action": "block",
+        "adjustmentPct": null,
+        "message": "Too many swatches for this book. Choose smaller swatches or a bigger book.",
+        "active": true
+      },
+      {
+        "id": "p26-swatch-too-big",
+        "code": "SWATCH_TOO_BIG",
+        "label": "The swatch fits on one page",
+        "measure": "swatch_fits_page",
+        "operator": "eq",
+        "limit": 0,
+        "limitMeasure": null,
+        "action": "block",
+        "adjustmentPct": null,
+        "message": "This swatch is bigger than the page.",
+        "active": true
+      },
+      {
+        "id": "p26-no-swatches",
+        "code": "NO_SWATCHES",
+        "label": "Colours chosen",
+        "measure": "distinct_swatches",
+        "operator": "lt",
+        "limit": 1,
+        "limitMeasure": null,
+        "action": "block",
+        "adjustmentPct": null,
+        "message": "Choose at least one fabric colour.",
+        "active": true
+      },
+      {
+        "id": "p26-min-quantity",
+        "code": "MIN_QUANTITY",
+        "label": "Books in the item",
+        "measure": "books",
+        "operator": "lt",
+        "limit": 10,
+        "limitMeasure": null,
+        "action": "block",
+        "adjustmentPct": null,
+        "message": "The minimum order is 10 books.",
+        "active": true
+      },
+      {
+        "id": "p26-small-order",
+        "code": "SMALL_ORDER",
+        "label": "Books in the item",
+        "measure": "books",
+        "operator": "lt",
+        "limit": 50,
+        "limitMeasure": null,
+        "action": "adjust_price",
+        "adjustmentPct": 10,
+        "message": "Fewer than 50 books: 10% small-order charge added.",
+        "active": true
+      },
+      {
+        "id": "p26-delivery-split",
+        "code": "DELIVERY_SPLIT",
+        "label": "Delivery quantities",
+        "measure": "delivered_books",
+        "operator": "neq",
+        "limit": null,
+        "limitMeasure": "books",
+        "action": "block",
+        "adjustmentPct": null,
+        "message": "Delivery quantities must add up to the number of books.",
+        "active": true
+      },
+      {
+        "id": "p26-custom-size",
+        "code": "CUSTOM_SIZE_REQUIRED",
+        "label": "Custom book format",
+        "measure": "custom_size_missing",
+        "operator": "eq",
+        "limit": 1,
+        "limitMeasure": null,
+        "action": "block",
+        "adjustmentPct": null,
+        "message": "Enter the page size for a custom book.",
+        "active": true
+      }
+    ]
+  }
+]

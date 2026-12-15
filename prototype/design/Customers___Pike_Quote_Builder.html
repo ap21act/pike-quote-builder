@@ -1,0 +1,375 @@
+<!DOCTYPE html><html lang="en-GB"><head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Customers — Pike Quote Builder</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Nunito+Sans:wght@600;700;800&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="032cf5e9f4b62792===../../tailwind.config.js">globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  content: [
+    "./screens/**/*.{html,js}",
+    "./components/**/*.{html,js}",
+    "./*.html",
+  ],
+  theme: {
+    extend: {
+      colors: {
+        primary: '#002e31',
+        'primary-container': '#00464a',
+        'primary-hover': '#005155',
+        'on-primary': '#ffffff',
+        'on-primary-container': '#7cb3b7',
+        'primary-fixed': '#b4ecf1',
+        'on-primary-fixed': '#002022',
+        secondary: '#4c6264',
+        'secondary-container': '#cce4e6',
+        'on-secondary': '#ffffff',
+        'on-secondary-container': '#506669',
+        neutral: '#f8f9f9',
+        accent: '#002e31',
+        surface: '#f8f9f9',
+        'surface-bright': '#f8f9f9',
+        'surface-dim': '#d9dada',
+        'surface-container-lowest': '#ffffff',
+        'surface-container-low': '#f3f4f3',
+        'surface-container': '#edeeee',
+        'surface-container-high': '#e7e8e8',
+        'surface-container-highest': '#e1e3e2',
+        'surface-variant': '#e1e3e2',
+        background: '#f8f9f9',
+        'on-background': '#191c1c',
+        'on-surface': '#191c1c',
+        'on-surface-variant': '#404849',
+        'text-primary': '#191c1c',
+        'text-secondary': '#404849',
+        'text-muted': '#707979',
+        border: '#bfc8c9',
+        outline: '#707979',
+        'outline-variant': '#bfc8c9',
+        'border-subtle': '#edeeee',
+        error: '#ba1a1a',
+        'error-container': '#ffdad6',
+        'on-error-container': '#93000a',
+        success: '#1f6b45',
+        'success-container': '#e3f3eb',
+        warning: '#9a5b00',
+        'warning-container': '#fef3dc',
+      },
+      fontFamily: {
+        sans: ['"Inter"', 'sans-serif'],
+        display: ['"Nunito Sans"', 'sans-serif'],
+        headline: ['"Nunito Sans"', 'sans-serif'],
+        title: ['"Nunito Sans"', 'sans-serif'],
+        body: ['"Inter"', 'sans-serif'],
+        label: ['"Inter"', 'sans-serif'],
+        mono: ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '1.2', fontWeight: '700' }],
+        'display-lg-mobile': ['36px', { lineHeight: '1.25', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '1.25', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '1.25', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '1.3', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '1.3', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '1.5', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '1.5', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '1.5', fontWeight: '500' }],
+      },
+      borderRadius: {
+        sm: '2px',
+        DEFAULT: '4px',
+        md: '6px',
+        lg: '8px',
+        xl: '12px',
+        full: '9999px',
+      },
+      spacing: {
+        xs: '4px',
+        sm: '8px',
+        md: '16px',
+        lg: '24px',
+        xl: '32px',
+      },
+      transitionDuration: {
+        fast: '150ms',
+        standard: '250ms',
+      },
+      transitionTimingFunction: {
+        fast: 'ease-out',
+        standard: 'ease-in-out',
+      },
+    },
+  },
+  plugins: [],
+};</script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .font-mono-code { font-family: 'Source Code Pro', monospace; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20; }
+    [hidden] { display: none !important; }
+    .linen-header {
+      background-image: repeating-linear-gradient(0deg, rgba(0, 46, 49, 0.015) 0px, rgba(0, 46, 49, 0.015) 1px, transparent 1px, transparent 3px),
+        repeating-linear-gradient(90deg, rgba(0, 46, 49, 0.015) 0px, rgba(0, 46, 49, 0.015) 1px, transparent 1px, transparent 3px);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased min-h-screen flex">
+  <!-- Left Sidebar Navigation (240px fixed) -->
+  <aside class="w-60 shrink-0 bg-surface-container-low border-r border-outline-variant flex flex-col justify-between min-h-screen sticky top-0 p-4">
+    <div>
+      <div class="px-2 pt-1 pb-5">
+        <div class="text-title-lg font-bold font-headline text-primary tracking-tight">Pike Quote Builder</div>
+        <div class="text-label-sm text-on-surface-variant mt-1">Today is 14 Dec 2026</div>
+      </div>
+      <nav aria-label="Main navigation" class="space-y-1">
+        <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="../quotes-list/QuotesList.html">
+          <span class="material-symbols-outlined text-title-lg">request_quote</span>
+          <span class="text-body-sm">Quotes</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-secondary-container/60 text-primary font-bold transition-colors duration-150" href="../customers-list/CustomersList.html">
+          <span class="material-symbols-outlined text-title-lg">group</span>
+          <span class="text-body-sm">Customers</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="../products/Products.html">
+          <span class="material-symbols-outlined text-title-lg">chair</span>
+          <span class="text-body-sm">Products</span>
+        </a>
+        <div class="pt-5 pb-1 px-3">
+          <span class="text-label-sm font-semibold tracking-wider text-on-surface-variant/80">Admin</span>
+        </div>
+        <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="../price-lists/PriceLists.html">
+          <span class="material-symbols-outlined text-title-lg">price_change</span>
+          <span class="text-body-sm">Price lists</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="../shipping-rates/ShippingRates.html">
+          <span class="material-symbols-outlined text-title-lg">local_shipping</span>
+          <span class="text-body-sm">Shipping rates</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="../book-formats/BookFormats.html">
+          <span class="material-symbols-outlined text-title-lg">menu_book</span>
+          <span class="text-body-sm">Book formats</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="../swatch-shapes/SwatchShapes.html">
+          <span class="material-symbols-outlined text-title-lg">shapes</span>
+          <span class="text-body-sm">Swatch shapes</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="../rules/Rules.html">
+          <span class="material-symbols-outlined text-title-lg">rule</span>
+          <span class="text-body-sm">Rules</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="../non-working-days/NonWorkingDays.html">
+          <span class="material-symbols-outlined text-title-lg">event_busy</span>
+          <span class="text-body-sm">Non-working days</span>
+        </a>
+      </nav>
+    </div>
+    <div class="pt-4 border-t border-outline-variant/60 px-2">
+      <div class="flex items-center gap-3">
+        <div aria-label="Jane Smith" class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center text-label-sm font-bold font-headline shrink-0">JS</div>
+        <div class="min-w-0">
+          <div class="text-body-sm font-semibold text-on-surface truncate">Jane Smith</div>
+          <div class="text-label-sm text-on-surface-variant truncate">Designer</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="bg-surface linen-header sticky top-0 z-20 px-6 py-3.5 flex flex-wrap justify-between items-center gap-3 shadow-sm">
+      <div class="flex items-center gap-3">
+        <h1 class="text-title-lg font-bold font-headline text-primary tracking-tight">Customers</h1>
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-label-sm font-medium bg-surface-container-high text-on-surface-variant border border-outline-variant/50 tabular-nums">5 active</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <div class="inline-flex items-center rounded-lg border border-outline-variant bg-surface-container-lowest overflow-hidden">
+          <button class="inline-flex items-center gap-1.5 px-3 py-2 text-body-sm font-medium text-on-surface hover:bg-surface-container transition-colors" type="button">
+            <span class="material-symbols-outlined text-title-lg">upload_file</span>
+            <span>Import Excel / JSON</span>
+          </button>
+          <div class="w-px h-5 bg-outline-variant"></div>
+          <button class="inline-flex items-center gap-1.5 px-3 py-2 text-body-sm font-medium text-on-surface hover:bg-surface-container transition-colors" type="button">
+            <span class="material-symbols-outlined text-title-lg">download</span>
+            <span>Export Excel / JSON</span>
+          </button>
+        </div>
+        <button class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-body-sm font-semibold text-on-primary bg-primary-container hover:bg-primary transition-colors duration-150" type="button">
+          <span class="material-symbols-outlined text-title-lg">person_add</span>
+          <span>New customer</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 p-6 max-w-7xl w-full mx-auto space-y-6">
+      <section class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden">
+        <div class="p-4 border-b border-outline-variant/70 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter by customer type">
+            <button class="type-filter px-3 py-1.5 rounded-lg text-label-sm font-semibold bg-primary-container text-on-primary transition-colors" data-type="all" type="button">All types</button>
+            <button class="type-filter px-3 py-1.5 rounded-lg text-label-sm font-medium text-on-surface-variant hover:bg-surface-container transition-colors" data-type="furniture_maker" type="button">Furniture maker</button>
+            <button class="type-filter px-3 py-1.5 rounded-lg text-label-sm font-medium text-on-surface-variant hover:bg-surface-container transition-colors" data-type="fabric_brand" type="button">Fabric brand</button>
+            <button class="type-filter px-3 py-1.5 rounded-lg text-label-sm font-medium text-on-surface-variant hover:bg-surface-container transition-colors" data-type="retailer" type="button">Retailer</button>
+          </div>
+          <div class="relative w-full sm:w-64">
+            <span class="material-symbols-outlined text-body-md text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2">search</span>
+            <input id="customerSearch" class="w-full pl-9 pr-3 py-1.5 rounded-lg bg-surface-container-low border border-outline-variant text-body-sm text-on-surface placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-primary-container/30 focus:border-primary-container" placeholder="Search company or city" type="search">
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline-variant bg-surface-container-low/60 text-label-sm font-semibold text-on-surface-variant">
+                <th class="py-3 pl-5 pr-3">Company</th>
+                <th class="py-3 px-3">Type</th>
+                <th class="py-3 px-3">Primary contact</th>
+                <th class="py-3 px-3">Billing city</th>
+                <th class="py-3 px-3 text-right">Fabrics</th>
+                <th class="py-3 px-3 text-right">Addresses</th>
+                <th class="py-3 px-3 text-right">Terms</th>
+                <th class="py-3 pl-3 pr-5 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant/50 text-body-sm" id="customersTableBody">
+              <tr class="hover:bg-surface-container-low/50 transition-colors" data-type="furniture_maker">
+                <td class="py-3.5 pl-5 pr-3">
+                  <div class="font-semibold text-on-surface">Acme Sofas Ltd</div>
+                  <div class="text-label-sm font-mono-code text-on-surface-variant">GB123456789</div>
+                </td>
+                <td class="py-3.5 px-3 text-on-surface-variant">Furniture maker</td>
+                <td class="py-3.5 px-3">
+                  <div class="text-on-surface">David Clarke</div>
+                  <div class="text-label-sm text-on-surface-variant">david.clarke@acmesofas.co.uk</div>
+                </td>
+                <td class="py-3.5 px-3 text-on-surface">Peterborough, PE1 1AB</td>
+                <td class="py-3.5 px-3 text-right tabular-nums font-medium">3 (18 colours)</td>
+                <td class="py-3.5 px-3 text-right tabular-nums font-medium">5</td>
+                <td class="py-3.5 px-3 text-right tabular-nums text-on-surface-variant">30 days</td>
+                <td class="py-3.5 pl-3 pr-5 text-right">
+                  <a class="text-label-sm font-semibold text-primary-container hover:text-primary" href="../customer-detail/CustomerDetail.html">Open</a>
+                </td>
+              </tr>
+              <tr class="hover:bg-surface-container-low/50 transition-colors" data-type="fabric_brand">
+                <td class="py-3.5 pl-5 pr-3">
+                  <div class="font-semibold text-on-surface">Alder &amp; Loom Ltd</div>
+                  <div class="text-label-sm font-mono-code text-on-surface-variant">GB448912034</div>
+                </td>
+                <td class="py-3.5 px-3 text-on-surface-variant">Fabric brand</td>
+                <td class="py-3.5 px-3">
+                  <div class="text-on-surface">Hannah Reid</div>
+                  <div class="text-label-sm text-on-surface-variant">hannah@alderandloom.co.uk</div>
+                </td>
+                <td class="py-3.5 px-3 text-on-surface">Macclesfield, SK11 6TJ</td>
+                <td class="py-3.5 px-3 text-right tabular-nums font-medium">5 (32 colours)</td>
+                <td class="py-3.5 px-3 text-right tabular-nums font-medium">2</td>
+                <td class="py-3.5 px-3 text-right tabular-nums text-on-surface-variant">30 days</td>
+                <td class="py-3.5 pl-3 pr-5 text-right">
+                  <a class="text-label-sm font-semibold text-primary-container hover:text-primary" href="../customer-detail/CustomerDetail.html">Open</a>
+                </td>
+              </tr>
+              <tr class="hover:bg-surface-container-low/50 transition-colors" data-type="retailer">
+                <td class="py-3.5 pl-5 pr-3">
+                  <div class="font-semibold text-on-surface">Bramwell Interiors</div>
+                  <div class="text-label-sm font-mono-code text-on-surface-variant">GB772301944</div>
+                </td>
+                <td class="py-3.5 px-3 text-on-surface-variant">Retailer</td>
+                <td class="py-3.5 px-3">
+                  <div class="text-on-surface">Oliver Grant</div>
+                  <div class="text-label-sm text-on-surface-variant">o.grant@bramwellinteriors.co.uk</div>
+                </td>
+                <td class="py-3.5 px-3 text-on-surface">York, YO1 7HT</td>
+                <td class="py-3.5 px-3 text-right tabular-nums font-medium">2 (12 colours)</td>
+                <td class="py-3.5 px-3 text-right tabular-nums font-medium">3</td>
+                <td class="py-3.5 px-3 text-right tabular-nums text-on-surface-variant">14 days</td>
+                <td class="py-3.5 pl-3 pr-5 text-right">
+                  <a class="text-label-sm font-semibold text-primary-container hover:text-primary" href="../customer-detail/CustomerDetail.html">Open</a>
+                </td>
+              </tr>
+              <tr class="hover:bg-surface-container-low/50 transition-colors" data-type="furniture_maker">
+                <td class="py-3.5 pl-5 pr-3">
+                  <div class="font-semibold text-on-surface">Cotswold Furnishings</div>
+                  <div class="text-label-sm font-mono-code text-on-surface-variant">GB330198421</div>
+                </td>
+                <td class="py-3.5 px-3 text-on-surface-variant">Furniture maker</td>
+                <td class="py-3.5 px-3">
+                  <div class="text-on-surface">Claire Hughes</div>
+                  <div class="text-label-sm text-on-surface-variant">claire@cotswoldfurnishings.co.uk</div>
+                </td>
+                <td class="py-3.5 px-3 text-on-surface">Cheltenham, GL50 1NW</td>
+                <td class="py-3.5 px-3 text-right tabular-nums font-medium">4 (22 colours)</td>
+                <td class="py-3.5 px-3 text-right tabular-nums font-medium">1</td>
+                <td class="py-3.5 px-3 text-right tabular-nums text-on-surface-variant">30 days</td>
+                <td class="py-3.5 pl-3 pr-5 text-right">
+                  <a class="text-label-sm font-semibold text-primary-container hover:text-primary" href="../customer-detail/CustomerDetail.html">Open</a>
+                </td>
+              </tr>
+              <tr class="hover:bg-surface-container-low/50 transition-colors" data-type="fabric_brand">
+                <td class="py-3.5 pl-5 pr-3">
+                  <div class="font-semibold text-on-surface">Tamarack Fabrics</div>
+                  <div class="text-label-sm font-mono-code text-on-surface-variant">GB910442815</div>
+                </td>
+                <td class="py-3.5 px-3 text-on-surface-variant">Fabric brand</td>
+                <td class="py-3.5 px-3">
+                  <div class="text-on-surface">Nadia Patel</div>
+                  <div class="text-label-sm text-on-surface-variant">nadia@tamarackfabrics.co.uk</div>
+                </td>
+                <td class="py-3.5 px-3 text-on-surface">Nottingham, NG1 5FS</td>
+                <td class="py-3.5 px-3 text-right tabular-nums font-medium">2 (10 colours)</td>
+                <td class="py-3.5 px-3 text-right tabular-nums font-medium">2</td>
+                <td class="py-3.5 px-3 text-right tabular-nums text-on-surface-variant">30 days</td>
+                <td class="py-3.5 pl-3 pr-5 text-right">
+                  <a class="text-label-sm font-semibold text-primary-container hover:text-primary" href="../customer-detail/CustomerDetail.html">Open</a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-surface border-t border-outline-variant px-6 py-3 flex flex-wrap justify-between items-center gap-4 text-label-sm text-on-surface-variant">
+      <span>Each customer owns their own fabrics, colour codes, and UK delivery addresses. Archived customers remain on old quotes.</span>
+      <div class="flex items-center gap-4">
+        <span>Pike Textiles Ltd</span>
+        <a class="hover:text-on-surface transition-colors duration-150" href="#">Price lists</a>
+        <a class="hover:text-on-surface transition-colors duration-150" href="#">Rules</a>
+        <a class="hover:text-on-surface transition-colors duration-150" href="#">Support</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const typeBtns = document.querySelectorAll('.type-filter');
+    const rows = document.querySelectorAll('#customersTableBody tr');
+    const search = document.getElementById('customerSearch');
+    let activeType = 'all';
+
+    function filterCustomers() {
+      const q = (search.value || '').trim().toLowerCase();
+      rows.forEach(row => {
+        const typeOk = activeType === 'all' || row.dataset.type === activeType;
+        const textOk = !q || row.textContent.toLowerCase().includes(q);
+        row.hidden = !(typeOk && textOk);
+      });
+    }
+
+    typeBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeType = btn.dataset.type;
+        typeBtns.forEach(b => {
+          b.className = 'type-filter px-3 py-1.5 rounded-lg text-label-sm font-medium text-on-surface-variant hover:bg-surface-container transition-colors';
+        });
+        btn.className = 'type-filter px-3 py-1.5 rounded-lg text-label-sm font-semibold bg-primary-container text-on-primary transition-colors';
+        filterCustomers();
+      });
+    });
+
+    search.addEventListener('input', filterCustomers);
+  </script>
+
+
+</body></html>

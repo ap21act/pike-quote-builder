@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en-GB"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pike Quote Builder — Price lists</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Nunito+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-highest": "#e1e3e2",
+            "surface-dim": "#d9dada",
+            "on-surface": "#191c1c",
+            "on-primary": "#ffffff",
+            "outline-variant": "#bfc8c9",
+            "tertiary-container": "#5f3314",
+            "inverse-primary": "#98d0d4",
+            "surface-variant": "#e1e3e2",
+            "on-primary-container": "#7cb3b7",
+            "on-secondary": "#ffffff",
+            "surface-bright": "#f8f9f9",
+            "secondary": "#4c6264",
+            "on-secondary-fixed-variant": "#354a4c",
+            "secondary-container": "#cce4e6",
+            "surface-container-high": "#e7e8e8",
+            "on-primary-fixed": "#002022",
+            "tertiary": "#441e02",
+            "on-error-container": "#93000a",
+            "on-secondary-fixed": "#081f21",
+            "surface": "#f8f9f9",
+            "on-tertiary": "#ffffff",
+            "on-surface-variant": "#404849",
+            "error": "#ba1a1a",
+            "tertiary-fixed": "#ffdbc8",
+            "surface-tint": "#2e676b",
+            "secondary-fixed": "#cfe7e9",
+            "background": "#f8f9f9",
+            "surface-container": "#edeeee",
+            "on-background": "#191c1c",
+            "surface-container-lowest": "#ffffff",
+            "inverse-on-surface": "#f0f1f1",
+            "on-error": "#ffffff",
+            "on-tertiary-container": "#db9b74",
+            "primary-fixed-dim": "#98d0d4",
+            "tertiary-fixed-dim": "#fbb88f",
+            "on-tertiary-fixed": "#321300",
+            "on-secondary-container": "#506669",
+            "primary-container": "#00464a",
+            "on-tertiary-fixed-variant": "#693b1c",
+            "primary": "#002e31",
+            "inverse-surface": "#2e3131",
+            "error-container": "#ffdad6",
+            "secondary-fixed-dim": "#b3cbcd",
+            "primary-fixed": "#b4ecf1",
+            "surface-container-low": "#f3f4f3",
+            "on-primary-fixed-variant": "#104e52",
+            "outline": "#707979"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Nunito Sans"
+            ],
+            "display": [
+              "Nunito Sans"
+            ],
+            "body": [
+              "Inter"
+            ],
+            "label": [
+              "Inter"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 20px;
+      line-height: 1;
+      user-select: none;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex">
+<!-- Left Sidebar Navigation (Full Height) -->
+<aside class="fixed left-0 top-0 h-screen w-60 bg-surface-container-low border-r border-outline-variant flex flex-col justify-between p-4 z-20">
+<div>
+<!-- Brand Title -->
+<div class="px-2 pt-1 pb-6">
+<span class="text-xl font-bold font-headline text-primary tracking-tight">Pike Quote Builder</span>
+</div>
+<!-- Primary Navigation -->
+<nav aria-label="Main navigation" class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="request_quote">request_quote</span>
+<span>Quotes</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span>Customers</span>
+</a>
+<!-- Admin Group -->
+<div class="pt-5 pb-1">
+<div class="px-3 pb-1.5 text-xs font-semibold text-on-surface-variant tracking-wide">Admin</div>
+<div class="space-y-1">
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm bg-secondary-container/70 text-primary font-bold transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="price_change">price_change</span>
+<span>Price lists</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="rule">rule</span>
+<span>Rules</span>
+</a>
+</div>
+</div>
+</nav>
+</div>
+<!-- Footer Profile -->
+<div class="pt-4 border-t border-outline-variant/60">
+<div class="flex items-center gap-3 px-2 py-1.5">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center text-xs font-bold shrink-0">
+          SP
+        </div>
+<div class="min-w-0">
+<div class="text-sm font-semibold text-on-surface truncate">Sam Patel</div>
+<div class="text-xs text-on-surface-variant truncate">Admin</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Workspace -->
+<div class="ml-60 flex-1 flex flex-col min-h-screen min-w-0">
+<div class="flex-1 flex">
+<!-- 1. Left Narrow Column — Versions -->
+<section aria-label="Price list versions" class="w-64 shrink-0 border-r border-outline-variant bg-surface-container-low/50 p-5">
+<h2 class="text-sm font-bold font-headline text-on-surface mb-4">Versions</h2>
+<div class="space-y-2.5">
+<!-- Draft Version -->
+<button class="w-full text-left p-3 rounded-xl border border-outline-variant/70 bg-surface-container-lowest hover:bg-surface-container transition-colors duration-150" type="button">
+<div class="flex items-center justify-between gap-2 mb-1">
+<span class="text-sm font-semibold text-on-surface truncate">Spring 2027 prices</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-lg text-xs font-medium bg-surface-container text-on-surface-variant shrink-0">Draft</span>
+</div>
+<div class="text-xs text-on-surface-variant">valid from 1 Mar 2027</div>
+</button>
+<!-- Live Version (Selected / Active) -->
+<button aria-pressed="true" class="w-full text-left p-3 rounded-xl border-2 border-primary-container bg-surface-container-lowest shadow-sm transition-colors duration-150" type="button">
+<div class="flex items-center justify-between gap-2 mb-1">
+<span class="text-sm font-bold text-primary truncate">2027 prices</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-lg text-xs font-semibold bg-secondary-container text-primary shrink-0">Live</span>
+</div>
+<div class="text-xs text-on-surface-variant">valid from 1 Dec 2026</div>
+</button>
+<!-- Retired Version -->
+<button class="w-full text-left p-3 rounded-xl border border-outline-variant/70 bg-surface-container-lowest/70 hover:bg-surface-container transition-colors duration-150" type="button">
+<div class="flex items-center justify-between gap-2 mb-1">
+<span class="text-sm font-semibold text-on-surface-variant truncate">2026 prices</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-lg text-xs font-medium bg-surface-container-high text-on-surface-variant shrink-0">Retired</span>
+</div>
+<div class="text-xs text-on-surface-variant">1 Jan 2026 to 30 Nov 2026</div>
+</button>
+</div>
+</section>
+<!-- 2. Main Content Area -->
+<main class="flex-1 min-w-0 p-6 lg:p-8 space-y-6">
+<!-- Header -->
+<header class="flex flex-wrap items-start justify-between gap-4">
+<div>
+<div class="flex items-center gap-3">
+<h1 class="text-2xl font-extrabold font-headline text-on-surface tracking-tight">2027 prices</h1>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-semibold bg-secondary-container text-primary">Live</span>
+</div>
+<p class="mt-1.5 text-sm text-on-surface-variant">
+              Valid from 1 Dec 2026 · Created by Sam Patel · Approved by Alex Morgan on 1 Dec 2026, 16:00
+            </p>
+</div>
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary-container text-on-primary text-sm font-semibold hover:bg-primary transition-colors duration-150 shrink-0" type="button">
+<span class="material-symbols-outlined" data-icon="content_copy">content_copy</span>
+<span>Copy to new draft</span>
+</button>
+</header>
+<!-- Teal Info Banner -->
+<div class="flex items-start gap-3 p-4 rounded-xl bg-secondary-container/60 border border-outline-variant text-on-surface" role="note">
+<span class="material-symbols-outlined text-primary shrink-0 mt-0.5" data-icon="info">info</span>
+<p class="text-sm text-on-surface leading-relaxed">
+            Live price lists are read-only. Quotes priced with this list never change. To change a price, copy it to a new draft. A draft goes live only when every cost is filled in and another admin approves it.
+          </p>
+</div>
+<!-- Six Read-Only Cards in a Two-Column Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+<!-- Card 1 — Rates -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6">
+<h2 class="text-base font-bold font-headline text-on-surface mb-4">Rates</h2>
+<div class="overflow-x-auto">
+<table class="w-full text-sm border-collapse">
+<tbody class="divide-y divide-outline-variant/50">
+<tr>
+<td class="py-2 pr-4 text-on-surface-variant">Labour</td>
+<td class="py-2 text-right font-medium text-on-surface tabular-nums">£15.00 per hour</td>
+</tr>
+<tr>
+<td class="py-2 pr-4 text-on-surface-variant">Machine</td>
+<td class="py-2 text-right font-medium text-on-surface tabular-nums">£20.00 per hour</td>
+</tr>
+<tr>
+<td class="py-2 pr-4 text-on-surface-variant">Setup</td>
+<td class="py-2 text-right font-medium text-on-surface tabular-nums">15 minutes per colour</td>
+</tr>
+<tr>
+<td class="py-2 pr-4 text-on-surface-variant">Labour</td>
+<td class="py-2 text-right font-medium text-on-surface tabular-nums">30 seconds per swatch</td>
+</tr>
+<tr>
+<td class="py-2 pr-4 text-on-surface-variant">Machine</td>
+<td class="py-2 text-right font-medium text-on-surface tabular-nums">5 seconds per swatch</td>
+</tr>
+<tr>
+<td class="py-2 pr-4 text-on-surface-variant">Markup</td>
+<td class="py-2 text-right font-medium text-on-surface tabular-nums">30% on cost (a 23% margin)</td>
+</tr>
+<tr>
+<td class="py-2 pr-4 text-on-surface-variant">Handling</td>
+<td class="py-2 text-right font-medium text-on-surface tabular-nums">£8.00 per delivery</td>
+</tr>
+<tr>
+<td class="py-2 pr-4 text-on-surface-variant">Handling</td>
+<td class="py-2 text-right font-medium text-on-surface tabular-nums">£0.10 per book</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Card 2 — Fabric types -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6">
+<h2 class="text-base font-bold font-headline text-on-surface mb-4">Fabric types</h2>
+<div class="overflow-x-auto">
+<table class="w-full text-sm border-collapse">
+<thead>
+<tr class="border-b border-outline-variant text-left text-xs font-semibold text-on-surface-variant">
+<th class="pb-2.5 pr-3">Type</th>
+<th class="pb-2.5 pr-3 text-right">Handling factor</th>
+<th class="pb-2.5 pr-3 text-right">Waste</th>
+<th class="pb-2.5 text-right">Price per metre if Pike supplies</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/50">
+<tr>
+<td class="py-2.5 pr-3 font-medium text-on-surface">Velvet</td>
+<td class="py-2.5 pr-3 text-right text-on-surface tabular-nums">1.30</td>
+<td class="py-2.5 pr-3 text-right text-on-surface tabular-nums">10%</td>
+<td class="py-2.5 text-right font-medium text-on-surface tabular-nums">£18.00</td>
+</tr>
+<tr>
+<td class="py-2.5 pr-3 font-medium text-on-surface">Chenille</td>
+<td class="py-2.5 pr-3 text-right text-on-surface tabular-nums">1.00</td>
+<td class="py-2.5 pr-3 text-right text-on-surface tabular-nums">10%</td>
+<td class="py-2.5 text-right font-medium text-on-surface tabular-nums">£14.00</td>
+</tr>
+<tr>
+<td class="py-2.5 pr-3 font-medium text-on-surface">Faux leather</td>
+<td class="py-2.5 pr-3 text-right text-on-surface tabular-nums">1.15</td>
+<td class="py-2.5 pr-3 text-right text-on-surface tabular-nums">8%</td>
+<td class="py-2.5 text-right font-medium text-on-surface tabular-nums">£16.00</td>
+</tr>
+<tr>
+<td class="py-2.5 pr-3 font-medium text-on-surface">Linen</td>
+<td class="py-2.5 pr-3 text-right text-on-surface tabular-nums">1.10</td>
+<td class="py-2.5 pr-3 text-right text-on-surface tabular-nums">12%</td>
+<td class="py-2.5 text-right font-medium text-on-surface tabular-nums">£12.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Card 3 — Book formats -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6">
+<h2 class="text-base font-bold font-headline text-on-surface mb-4">Book formats</h2>
+<div class="overflow-x-auto">
+<table class="w-full text-sm border-collapse">
+<thead>
+<tr class="border-b border-outline-variant text-left text-xs font-semibold text-on-surface-variant">
+<th class="pb-2.5 pr-3">Format</th>
+<th class="pb-2.5 pr-3 text-right">Book cost</th>
+<th class="pb-2.5 pr-3 text-right">Assembly</th>
+<th class="pb-2.5 text-right">One-off setup</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/50">
+<tr>
+<td class="py-2.5 pr-3 font-medium text-on-surface">A4 fabric book</td>
+<td class="py-2.5 pr-3 text-right text-on-surface tabular-nums">£3.50</td>
+<td class="py-2.5 pr-3 text-right text-on-surface tabular-nums">4 min</td>
+<td class="py-2.5 text-right font-medium text-on-surface tabular-nums">£0.00</td>
+</tr>
+<tr>
+<td class="py-2.5 pr-3 font-medium text-on-surface">A3 fabric book</td>
+<td class="py-2.5 pr-3 text-right text-on-surface tabular-nums">£5.20</td>
+<td class="py-2.5 pr-3 text-right text-on-surface tabular-nums">5 min</td>
+<td class="py-2.5 text-right font-medium text-on-surface tabular-nums">£0.00</td>
+</tr>
+<tr>
+<td class="py-2.5 pr-3 font-medium text-on-surface">A5 fabric book</td>
+<td class="py-2.5 pr-3 text-right text-on-surface tabular-nums">£2.40</td>
+<td class="py-2.5 pr-3 text-right text-on-surface tabular-nums">3 min</td>
+<td class="py-2.5 text-right font-medium text-on-surface tabular-nums">£0.00</td>
+</tr>
+<tr>
+<td class="py-2.5 pr-3 font-medium text-on-surface">Custom fabric book</td>
+<td class="py-2.5 pr-3 text-right text-on-surface tabular-nums">£4.50</td>
+<td class="py-2.5 pr-3 text-right text-on-surface tabular-nums">6 min</td>
+<td class="py-2.5 text-right font-medium text-on-surface tabular-nums">£150.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Card 4 — Swatch shapes -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6">
+<h2 class="text-base font-bold font-headline text-on-surface mb-4">Swatch shapes</h2>
+<div class="overflow-x-auto">
+<table class="w-full text-sm border-collapse">
+<thead>
+<tr class="border-b border-outline-variant text-left text-xs font-semibold text-on-surface-variant">
+<th class="pb-2.5 pr-3">Shape</th>
+<th class="pb-2.5 pr-3 text-right">Time factor</th>
+<th class="pb-2.5 pr-3 text-right">Extra waste</th>
+<th class="pb-2.5 text-right">One-off tooling</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/50">
+<tr>
+<td class="py-2.5 pr-3 font-medium text-on-surface">Rectangle</td>
+<td class="py-2.5 pr-3 text-right text-on-surface tabular-nums">1.00</td>
+<td class="py-2.5 pr-3 text-right text-on-surface tabular-nums">0%</td>
+<td class="py-2.5 text-right font-medium text-on-surface tabular-nums">£0.00</td>
+</tr>
+<tr>
+<td class="py-2.5 pr-3 font-medium text-on-surface">Circle</td>
+<td class="py-2.5 pr-3 text-right text-on-surface tabular-nums">1.30</td>
+<td class="py-2.5 pr-3 text-right text-on-surface tabular-nums">0%</td>
+<td class="py-2.5 text-right font-medium text-on-surface tabular-nums">£80.00</td>
+</tr>
+<tr>
+<td class="py-2.5 pr-3 font-medium text-on-surface">Oval</td>
+<td class="py-2.5 pr-3 text-right text-on-surface tabular-nums">1.25</td>
+<td class="py-2.5 pr-3 text-right text-on-surface tabular-nums">0%</td>
+<td class="py-2.5 text-right font-medium text-on-surface tabular-nums">£80.00</td>
+</tr>
+<tr>
+<td class="py-2.5 pr-3 font-medium text-on-surface">Triangle</td>
+<td class="py-2.5 pr-3 text-right text-on-surface tabular-nums">1.20</td>
+<td class="py-2.5 pr-3 text-right text-on-surface tabular-nums">0%</td>
+<td class="py-2.5 text-right font-medium text-on-surface tabular-nums">£60.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Card 5 — Shipping zones -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6">
+<h2 class="text-base font-bold font-headline text-on-surface mb-4">Shipping zones</h2>
+<div class="overflow-x-auto">
+<table class="w-full text-sm border-collapse">
+<thead>
+<tr class="border-b border-outline-variant text-left text-xs font-semibold text-on-surface-variant">
+<th class="pb-2.5 pr-3">Zone</th>
+<th class="pb-2.5 pr-3 text-right">Per delivery</th>
+<th class="pb-2.5 text-right">Per book</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/50">
+<tr>
+<td class="py-2.5 pr-3 font-medium text-on-surface">UK mainland</td>
+<td class="py-2.5 pr-3 text-right text-on-surface tabular-nums">£25.00</td>
+<td class="py-2.5 text-right font-medium text-on-surface tabular-nums">£0.40</td>
+</tr>
+<tr>
+<td class="py-2.5 pr-3 font-medium text-on-surface">UK remote</td>
+<td class="py-2.5 pr-3 text-right text-on-surface tabular-nums">£45.00</td>
+<td class="py-2.5 text-right font-medium text-on-surface tabular-nums">£0.70</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Card 6 — Lead-time bands -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6">
+<h2 class="text-base font-bold font-headline text-on-surface mb-4">Lead-time bands</h2>
+<div class="overflow-x-auto">
+<table class="w-full text-sm border-collapse">
+<thead>
+<tr class="border-b border-outline-variant text-left text-xs font-semibold text-on-surface-variant">
+<th class="pb-2.5 pr-3">Band</th>
+<th class="pb-2.5 pr-3 text-right">Working days</th>
+<th class="pb-2.5 text-right">Surcharge</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/50">
+<tr>
+<td class="py-2.5 pr-3 font-medium text-on-surface">Standard</td>
+<td class="py-2.5 pr-3 text-right text-on-surface tabular-nums">15 or more</td>
+<td class="py-2.5 text-right font-medium text-on-surface tabular-nums">0%</td>
+</tr>
+<tr>
+<td class="py-2.5 pr-3 font-medium text-on-surface">Priority</td>
+<td class="py-2.5 pr-3 text-right text-on-surface tabular-nums">10 or more</td>
+<td class="py-2.5 text-right font-medium text-on-surface tabular-nums">+10%</td>
+</tr>
+<tr>
+<td class="py-2.5 pr-3 font-medium text-on-surface">Rush</td>
+<td class="py-2.5 pr-3 text-right text-on-surface tabular-nums">5 or more</td>
+<td class="py-2.5 text-right font-medium text-on-surface tabular-nums">+20%</td>
+</tr>
+<tr>
+<td class="py-2.5 pr-3 font-medium text-on-surface">Express</td>
+<td class="py-2.5 pr-3 text-right text-on-surface tabular-nums">3 or more</td>
+<td class="py-2.5 text-right font-medium text-on-surface tabular-nums">+35%</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="mt-3 text-xs text-on-surface-variant">Under 3 working days cannot be quoted.</p>
+</section>
+</div>
+</main>
+</div>
+<!-- Footer -->
+<footer class="bg-surface border-t border-outline-variant flex justify-between items-center w-full px-6 py-3 text-sm text-on-surface-variant">
+<span>Pike Textiles Ltd</span>
+<div class="flex items-center gap-6">
+<a class="text-primary font-bold transition-colors duration-150" href="#">Price lists</a>
+<a class="hover:text-on-surface transition-colors duration-150" href="#">Rules</a>
+<a class="hover:text-on-surface transition-colors duration-150" href="#">Support</a>
+</div>
+</footer>
+</div>
+</body></html>

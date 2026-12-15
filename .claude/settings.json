@@ -1,0 +1,20 @@
+{
+  "enabledPlugins": {
+    "mermaid-api@mermaid": true,
+    "impeccable@impeccable": true
+  },
+  "extraKnownMarketplaces": {
+    "mermaid": {
+      "source": {
+        "source": "github",
+        "repo": "Mermaid-Chart/skills"
+      }
+    },
+    "impeccable": {
+      "source": {
+        "source": "github",
+        "repo": "pbakaus/impeccable"
+      }
+    }
+  }
+}

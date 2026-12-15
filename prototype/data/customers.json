@@ -1,0 +1,661 @@
+[
+  {
+    "id": "c-acme",
+    "name": "Acme Sofas Ltd",
+    "vatNumber": "GB123456789",
+    "type": "furniture_maker",
+    "contactName": "John Doe",
+    "contactEmail": "john.doe@example.com",
+    "contactPhone": "07700 900123",
+    "billingLine1": "12 Mill Lane",
+    "billingLine2": "Unit 4",
+    "billingCity": "Peterborough",
+    "billingPostcode": "PE1 1AB",
+    "billingCountry": "United Kingdom",
+    "paymentTermsDays": 30,
+    "notes": "Deliveries before 10am only.",
+    "active": true,
+    "fabrics": [
+      {
+        "id": "c-acme-fab-harlow",
+        "name": "Harlow Velvet",
+        "fabricTypeId": "velvet",
+        "rollWidthCm": 140,
+        "suppliedBy": "customer",
+        "active": true,
+        "colours": [
+          {
+            "id": "c-acme-hv-hv-012",
+            "name": "Teal",
+            "code": "HV-012",
+            "hex": "#1f6f6b"
+          },
+          {
+            "id": "c-acme-hv-hv-015",
+            "name": "Ochre",
+            "code": "HV-015",
+            "hex": "#c48a2c"
+          },
+          {
+            "id": "c-acme-hv-hv-018",
+            "name": "Rose",
+            "code": "HV-018",
+            "hex": "#c98b8b"
+          },
+          {
+            "id": "c-acme-hv-hv-021",
+            "name": "Sage",
+            "code": "HV-021",
+            "hex": "#8fa58a"
+          },
+          {
+            "id": "c-acme-hv-hv-024",
+            "name": "Navy",
+            "code": "HV-024",
+            "hex": "#263a5c"
+          },
+          {
+            "id": "c-acme-hv-hv-027",
+            "name": "Charcoal",
+            "code": "HV-027",
+            "hex": "#3b3b3d"
+          },
+          {
+            "id": "c-acme-hv-hv-030",
+            "name": "Mustard",
+            "code": "HV-030",
+            "hex": "#d0a338"
+          },
+          {
+            "id": "c-acme-hv-hv-033",
+            "name": "Ivory",
+            "code": "HV-033",
+            "hex": "#efe8d6"
+          }
+        ]
+      },
+      {
+        "id": "c-acme-fab-brook",
+        "name": "Brook Chenille",
+        "fabricTypeId": "chenille",
+        "rollWidthCm": 140,
+        "suppliedBy": "customer",
+        "active": true,
+        "colours": [
+          {
+            "id": "c-acme-bc-bc-101",
+            "name": "Oat",
+            "code": "BC-101",
+            "hex": "#d9cbb0"
+          },
+          {
+            "id": "c-acme-bc-bc-104",
+            "name": "Slate",
+            "code": "BC-104",
+            "hex": "#6b7378"
+          },
+          {
+            "id": "c-acme-bc-bc-107",
+            "name": "Moss",
+            "code": "BC-107",
+            "hex": "#6c7a4a"
+          },
+          {
+            "id": "c-acme-bc-bc-110",
+            "name": "Clay",
+            "code": "BC-110",
+            "hex": "#b0705a"
+          },
+          {
+            "id": "c-acme-bc-bc-113",
+            "name": "Ink",
+            "code": "BC-113",
+            "hex": "#2c3140"
+          },
+          {
+            "id": "c-acme-bc-bc-116",
+            "name": "Pebble",
+            "code": "BC-116",
+            "hex": "#a8a29a"
+          }
+        ]
+      },
+      {
+        "id": "c-acme-fab-marlow",
+        "name": "Marlow Linen",
+        "fabricTypeId": "linen",
+        "rollWidthCm": 150,
+        "suppliedBy": "pike",
+        "active": true,
+        "colours": [
+          {
+            "id": "c-acme-ml-ml-01",
+            "name": "Natural",
+            "code": "ML-01",
+            "hex": "#d8cfbd"
+          },
+          {
+            "id": "c-acme-ml-ml-02",
+            "name": "Flax",
+            "code": "ML-02",
+            "hex": "#c9b78f"
+          },
+          {
+            "id": "c-acme-ml-ml-03",
+            "name": "Stone",
+            "code": "ML-03",
+            "hex": "#a59d90"
+          },
+          {
+            "id": "c-acme-ml-ml-04",
+            "name": "Smoke",
+            "code": "ML-04",
+            "hex": "#7b7d80"
+          }
+        ]
+      }
+    ],
+    "addresses": [
+      {
+        "id": "c-acme-addr-leeds",
+        "label": "Leeds showroom",
+        "line1": "5 Canal Street",
+        "line2": "Unit 2",
+        "city": "Leeds",
+        "postcode": "LS1 4AB",
+        "zoneId": "uk-mainland",
+        "isDefault": true,
+        "active": true
+      },
+      {
+        "id": "c-acme-addr-glasgow",
+        "label": "Glasgow showroom",
+        "line1": "40 Buchanan Street",
+        "line2": "",
+        "city": "Glasgow",
+        "postcode": "G1 3LB",
+        "zoneId": "uk-mainland",
+        "isDefault": false,
+        "active": true
+      },
+      {
+        "id": "c-acme-addr-manchester",
+        "label": "Manchester showroom",
+        "line1": "18 Deansgate",
+        "line2": "",
+        "city": "Manchester",
+        "postcode": "M3 2BW",
+        "zoneId": "uk-mainland",
+        "isDefault": false,
+        "active": true
+      },
+      {
+        "id": "c-acme-addr-bristol",
+        "label": "Bristol showroom",
+        "line1": "7 Harbourside Walk",
+        "line2": "",
+        "city": "Bristol",
+        "postcode": "BS1 5TX",
+        "zoneId": "uk-mainland",
+        "isDefault": false,
+        "active": true
+      },
+      {
+        "id": "c-acme-addr-inverness",
+        "label": "Inverness showroom",
+        "line1": "3 Riverside Road",
+        "line2": "",
+        "city": "Inverness",
+        "postcode": "IV1 1QX",
+        "zoneId": "uk-remote",
+        "isDefault": false,
+        "active": true
+      }
+    ]
+  },
+  {
+    "id": "c-oakline",
+    "name": "Oakline Furniture Ltd",
+    "vatNumber": "GB234567890",
+    "type": "furniture_maker",
+    "contactName": "Priya Shah",
+    "contactEmail": "priya.shah@example.com",
+    "contactPhone": "07700 900456",
+    "billingLine1": "Oakline House",
+    "billingLine2": "Station Road",
+    "billingCity": "High Wycombe",
+    "billingPostcode": "HP11 2AA",
+    "billingCountry": "United Kingdom",
+    "paymentTermsDays": 30,
+    "notes": "",
+    "active": true,
+    "fabrics": [
+      {
+        "id": "c-oakline-fab-fenwick",
+        "name": "Fenwick Faux Leather",
+        "fabricTypeId": "faux-leather",
+        "rollWidthCm": 137,
+        "suppliedBy": "customer",
+        "active": true,
+        "colours": [
+          {
+            "id": "c-oak-fl-fl-01",
+            "name": "Tan",
+            "code": "FL-01",
+            "hex": "#a0703f"
+          },
+          {
+            "id": "c-oak-fl-fl-02",
+            "name": "Chestnut",
+            "code": "FL-02",
+            "hex": "#6e3b23"
+          },
+          {
+            "id": "c-oak-fl-fl-03",
+            "name": "Black",
+            "code": "FL-03",
+            "hex": "#1d1d1f"
+          },
+          {
+            "id": "c-oak-fl-fl-04",
+            "name": "Stone",
+            "code": "FL-04",
+            "hex": "#b8ad9c"
+          },
+          {
+            "id": "c-oak-fl-fl-05",
+            "name": "Oxblood",
+            "code": "FL-05",
+            "hex": "#5c1f24"
+          },
+          {
+            "id": "c-oak-fl-fl-06",
+            "name": "Navy",
+            "code": "FL-06",
+            "hex": "#24304a"
+          }
+        ]
+      },
+      {
+        "id": "c-oakline-fab-harlow",
+        "name": "Harlow Velvet",
+        "fabricTypeId": "velvet",
+        "rollWidthCm": 140,
+        "suppliedBy": "customer",
+        "active": true,
+        "colours": [
+          {
+            "id": "c-oak-hv-ohv-1",
+            "name": "Emerald",
+            "code": "OHV-1",
+            "hex": "#1d5c45"
+          },
+          {
+            "id": "c-oak-hv-ohv-2",
+            "name": "Plum",
+            "code": "OHV-2",
+            "hex": "#5b2c4f"
+          },
+          {
+            "id": "c-oak-hv-ohv-3",
+            "name": "Gold",
+            "code": "OHV-3",
+            "hex": "#bf9a3f"
+          },
+          {
+            "id": "c-oak-hv-ohv-4",
+            "name": "Dove",
+            "code": "OHV-4",
+            "hex": "#bdb8b2"
+          }
+        ]
+      }
+    ],
+    "addresses": [
+      {
+        "id": "c-oakline-addr-hq",
+        "label": "Head office",
+        "line1": "Oakline House",
+        "line2": "Station Road",
+        "city": "High Wycombe",
+        "postcode": "HP11 2AA",
+        "zoneId": "uk-mainland",
+        "isDefault": true,
+        "active": true
+      },
+      {
+        "id": "c-oakline-addr-belfast",
+        "label": "Belfast showroom",
+        "line1": "22 Donegall Place",
+        "line2": "",
+        "city": "Belfast",
+        "postcode": "BT1 5BH",
+        "zoneId": "uk-remote",
+        "isDefault": false,
+        "active": true
+      }
+    ]
+  },
+  {
+    "id": "c-kestrel",
+    "name": "Kestrel Home Retail",
+    "vatNumber": "GB345678901",
+    "type": "retailer",
+    "contactName": "Tom Reid",
+    "contactEmail": "tom.reid@example.com",
+    "contactPhone": "07700 900789",
+    "billingLine1": "Kestrel Park",
+    "billingLine2": "",
+    "billingCity": "Northampton",
+    "billingPostcode": "NN4 7PB",
+    "billingCountry": "United Kingdom",
+    "paymentTermsDays": 30,
+    "notes": "Short runs for in-store displays.",
+    "active": true,
+    "fabrics": [
+      {
+        "id": "c-kestrel-fab-alder",
+        "name": "Alder Chenille",
+        "fabricTypeId": "chenille",
+        "rollWidthCm": 140,
+        "suppliedBy": "customer",
+        "active": true,
+        "colours": [
+          {
+            "id": "c-kes-ac-ac-01",
+            "name": "Sand",
+            "code": "AC-01",
+            "hex": "#cbb994"
+          },
+          {
+            "id": "c-kes-ac-ac-02",
+            "name": "Sky",
+            "code": "AC-02",
+            "hex": "#8fb1c9"
+          },
+          {
+            "id": "c-kes-ac-ac-03",
+            "name": "Fern",
+            "code": "AC-03",
+            "hex": "#5f7d4e"
+          },
+          {
+            "id": "c-kes-ac-ac-04",
+            "name": "Rust",
+            "code": "AC-04",
+            "hex": "#a5552f"
+          },
+          {
+            "id": "c-kes-ac-ac-05",
+            "name": "Graphite",
+            "code": "AC-05",
+            "hex": "#4a4c50"
+          }
+        ]
+      }
+    ],
+    "addresses": [
+      {
+        "id": "c-kestrel-addr-northampton",
+        "label": "Northampton store",
+        "line1": "Kestrel Park",
+        "line2": "",
+        "city": "Northampton",
+        "postcode": "NN4 7PB",
+        "zoneId": "uk-mainland",
+        "isDefault": true,
+        "active": true
+      }
+    ]
+  },
+  {
+    "id": "c-marlow",
+    "name": "Marlow Interiors",
+    "vatNumber": "GB456789012",
+    "type": "retailer",
+    "contactName": "Hannah Okafor",
+    "contactEmail": "hannah.okafor@example.com",
+    "contactPhone": "07700 900321",
+    "billingLine1": "9 West Street",
+    "billingLine2": "",
+    "billingCity": "Marlow",
+    "billingPostcode": "SL7 2LS",
+    "billingCountry": "United Kingdom",
+    "paymentTermsDays": 45,
+    "notes": "",
+    "active": true,
+    "fabrics": [
+      {
+        "id": "c-marlow-fab-thames",
+        "name": "Thames Linen",
+        "fabricTypeId": "linen",
+        "rollWidthCm": 150,
+        "suppliedBy": "customer",
+        "active": true,
+        "colours": [
+          {
+            "id": "c-mar-tl-tl-1",
+            "name": "Chalk",
+            "code": "TL-1",
+            "hex": "#ece6da"
+          },
+          {
+            "id": "c-mar-tl-tl-2",
+            "name": "Putty",
+            "code": "TL-2",
+            "hex": "#c8bba5"
+          },
+          {
+            "id": "c-mar-tl-tl-3",
+            "name": "Willow",
+            "code": "TL-3",
+            "hex": "#9aa585"
+          },
+          {
+            "id": "c-mar-tl-tl-4",
+            "name": "Pewter",
+            "code": "TL-4",
+            "hex": "#80838a"
+          },
+          {
+            "id": "c-mar-tl-tl-5",
+            "name": "Indigo",
+            "code": "TL-5",
+            "hex": "#2f3f66"
+          },
+          {
+            "id": "c-mar-tl-tl-6",
+            "name": "Clay",
+            "code": "TL-6",
+            "hex": "#ad7357"
+          }
+        ]
+      }
+    ],
+    "addresses": [
+      {
+        "id": "c-marlow-addr-marlow",
+        "label": "Marlow store",
+        "line1": "9 West Street",
+        "line2": "",
+        "city": "Marlow",
+        "postcode": "SL7 2LS",
+        "zoneId": "uk-mainland",
+        "isDefault": true,
+        "active": true
+      },
+      {
+        "id": "c-marlow-addr-york",
+        "label": "York store",
+        "line1": "14 Stonegate",
+        "line2": "",
+        "city": "York",
+        "postcode": "YO1 8AS",
+        "zoneId": "uk-mainland",
+        "isDefault": false,
+        "active": true
+      }
+    ]
+  },
+  {
+    "id": "c-brightwater",
+    "name": "Brightwater Upholstery",
+    "vatNumber": "",
+    "type": "furniture_maker",
+    "contactName": "Owen Price",
+    "contactEmail": "owen.price@example.com",
+    "contactPhone": "07700 900654",
+    "billingLine1": "Unit 8, Riverside Works",
+    "billingLine2": "",
+    "billingCity": "Cardiff",
+    "billingPostcode": "CF10 4UW",
+    "billingCountry": "United Kingdom",
+    "paymentTermsDays": 30,
+    "notes": "",
+    "active": true,
+    "fabrics": [
+      {
+        "id": "c-brightwater-fab-severn",
+        "name": "Severn Velvet",
+        "fabricTypeId": "velvet",
+        "rollWidthCm": 140,
+        "suppliedBy": "customer",
+        "active": true,
+        "colours": [
+          {
+            "id": "c-bri-sv-sv-1",
+            "name": "Bottle",
+            "code": "SV-1",
+            "hex": "#24493a"
+          },
+          {
+            "id": "c-bri-sv-sv-2",
+            "name": "Claret",
+            "code": "SV-2",
+            "hex": "#6a2232"
+          },
+          {
+            "id": "c-bri-sv-sv-3",
+            "name": "Biscuit",
+            "code": "SV-3",
+            "hex": "#c9a77c"
+          }
+        ]
+      }
+    ],
+    "addresses": [
+      {
+        "id": "c-brightwater-addr-cardiff",
+        "label": "Cardiff works",
+        "line1": "Unit 8, Riverside Works",
+        "line2": "",
+        "city": "Cardiff",
+        "postcode": "CF10 4UW",
+        "zoneId": "uk-mainland",
+        "isDefault": true,
+        "active": true
+      }
+    ]
+  },
+  {
+    "id": "c-fernhill",
+    "name": "Fernhill Fabrics",
+    "vatNumber": "GB567890123",
+    "type": "fabric_brand",
+    "contactName": "Grace Lin",
+    "contactEmail": "grace.lin@example.com",
+    "contactPhone": "07700 900987",
+    "billingLine1": "2 Weavers Yard",
+    "billingLine2": "",
+    "billingCity": "Macclesfield",
+    "billingPostcode": "SK11 6AB",
+    "billingCountry": "United Kingdom",
+    "paymentTermsDays": 30,
+    "notes": "",
+    "active": true,
+    "fabrics": [
+      {
+        "id": "c-fernhill-fab-heath",
+        "name": "Heath Chenille",
+        "fabricTypeId": "chenille",
+        "rollWidthCm": 140,
+        "suppliedBy": "customer",
+        "active": true,
+        "colours": [
+          {
+            "id": "c-fer-hc-hc-1",
+            "name": "Heather",
+            "code": "HC-1",
+            "hex": "#8c6d8f"
+          },
+          {
+            "id": "c-fer-hc-hc-2",
+            "name": "Bracken",
+            "code": "HC-2",
+            "hex": "#9a6b3f"
+          },
+          {
+            "id": "c-fer-hc-hc-3",
+            "name": "Lichen",
+            "code": "HC-3",
+            "hex": "#a3ad8a"
+          },
+          {
+            "id": "c-fer-hc-hc-4",
+            "name": "Peat",
+            "code": "HC-4",
+            "hex": "#4d3b2f"
+          },
+          {
+            "id": "c-fer-hc-hc-5",
+            "name": "Mist",
+            "code": "HC-5",
+            "hex": "#c5cbd0"
+          },
+          {
+            "id": "c-fer-hc-hc-6",
+            "name": "Gorse",
+            "code": "HC-6",
+            "hex": "#d4b13d"
+          },
+          {
+            "id": "c-fer-hc-hc-7",
+            "name": "Bilberry",
+            "code": "HC-7",
+            "hex": "#3f3a63"
+          },
+          {
+            "id": "c-fer-hc-hc-8",
+            "name": "Flint",
+            "code": "HC-8",
+            "hex": "#6f7174"
+          }
+        ]
+      }
+    ],
+    "addresses": [
+      {
+        "id": "c-fernhill-addr-macclesfield",
+        "label": "Macclesfield mill",
+        "line1": "2 Weavers Yard",
+        "line2": "",
+        "city": "Macclesfield",
+        "postcode": "SK11 6AB",
+        "zoneId": "uk-mainland",
+        "isDefault": true,
+        "active": true
+      },
+      {
+        "id": "c-fernhill-addr-london",
+        "label": "London studio",
+        "line1": "31 Clerkenwell Road",
+        "line2": "",
+        "city": "London",
+        "postcode": "EC1M 5RN",
+        "zoneId": "uk-mainland",
+        "isDefault": false,
+        "active": true
+      }
+    ]
+  }
+]
