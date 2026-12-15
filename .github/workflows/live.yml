@@ -1,0 +1,54 @@
+# Live checks: the whole browser suite against the live link (spec 0001, AC-13), after each
+# production deploy, every day at 07:00 UTC, and when started by hand from the Actions tab.
+# GitHub runs dispatch and scheduled workflows from the file on main. These runs show in the Actions
+# tab, not as checks on a commit, so they never touch the CI badge or the deploy gate.
+name: Live checks
+
+on:
+  repository_dispatch:
+    types: [vercel.deployment.promoted, vercel.deployment.success]
+  schedule:
+    - cron: '0 7 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  # When both events arrive for one deploy, the later run replaces the earlier: one run per deploy.
+  group: live-${{ github.event.client_payload.git.sha || github.run_id }}
+  cancel-in-progress: true
+
+env:
+  PLAYWRIGHT_BASE_URL: https://pike-quote-builder.vercel.app
+
+defaults:
+  run:
+    working-directory: prototype
+
+jobs:
+  live-site:
+    name: Live site
+    # Vercel also sends events for preview deployments; only production counts here.
+    if: github.event_name != 'repository_dispatch' || github.event.client_payload.environment == 'production'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.client_payload.git.sha || github.sha }} # the commit Vercel deployed
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: prototype/package.json
+          cache: npm
+          cache-dependency-path: prototype/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npm run test:e2e
+      - name: Keep the traces of failed tests
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-traces-live-site
+          path: prototype/test-results/
+          retention-days: 7
