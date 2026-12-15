@@ -77,16 +77,16 @@ Capture how this repo works (stack, commands, data stays out of the screens, sen
 Put the prototype on a public link so reviewers can try it in one click, and prove the deploy path before the bigger change lands.
 **Done when:** a public link opens the quotes list with the demo data, PQ-2027-0001 shows £10,712.69, Reset demo data works, and the README's live link and GitHub link are filled in.
 - [x] Design it (spec): `/architect publish a live demo`
-- [ ] Build it: `/develop publish a live demo`
+- [x] Build it: `/develop publish a live demo`
    - [x] App ready to publish: Next.js patch and clean build, noindex, titles, sidebar notice, live test switch (AC-2, AC-4, AC-5, AC-9, AC-10)
    - [x] Public repo with private commit email (AC-6)
    - [x] Vercel project deploying from main (AC-1, AC-7, AC-9)
-   - [ ] Live checks, README links, preview check (AC-1, AC-2, AC-3, AC-4, AC-7, AC-8)
+   - [x] Live checks, README links, preview check (AC-1, AC-2, AC-3, AC-4, AC-7, AC-8)
 - [ ] Verify it: `/check verify publish a live demo`
 - [ ] Test it: `/test publish a live demo`
 - [ ] Review it (fresh model): `/check review publish a live demo`
 - [ ] Document it: `/document publish a live demo`
-Spec [0001](../specs/0001-publish-live-demo.md)
+Spec [0001](../specs/0001-publish-live-demo/index.md) · code in `prototype/next.config.ts`, `prototype/app/layout.tsx`, `prototype/components/AppShell.tsx`, `prototype/playwright.config.ts` · live at https://pike-quote-builder.vercel.app
 
 ## Slice 2: Several items
 

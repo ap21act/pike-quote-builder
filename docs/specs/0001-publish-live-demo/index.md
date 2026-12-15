@@ -7,18 +7,6 @@
 
 The prototype goes on a public link so reviewers of the university brief can try it in one click, with its code in a public GitHub repo. Vercel hosts it (the company behind Next.js, free Hobby plan), and every push to `main` redeploys it. The demo stays out of search results and says on screen that it is a prototype, so nobody mistakes it for a real Pike Textiles service. Nothing about prices or the engine changes.
 
-## Context
-
-> ⚠️ Premise note: a public link puts the exact Next.js version in front of anyone. The app pins `next` `^15.4.9`, and Next.js had several security advisories in late 2025 (fixed in later 15.x patches); Vercel has refused to deploy affected versions before. Going public on an unpatched version invites a blocked deploy or a real exposure. The right framing is "patch, then publish": upgrade to the latest 15.x patch as the first build task, not as an afterthought.
-
-The prototype only runs on this computer (`npm run dev`). The README promises reviewers a live link and a GitHub link, and decision #6 in `docs/decisions.md` says reviewers should be able to try it in one click, with no login. The submission deadline is close, so this has to be quick, cheap (free), and low risk.
-
-The app is a client side Next.js 15 App Router app: all data is JSON bundled into the build, and each visitor's changes are saved only in their own browser (localStorage). There is no database, no API, no secret and no environment variable. Dynamic routes such as `/quotes/[id]` must work for quotes that a visitor creates in their browser, which have no page generated in advance.
-
-The app uses the real Pike Textiles name with estimated rates and made up customers. A public, searchable copy could be mistaken for a real Pike service. The repo also has no remote yet, and its one commit carries a personal email that a public repo would publish.
-
-If nothing is decided, the README keeps "to follow", reviewers can only read screenshots, and the most visible part of the submission is missing.
-
 ## Requirements
 
 **User stories**:
@@ -39,56 +27,6 @@ If nothing is decided, the README keeps "to follow", reviewers can only read scr
 - **AC-9**: The production build succeeds on Vercel with `next` on the latest 15.x patch (15.5.31 on 15 Dec 2026, in `package-lock.json`) and no `npm audit` advisory against Next.js's own code. The one advisory `npm audit` reports against `next` comes from the PostCSS it bundles; it is recorded in Consequences and accepted (updated 15 Dec 2026, see below). After the first deploy, a failed build leaves the previous deployment live.
 - **AC-10**: Without `PLAYWRIGHT_BASE_URL`, `npm run test:e2e` behaves as today: it starts its own dev server on port 3123. The 61 unit tests still pass.
 
-## Options considered
-
-### Option 1: Vercel, Hobby plan, connected to the GitHub repo
-
-Import the repo into a Vercel project with root directory `prototype`. Vercel detects Next.js, builds it, serves every route including dynamic ones, deploys `main` to production and other branches to previews.
-
-**Pros**:
-- Built by the Next.js team: the app deploys with no adapter and no code change to its routes.
-- Free for non commercial use; the Vercel connector is already connected here and its CLI is installed.
-- Git integration gives automatic production and preview deploys with no CI to write.
-
-**Cons**:
-- Hobby is for non commercial use only, so Pike running it for real would need a paid plan or another host.
-- The CLI is signed out and Vercel's GitHub app needs access to the repo, both one time steps only the author can do.
-- Ties the deploy setup to one vendor's project settings, which live outside the repo.
-
-### Option 2: Cloudflare Workers with the OpenNext adapter
-
-Add the OpenNext Cloudflare adapter and a `wrangler` config, then deploy to Workers.
-
-**Pros**:
-- Generous free plan with no commercial use restriction; `wrangler` is already installed.
-- Fast edge hosting.
-
-**Cons**:
-- Adds an adapter, a config file and a second build step that must keep pace with Next.js releases.
-- Runtime differences from Node can surface as bugs that only appear once deployed.
-
-### Option 3: Netlify
-
-Connect the repo to Netlify, which runs Next.js through its own runtime.
-
-**Pros**:
-- Good Next.js support and a free plan; Git based deploys like Vercel.
-
-**Cons**:
-- No CLI or connector set up here, so more setup for the same result.
-- Next.js support goes through Netlify's adapter, one step removed from the framework's own host.
-
-### Option 4: GitHub Pages with a static export
-
-Set `output: 'export'` and publish the static files to Pages next to the repo.
-
-**Pros**:
-- Free, simple, and lives next to the code.
-
-**Cons**:
-- A static export cannot serve `/quotes/[id]` or `/customers/[id]` for records created in the browser, so those routes would need rewriting to query strings: real code churn days before a deadline.
-- No preview deploys without extra CI.
-
 ## Decision
 
 **Chosen option**: Option 1: Vercel, Hobby plan, connected to the GitHub repo
@@ -99,11 +37,7 @@ Host the prototype on Vercel as the project `pike-quote-builder` (root directory
 
 ## Rationale
 
-The forces are a close deadline, a zero budget, and an app whose dynamic routes must work for data that only exists in the visitor's browser. Vercel is the one option that serves this Next.js app exactly as it runs locally, with nothing added to the codebase: no adapter to maintain (Cloudflare), no route rewrite (GitHub Pages), no new tooling to set up (Netlify). Boring and proven matters more than edge speed for a demo a handful of reviewers will open.
-
-The Hobby plan's non commercial limit fits a university submission. It becomes a real constraint only if Pike adopts the tool, at which point the at scale design (a database and an API) changes the hosting question anyway.
-
-Connecting the repo, rather than deploying by hand, keeps the promise in the README honest: the live demo is always the code reviewers read on GitHub. Keeping the demo out of search with a header plus a meta tag (and deliberately no `robots.txt` block, which would stop crawlers from seeing the noindex at all) protects Pike's name without hiding the link from reviewers.
+Why Vercel over Cloudflare Workers, Netlify and GitHub Pages, and the full context: see [rationale.md](rationale.md).
 
 ## Feature design
 
@@ -176,7 +110,7 @@ Tracer Bullet: make the app ready, then get the thinnest real thread live (repo 
 6. [x] Ask the author, then `gh repo create ap21act/pike-quote-builder --public --source . --push` (default branch `main`, no license), satisfies **AC-6**
 7. [x] The author imports the repo in the Vercel dashboard as project `pike-quote-builder`, Root Directory `prototype`, default Standard Protection; the first production deploy runs. Read the stable production alias back through the Vercel connector and confirm the root directory setting, satisfies **AC-1**, **AC-7**, **AC-9**
 8. [x] Check the live site on the stable alias: run the browser tests with `PLAYWRIGHT_BASE_URL` set to it, `curl -I` the home page, a quote page and a 404 path for the header, check the meta tag, and try Reset demo data, satisfies **AC-1**, **AC-2**, **AC-3**, **AC-4**
-9. Replace the README's "to follow" line with the real production and GitHub links and the rights line, add decision #52 (host and public demo) to `docs/decisions.md`, push to `main`, and confirm production redeploys on its own. Then push a throwaway branch, confirm its preview refuses a visitor with no Vercel login, and delete the branch, satisfies **AC-7**, **AC-8**
+9. [x] Replace the README's "to follow" line with the real production and GitHub links and the rights line, add decision #52 (host and public demo) to `docs/decisions.md`, push to `main`, and confirm production redeploys on its own. Then push a throwaway branch, confirm its preview refuses a visitor with no Vercel login, and delete the branch, satisfies **AC-7**, **AC-8**
 
 ## Consequences
 
