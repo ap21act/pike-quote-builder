@@ -5,6 +5,7 @@ A prototype Configure-Price-Quote tool for Pike Textiles. A designer describes a
 data and rules that are kept separate from the screen.
 
 Work in progress. To run the prototype and its tests, see [`prototype/README.md`](prototype/README.md).
+[![CI](https://github.com/ap21act/pike-quote-builder/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ap21act/pike-quote-builder/actions/workflows/ci.yml)
 Live demo: https://pike-quote-builder.vercel.app (a prototype: the rates are estimates, and your changes
 stay in your own browser). Code: https://github.com/ap21act/pike-quote-builder
 
