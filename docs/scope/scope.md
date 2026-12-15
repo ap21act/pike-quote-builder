@@ -82,7 +82,7 @@ Put the prototype on a public link so reviewers can try it in one click, and pro
    - [x] Public repo with private commit email (AC-6)
    - [x] Vercel project deploying from main (AC-1, AC-7, AC-9)
    - [x] Live checks, README links, preview check (AC-1, AC-2, AC-3, AC-4, AC-7, AC-8)
-   - [ ] Header checks in the test suite, CI workflow green on GitHub (AC-10, AC-11, AC-14)
+   - [x] Header checks in the test suite, CI workflow green on GitHub (AC-10, AC-11, AC-14)
    - [ ] Live checks workflow, Vercel deploy gate, README badge (AC-7, AC-12, AC-13, AC-15)
 - [ ] Verify it: `/check verify publish a live demo` (AC-1 to AC-10 passed on 15 Dec 2026; AC-11 to AC-15 still to verify)
 - [ ] Test it: `/test publish a live demo`
