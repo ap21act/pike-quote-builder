@@ -79,8 +79,8 @@ Put the prototype on a public link so reviewers can try it in one click, and pro
 - [x] Design it (spec): `/architect publish a live demo`
 - [ ] Build it: `/develop publish a live demo`
    - [x] App ready to publish: Next.js patch and clean build, noindex, titles, sidebar notice, live test switch (AC-2, AC-4, AC-5, AC-9, AC-10)
-   - [ ] Public repo with private commit email (AC-6)
-   - [ ] Vercel project deploying from main (AC-1, AC-7, AC-9)
+   - [x] Public repo with private commit email (AC-6)
+   - [x] Vercel project deploying from main (AC-1, AC-7, AC-9)
    - [ ] Live checks, README links, preview check (AC-1, AC-2, AC-3, AC-4, AC-7, AC-8)
 - [ ] Verify it: `/check verify publish a live demo`
 - [ ] Test it: `/test publish a live demo`

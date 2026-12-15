@@ -9,7 +9,7 @@ TypeScript that reads them.
 
 ## Run it
 
-Needs Node.js 22 or later.
+Needs Node.js 24 (the live demo on Vercel runs Node 24.x too).
 
 ```bash
 npm install
