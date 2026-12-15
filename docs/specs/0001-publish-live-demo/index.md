@@ -163,7 +163,7 @@ Continuous integration (added 15 Dec 2026), still Tracer Bullet: first prove the
 11. [x] Add `.github/workflows/ci.yml` exactly as in the API surface table. Ask the author, push to `main`, and watch both jobs go green on GitHub, satisfies **AC-11**
 12. [x] Add `.github/workflows/live.yml` as in the API surface table and push it. Start it once with `gh workflow run "Live checks"` and see it pass, then confirm the next production deploy starts a run by itself, and record which event types arrived and the `client_payload.environment` value seen; drop any event type that never arrives. If no dispatch run appears at all, record that in Follow-up (the daily and manual runs still cover the live link), satisfies **AC-13**
 13. [x] The author turns on Deployment Checks in the Vercel project, picking the two CI checks from Vercel's list; record the exact strings in the API surface row. Prove the gate with the exact steps in Critical test scenarios. If Hobby does not offer the setting, record the AC-12 fallback in Consequences instead, satisfies **AC-12**, **AC-7**
-14. [ ] Add the CI badge to the live demo line of the root README, add decision #53 (CI and the deploy gate) to `docs/decisions.md`, push, and check the badge shows passing, satisfies **AC-15**
+14. [x] Add the CI badge to the live demo line of the root README, add decision #53 (CI and the deploy gate) to `docs/decisions.md`, push, and check the badge shows passing, satisfies **AC-15**
 
 ## Consequences
 
