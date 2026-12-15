@@ -166,6 +166,10 @@ export function AppShell({
             <div className="text-xs text-on-surface-variant truncate px-0.5">{ROLE_LABELS[currentUser.role]}</div>
           </div>
         </div>
+        {/* The demo is public, so say plainly what it is (spec 0001, AC-5). */}
+        <p data-testid="prototype-notice" className="text-xs leading-snug text-on-surface-variant px-1">
+          Prototype for a university brief. Rates are estimates, and your changes stay in this browser.
+        </p>
         <button
           type="button"
           onClick={handleReset}

@@ -24,19 +24,21 @@ const sourceCodePro = Source_Code_Pro({
   display: 'swap',
 });
 
+// The public demo stays out of search results and is labelled as a prototype (spec 0001).
 export const metadata: Metadata = {
-  title: 'Pike Quote Builder',
+  title: 'Pike Quote Builder (prototype)',
   description:
     'B2B swatch book quoting, live pricing engine, customer fabric libraries, and production configuration for Pike Textiles Ltd.',
+  robots: { index: false, follow: false },
   openGraph: {
-    title: 'Pike Quote Builder',
+    title: 'Pike Quote Builder (prototype)',
     description:
       'B2B swatch book quoting, live pricing engine, customer fabric libraries, and production configuration for Pike Textiles Ltd.',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Pike Quote Builder',
+    title: 'Pike Quote Builder (prototype)',
     description:
       'B2B swatch book quoting, live pricing engine, customer fabric libraries, and production configuration for Pike Textiles Ltd.',
   },

@@ -114,3 +114,12 @@ test('sending locks the quote and its price', async ({ page }) => {
   await expect(row).toContainText('Sent');
   await expect(row).toContainText('£10,712.69');
 });
+
+test('the public demo says it is a prototype and stays out of search (spec 0001)', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByTestId('prototype-notice')).toHaveText(
+    'Prototype for a university brief. Rates are estimates, and your changes stay in this browser.',
+  );
+  await expect(page).toHaveTitle('Pike Quote Builder (prototype)');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
+});

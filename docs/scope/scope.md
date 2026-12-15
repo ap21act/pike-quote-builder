@@ -23,7 +23,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | J | Switch user and admin permissions | Before workflow | existing |
 | K | Excel import and export | Before workflow | existing |
 | 1 | Project context and conventions | Foundation | planned |
-| 2 | Publish a live demo | Slice 1 | planned |
+| 2 | Publish a live demo | Slice 1 | in-progress |
 | 3 | Several items per quote | Slice 2 | planned |
 | 4 | Items on the proposed quote and export | Slice 3 | planned |
 
@@ -73,10 +73,20 @@ Capture how this repo works (stack, commands, data stays out of the screens, sen
 
 ## Slice 1: Live demo
 
-### 2. Publish a live demo · needs a decision
+### 2. Publish a live demo · in-progress
 Put the prototype on a public link so reviewers can try it in one click, and prove the deploy path before the bigger change lands.
 **Done when:** a public link opens the quotes list with the demo data, PQ-2027-0001 shows £10,712.69, Reset demo data works, and the README's live link and GitHub link are filled in.
-- [ ] Design it (spec): `/architect publish a live demo`
+- [x] Design it (spec): `/architect publish a live demo`
+- [ ] Build it: `/develop publish a live demo`
+   - [x] App ready to publish: Next.js patch and clean build, noindex, titles, sidebar notice, live test switch (AC-2, AC-4, AC-5, AC-9, AC-10)
+   - [ ] Public repo with private commit email (AC-6)
+   - [ ] Vercel project deploying from main (AC-1, AC-7, AC-9)
+   - [ ] Live checks, README links, preview check (AC-1, AC-2, AC-3, AC-4, AC-7, AC-8)
+- [ ] Verify it: `/check verify publish a live demo`
+- [ ] Test it: `/test publish a live demo`
+- [ ] Review it (fresh model): `/check review publish a live demo`
+- [ ] Document it: `/document publish a live demo`
+Spec [0001](../specs/0001-publish-live-demo.md)
 
 ## Slice 2: Several items
 
