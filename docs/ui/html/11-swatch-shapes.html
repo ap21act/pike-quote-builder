@@ -1,0 +1,550 @@
+<!DOCTYPE html><html lang="en-GB"><head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Swatch Shapes — Pike Quote Builder</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Nunito+Sans:wght@600;700;800&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  content: [
+    "./screens/**/*.{html,js}",
+    "./components/**/*.{html,js}",
+    "./*.html",
+  ],
+  theme: {
+    extend: {
+      colors: {
+        primary: '#002e31',
+        'primary-container': '#00464a',
+        'primary-hover': '#005155',
+        'on-primary': '#ffffff',
+        'on-primary-container': '#7cb3b7',
+        'primary-fixed': '#b4ecf1',
+        'on-primary-fixed': '#002022',
+        secondary: '#4c6264',
+        'secondary-container': '#cce4e6',
+        'on-secondary': '#ffffff',
+        'on-secondary-container': '#506669',
+        neutral: '#f8f9f9',
+        accent: '#002e31',
+        surface: '#f8f9f9',
+        'surface-bright': '#f8f9f9',
+        'surface-dim': '#d9dada',
+        'surface-container-lowest': '#ffffff',
+        'surface-container-low': '#f3f4f3',
+        'surface-container': '#edeeee',
+        'surface-container-high': '#e7e8e8',
+        'surface-container-highest': '#e1e3e2',
+        'surface-variant': '#e1e3e2',
+        background: '#f8f9f9',
+        'on-background': '#191c1c',
+        'on-surface': '#191c1c',
+        'on-surface-variant': '#404849',
+        'text-primary': '#191c1c',
+        'text-secondary': '#404849',
+        'text-muted': '#707979',
+        border: '#bfc8c9',
+        outline: '#707979',
+        'outline-variant': '#bfc8c9',
+        'border-subtle': '#edeeee',
+        error: '#ba1a1a',
+        'error-container': '#ffdad6',
+        'on-error-container': '#93000a',
+        success: '#1f6b45',
+        'success-container': '#e3f3eb',
+        warning: '#9a5b00',
+        'warning-container': '#fef3dc',
+      },
+      fontFamily: {
+        sans: ['"Inter"', 'sans-serif'],
+        display: ['"Nunito Sans"', 'sans-serif'],
+        headline: ['"Nunito Sans"', 'sans-serif'],
+        title: ['"Nunito Sans"', 'sans-serif'],
+        body: ['"Inter"', 'sans-serif'],
+        label: ['"Inter"', 'sans-serif'],
+        mono: ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '1.2', fontWeight: '700' }],
+        'display-lg-mobile': ['36px', { lineHeight: '1.25', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '1.25', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '1.25', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '1.3', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '1.3', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '1.5', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '1.5', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '1.5', fontWeight: '500' }],
+      },
+      borderRadius: {
+        sm: '2px',
+        DEFAULT: '4px',
+        md: '6px',
+        lg: '8px',
+        xl: '12px',
+        full: '9999px',
+      },
+      spacing: {
+        xs: '4px',
+        sm: '8px',
+        md: '16px',
+        lg: '24px',
+        xl: '32px',
+      },
+      transitionDuration: {
+        fast: '150ms',
+        standard: '250ms',
+      },
+      transitionTimingFunction: {
+        fast: 'ease-out',
+        standard: 'ease-in-out',
+      },
+    },
+  },
+  plugins: [],
+};</script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .font-mono-code { font-family: 'Source Code Pro', monospace; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20; }
+    [hidden] { display: none !important; }
+    .linen-header {
+      background-image: repeating-linear-gradient(0deg, rgba(0, 46, 49, 0.015) 0px, rgba(0, 46, 49, 0.015) 1px, transparent 1px, transparent 3px),
+        repeating-linear-gradient(90deg, rgba(0, 46, 49, 0.015) 0px, rgba(0, 46, 49, 0.015) 1px, transparent 1px, transparent 3px);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased min-h-screen flex">
+  <!-- Left Sidebar Navigation (240px fixed) -->
+  <aside class="w-60 shrink-0 bg-surface-container-low border-r border-outline-variant flex flex-col justify-between min-h-screen sticky top-0 p-4">
+    <div>
+      <div class="px-2 pt-1 pb-5">
+        <div class="text-title-lg font-bold font-headline text-primary tracking-tight">Pike Quote Builder</div>
+        <div class="text-label-sm text-on-surface-variant mt-1">Today is 14 Dec 2026</div>
+      </div>
+      <nav aria-label="Main navigation" class="space-y-1">
+        <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="../quotes-list/QuotesList.html">
+          <span class="material-symbols-outlined text-title-lg">request_quote</span>
+          <span class="text-body-sm">Quotes</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="../customers-list/CustomersList.html">
+          <span class="material-symbols-outlined text-title-lg">group</span>
+          <span class="text-body-sm">Customers</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="../products/Products.html">
+          <span class="material-symbols-outlined text-title-lg">chair</span>
+          <span class="text-body-sm">Products</span>
+        </a>
+        <div class="pt-5 pb-1 px-3">
+          <span class="text-label-sm font-semibold tracking-wider text-on-surface-variant/80">Admin</span>
+        </div>
+        <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="../price-lists/PriceLists.html">
+          <span class="material-symbols-outlined text-title-lg">price_change</span>
+          <span class="text-body-sm">Price lists</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="../shipping-rates/ShippingRates.html">
+          <span class="material-symbols-outlined text-title-lg">local_shipping</span>
+          <span class="text-body-sm">Shipping rates</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="../book-formats/BookFormats.html">
+          <span class="material-symbols-outlined text-title-lg">menu_book</span>
+          <span class="text-body-sm">Book formats</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-secondary-container/60 text-primary font-bold transition-colors duration-150" href="../swatch-shapes/SwatchShapes.html">
+          <span class="material-symbols-outlined text-title-lg">shapes</span>
+          <span class="text-body-sm">Swatch shapes</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="../rules/Rules.html">
+          <span class="material-symbols-outlined text-title-lg">rule</span>
+          <span class="text-body-sm">Rules</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="../non-working-days/NonWorkingDays.html">
+          <span class="material-symbols-outlined text-title-lg">event_busy</span>
+          <span class="text-body-sm">Non-working days</span>
+        </a>
+      </nav>
+    </div>
+    <div class="pt-4 border-t border-outline-variant/60 px-2">
+      <div class="flex items-center gap-3">
+        <div aria-label="Jane Smith" class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center text-label-sm font-bold font-headline shrink-0">JS</div>
+        <div class="min-w-0">
+          <div class="text-body-sm font-semibold text-on-surface truncate">Jane Smith</div>
+          <div class="text-label-sm text-on-surface-variant truncate">Designer</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="bg-surface linen-header sticky top-0 z-20 px-6 py-3.5 flex flex-wrap justify-between items-center gap-3 shadow-sm">
+      <div class="flex items-center gap-3">
+        <h1 class="text-title-lg font-bold font-headline text-primary tracking-tight">Swatch shapes &amp; tooling</h1>
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-label-sm font-medium bg-surface-container-high text-on-surface-variant border border-outline-variant/50">2027 Q2 draft</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <div class="inline-flex items-center rounded-lg border border-outline-variant bg-surface-container-lowest overflow-hidden">
+          <button class="inline-flex items-center gap-1.5 px-3 py-2 text-body-sm font-medium text-on-surface hover:bg-surface-container transition-colors" type="button">
+            <span class="material-symbols-outlined text-title-lg">upload_file</span>
+            <span>Import Excel / JSON</span>
+          </button>
+          <div class="w-px h-5 bg-outline-variant"></div>
+          <button class="inline-flex items-center gap-1.5 px-3 py-2 text-body-sm font-medium text-on-surface hover:bg-surface-container transition-colors" type="button">
+            <span class="material-symbols-outlined text-title-lg">download</span>
+            <span>Export Excel / JSON</span>
+          </button>
+        </div>
+        <button class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-body-sm font-semibold text-on-primary bg-primary-container hover:bg-primary transition-colors duration-150" type="button">
+          <span class="material-symbols-outlined text-title-lg">add</span>
+          <span>Add shape</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 p-6 max-w-7xl w-full mx-auto space-y-6">
+      <section class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden">
+        <div class="p-6 border-b border-outline-variant/70">
+          <h2 class="text-body-md font-bold font-headline text-on-surface">Swatch shape cutting factors &amp; die tooling</h2>
+          <p class="text-label-sm text-on-surface-variant mt-0.5">Every shape is fitted to a page by its bounding box (width × height). Extra waste % only counts fabric lost outside the bounding box (such as die spacing).</p>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-body-sm">
+            <thead>
+              <tr class="border-b border-outline-variant bg-surface-container-low/60 text-label-sm font-semibold text-on-surface-variant">
+                <th class="py-3 pl-6 pr-4">Shape</th>
+                <th class="py-3 px-4 text-right">Time factor</th>
+                <th class="py-3 px-4 text-right">Extra waste (%)</th>
+                <th class="py-3 px-4 text-right">Tooling charge (£)</th>
+                <th class="py-3 px-4">Status</th>
+                <th class="py-3 pl-4 pr-6 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant/50 tabular-nums">
+              <tr>
+                <td class="py-3.5 pl-6 pr-4 font-semibold text-on-surface">
+                  <span class="inline-flex items-center gap-2">
+                    <span class="material-symbols-outlined text-title-lg text-primary">crop_square</span>
+                    <span>Rectangle</span>
+                  </span>
+                </td>
+                <td class="py-3.5 px-4 text-right">
+                  <input aria-label="Rectangle time factor" class="w-20 text-right px-2.5 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-body-sm focus:outline-none focus:ring-2 focus:ring-primary-container/30" type="text" value="1.00">
+                </td>
+                <td class="py-3.5 px-4 text-right">
+                  <input aria-label="Rectangle extra waste" class="w-20 text-right px-2.5 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-body-sm focus:outline-none focus:ring-2 focus:ring-primary-container/30" type="text" value="0.00">
+                </td>
+                <td class="py-3.5 px-4 text-right">
+                  <input aria-label="Rectangle tooling charge" class="w-24 text-right px-2.5 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-body-sm focus:outline-none focus:ring-2 focus:ring-primary-container/30" type="text" value="0.00">
+                </td>
+                <td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-lg text-label-sm font-medium bg-success-container text-success">Active</span></td>
+                <td class="py-3.5 pl-4 pr-6 text-right"><button class="text-label-sm font-semibold text-primary-container hover:text-primary" type="button">Archive</button></td>
+              </tr>
+              <tr>
+                <td class="py-3.5 pl-6 pr-4 font-semibold text-on-surface">
+                  <span class="inline-flex items-center gap-2">
+                    <span class="material-symbols-outlined text-title-lg text-primary">circle</span>
+                    <span>Circle</span>
+                  </span>
+                </td>
+                <td class="py-3.5 px-4 text-right">
+                  <input aria-label="Circle time factor" class="w-20 text-right px-2.5 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-body-sm focus:outline-none focus:ring-2 focus:ring-primary-container/30" type="text" value="1.30">
+                </td>
+                <td class="py-3.5 px-4 text-right">
+                  <input aria-label="Circle extra waste" class="w-20 text-right px-2.5 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-body-sm focus:outline-none focus:ring-2 focus:ring-primary-container/30" type="text" value="0.00">
+                </td>
+                <td class="py-3.5 px-4 text-right">
+                  <input aria-label="Circle tooling charge" class="w-24 text-right px-2.5 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-body-sm font-semibold focus:outline-none focus:ring-2 focus:ring-primary-container/30" type="text" value="80.00">
+                </td>
+                <td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-lg text-label-sm font-medium bg-success-container text-success">Active</span></td>
+                <td class="py-3.5 pl-4 pr-6 text-right"><button class="text-label-sm font-semibold text-primary-container hover:text-primary" type="button">Archive</button></td>
+              </tr>
+              <tr>
+                <td class="py-3.5 pl-6 pr-4 font-semibold text-on-surface">
+                  <span class="inline-flex items-center gap-2">
+                    <span class="material-symbols-outlined text-title-lg text-primary">fitbit_push_ups</span>
+                    <span>Oval</span>
+                  </span>
+                </td>
+                <td class="py-3.5 px-4 text-right">
+                  <input aria-label="Oval time factor" class="w-20 text-right px-2.5 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-body-sm focus:outline-none focus:ring-2 focus:ring-primary-container/30" type="text" value="1.30">
+                </td>
+                <td class="py-3.5 px-4 text-right">
+                  <input aria-label="Oval extra waste" class="w-20 text-right px-2.5 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-body-sm focus:outline-none focus:ring-2 focus:ring-primary-container/30" type="text" value="0.00">
+                </td>
+                <td class="py-3.5 px-4 text-right">
+                  <input aria-label="Oval tooling charge" class="w-24 text-right px-2.5 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-body-sm font-semibold focus:outline-none focus:ring-2 focus:ring-primary-container/30" type="text" value="80.00">
+                </td>
+                <td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-lg text-label-sm font-medium bg-success-container text-success">Active</span></td>
+                <td class="py-3.5 pl-4 pr-6 text-right"><button class="text-label-sm font-semibold text-primary-container hover:text-primary" type="button">Archive</button></td>
+              </tr>
+              <tr>
+                <td class="py-3.5 pl-6 pr-4 font-semibold text-on-surface">
+                  <span class="inline-flex items-center gap-2">
+                    <span class="material-symbols-outlined text-title-lg text-primary">change_history</span>
+                    <span>Triangle</span>
+                  </span>
+                </td>
+                <td class="py-3.5 px-4 text-right">
+                  <input aria-label="Triangle time factor" class="w-20 text-right px-2.5 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-body-sm focus:outline-none focus:ring-2 focus:ring-primary-container/30" type="text" value="1.20">
+                </td>
+                <td class="py-3.5 px-4 text-right">
+                  <input aria-label="Triangle extra waste" class="w-20 text-right px-2.5 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-body-sm focus:outline-none focus:ring-2 focus:ring-primary-container/30" type="text" value="0.00">
+                </td>
+                <td class="py-3.5 px-4 text-right">
+                  <input aria-label="Triangle tooling charge" class="w-24 text-right px-2.5 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-body-sm font-semibold focus:outline-none focus:ring-2 focus:ring-primary-container/30" type="text" value="65.00">
+                </td>
+                <td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-lg text-label-sm font-medium bg-success-container text-success">Active</span></td>
+                <td class="py-3.5 pl-4 pr-6 text-right"><button class="text-label-sm font-semibold text-primary-container hover:text-primary" type="button">Archive</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="px-6 py-4 bg-surface-container-low/50 border-t border-outline-variant/60 flex flex-wrap items-center justify-between gap-3">
+          <span class="text-label-sm text-on-surface-variant">Export or import <span class="font-mono-code">swatch_shapes</span> and <span class="font-mono-code">swatch_shape_costs</span> in Excel (<span class="font-mono-code">.xlsx</span>) or JSON.</span>
+          <button class="px-4 py-2 rounded-lg text-body-sm font-semibold text-on-primary bg-primary-container hover:bg-primary transition-colors" type="button">Save swatch shapes</button>
+        </div>
+      </section>
+
+      <!-- Swatch Shape & Tooling Rules -->
+      <section class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden">
+        <div class="p-6 border-b border-outline-variant/70 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="text-body-md font-bold font-headline text-on-surface">Swatch shape &amp; tooling rules</h2>
+            <p class="text-label-sm text-on-surface-variant mt-0.5">Rules controlling die tooling charges, cutting time multipliers, and minimum swatch dimensions per shape.</p>
+          </div>
+          <button id="add-shape-rule-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-label-sm font-semibold text-primary bg-secondary-container/70 hover:bg-secondary-container transition-colors" type="button">
+            <span class="material-symbols-outlined text-body-md">add</span>
+            <span>Add shape rule</span>
+          </button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-body-sm">
+            <thead>
+              <tr class="border-b border-outline-variant bg-surface-container-low/60 text-label-sm font-semibold text-on-surface-variant">
+                <th class="py-3 pl-6 pr-4">Rule code</th>
+                <th class="py-3 px-4">Condition</th>
+                <th class="py-3 px-4">Effect</th>
+                <th class="py-3 px-4">Status</th>
+                <th class="py-3 pl-4 pr-6 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="shape-rules-body" class="divide-y divide-outline-variant/50">
+              <tr data-tone="normal" data-status="Active">
+                <td class="py-3.5 pl-6 pr-4 font-mono-code font-semibold text-primary">DIE_TOOLING_ONCE</td>
+                <td class="py-3.5 px-4 text-on-surface">Shape ∈ {Circle, Oval, Triangle} on quote item</td>
+                <td class="py-3.5 px-4 font-medium text-on-surface">Charge tooling once per quote item (excluded from per-book)</td>
+                <td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-lg text-label-sm font-medium bg-success-container text-success">Active</span></td>
+                <td class="py-3.5 pl-4 pr-6 text-right"><button data-edit-rule class="text-label-sm font-semibold text-primary-container hover:text-primary" type="button">Edit</button></td>
+              </tr>
+              <tr data-tone="error" data-status="Active">
+                <td class="py-3.5 pl-6 pr-4 font-mono-code font-semibold text-primary">SHAPE_MIN_DIM</td>
+                <td class="py-3.5 px-4 text-on-surface">Circle, Oval, or Triangle width/height &lt; 35 mm</td>
+                <td class="py-3.5 px-4 font-medium text-error">Block &amp; require minimum 35 mm die clearance</td>
+                <td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-lg text-label-sm font-medium bg-success-container text-success">Active</span></td>
+                <td class="py-3.5 pl-4 pr-6 text-right"><button data-edit-rule class="text-label-sm font-semibold text-primary-container hover:text-primary" type="button">Edit</button></td>
+              </tr>
+              <tr data-tone="warning" data-status="Active">
+                <td class="py-3.5 pl-6 pr-4 font-mono-code font-semibold text-primary">DIE_LEAD_TIME</td>
+                <td class="py-3.5 px-4 text-on-surface">New shaped die required on Priority order</td>
+                <td class="py-3.5 px-4 font-medium text-warning">Warn: +2 working days for custom die fabrication</td>
+                <td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-lg text-label-sm font-medium bg-success-container text-success">Active</span></td>
+                <td class="py-3.5 pl-4 pr-6 text-right"><button data-edit-rule class="text-label-sm font-semibold text-primary-container hover:text-primary" type="button">Edit</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-surface border-t border-outline-variant px-6 py-3 flex flex-wrap justify-between items-center gap-4 text-label-sm text-on-surface-variant">
+      <span>Tooling charges apply once per quote item. Shapes are archived, never deleted.</span>
+      <div class="flex items-center gap-4">
+        <span>Pike Textiles Ltd</span>
+        <a class="hover:text-on-surface transition-colors duration-150" href="#">Price lists</a>
+        <a class="hover:text-on-surface transition-colors duration-150" href="#">Rules</a>
+        <a class="hover:text-on-surface transition-colors duration-150" href="#">Support</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Add / Edit Shape Rule Modal -->
+  <div id="shape-rule-modal" class="hidden fixed inset-0 z-50 bg-on-surface/40 backdrop-blur-[1px] flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="shape-rule-modal-title">
+    <div class="bg-surface-container-lowest rounded-2xl border border-outline-variant shadow-xl w-full max-w-lg overflow-hidden">
+      <div class="px-6 py-4 border-b border-outline-variant/70 flex items-center justify-between">
+        <div>
+          <h3 id="shape-rule-modal-title" class="text-body-md font-bold font-headline text-on-surface">Add shape rule</h3>
+          <p class="text-label-sm text-on-surface-variant mt-0.5">Define die tooling rules, minimum clearances, or lead-time warnings.</p>
+        </div>
+        <button id="close-shape-rule-modal" class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" type="button" aria-label="Close modal">
+          <span class="material-symbols-outlined text-body-md">close</span>
+        </button>
+      </div>
+      <form id="shape-rule-form" class="p-6 space-y-4">
+        <div>
+          <label for="shape-rule-code" class="block text-label-sm font-semibold text-on-surface mb-1">Rule code</label>
+          <input id="shape-rule-code" type="text" required placeholder="e.g. PINKING_MIN_WIDTH" class="w-full px-3 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant text-body-sm font-mono-code focus:outline-none focus:ring-2 focus:ring-primary-container/30 focus:border-primary-container">
+        </div>
+        <div>
+          <label for="shape-rule-condition" class="block text-label-sm font-semibold text-on-surface mb-1">Condition</label>
+          <input id="shape-rule-condition" type="text" required placeholder="e.g. Edge finish = Pinked and width &lt; 40 mm" class="w-full px-3 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant text-body-sm focus:outline-none focus:ring-2 focus:ring-primary-container/30 focus:border-primary-container">
+        </div>
+        <div>
+          <label for="shape-rule-effect" class="block text-label-sm font-semibold text-on-surface mb-1">Effect</label>
+          <input id="shape-rule-effect" type="text" required placeholder="e.g. Warn: pinked edge requires 40 mm minimum width" class="w-full px-3 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant text-body-sm focus:outline-none focus:ring-2 focus:ring-primary-container/30 focus:border-primary-container">
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="shape-rule-tone" class="block text-label-sm font-semibold text-on-surface mb-1">Severity / tone</label>
+            <select id="shape-rule-tone" class="w-full px-3 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant text-body-sm focus:outline-none focus:ring-2 focus:ring-primary-container/30 focus:border-primary-container">
+              <option value="normal">Standard / Tooling</option>
+              <option value="warning">Warning</option>
+              <option value="error">Blocking error</option>
+            </select>
+          </div>
+          <div>
+            <label for="shape-rule-status" class="block text-label-sm font-semibold text-on-surface mb-1">Status</label>
+            <select id="shape-rule-status" class="w-full px-3 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant text-body-sm focus:outline-none focus:ring-2 focus:ring-primary-container/30 focus:border-primary-container">
+              <option value="Active">Active</option>
+              <option value="Archived">Archived</option>
+            </select>
+          </div>
+        </div>
+        <div class="pt-2 flex items-center justify-end gap-2">
+          <button id="cancel-shape-rule-modal" type="button" class="px-4 py-2 rounded-lg text-body-sm font-semibold text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors">Cancel</button>
+          <button id="save-shape-rule-btn" type="submit" class="px-4 py-2 rounded-lg text-body-sm font-semibold text-on-primary bg-primary-container hover:bg-primary transition-colors">Save rule</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const modal = document.getElementById('shape-rule-modal');
+      const modalTitle = document.getElementById('shape-rule-modal-title');
+      const form = document.getElementById('shape-rule-form');
+      const tbody = document.getElementById('shape-rules-body');
+      const addBtn = document.getElementById('add-shape-rule-btn');
+      const closeBtn = document.getElementById('close-shape-rule-modal');
+      const cancelBtn = document.getElementById('cancel-shape-rule-modal');
+      const codeInput = document.getElementById('shape-rule-code');
+      const condInput = document.getElementById('shape-rule-condition');
+      const effectInput = document.getElementById('shape-rule-effect');
+      const toneSelect = document.getElementById('shape-rule-tone');
+      const statusSelect = document.getElementById('shape-rule-status');
+
+      let editingRow = null;
+
+      function toneClass(tone) {
+        if (tone === 'warning') return 'text-warning';
+        if (tone === 'error') return 'text-error';
+        return 'text-on-surface';
+      }
+
+      function statusBadgeHtml(status) {
+        if (status === 'Archived') {
+          return '<span class="px-2.5 py-0.5 rounded-lg text-label-sm font-medium bg-surface-container-low text-on-surface-variant">Archived</span>';
+        }
+        return '<span class="px-2.5 py-0.5 rounded-lg text-label-sm font-medium bg-success-container text-success">Active</span>';
+      }
+
+      function openModal(row) {
+        editingRow = row || null;
+        if (editingRow) {
+          modalTitle.textContent = 'Edit shape rule';
+          const cells = editingRow.querySelectorAll('td');
+          codeInput.value = cells[0].textContent.trim();
+          condInput.value = cells[1].textContent.trim();
+          effectInput.value = cells[2].textContent.trim();
+          toneSelect.value = editingRow.getAttribute('data-tone') || 'normal';
+          statusSelect.value = editingRow.getAttribute('data-status') || 'Active';
+        } else {
+          modalTitle.textContent = 'Add shape rule';
+          form.reset();
+          toneSelect.value = 'normal';
+          statusSelect.value = 'Active';
+        }
+        modal.classList.remove('hidden');
+        codeInput.focus();
+      }
+
+      function closeModal() {
+        modal.classList.add('hidden');
+        editingRow = null;
+      }
+
+      addBtn.addEventListener('click', () => openModal(null));
+      closeBtn.addEventListener('click', closeModal);
+      cancelBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+      });
+
+      tbody.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-edit-rule]');
+        if (!btn) return;
+        const row = btn.closest('tr');
+        if (row) openModal(row);
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const code = codeInput.value.trim().toUpperCase().replace(/\s+/g, '_');
+        const cond = condInput.value.trim();
+        const effect = effectInput.value.trim();
+        const tone = toneSelect.value;
+        const status = statusSelect.value;
+        if (!code || !cond || !effect) return;
+
+        if (editingRow) {
+          const cells = editingRow.querySelectorAll('td');
+          cells[0].textContent = code;
+          cells[1].textContent = cond;
+          cells[2].textContent = effect;
+          cells[2].className = 'py-3.5 px-4 font-medium ' + toneClass(tone);
+          cells[3].innerHTML = statusBadgeHtml(status);
+          editingRow.setAttribute('data-tone', tone);
+          editingRow.setAttribute('data-status', status);
+        } else {
+          const tr = document.createElement('tr');
+          tr.setAttribute('data-tone', tone);
+          tr.setAttribute('data-status', status);
+
+          const tdCode = document.createElement('td');
+          tdCode.className = 'py-3.5 pl-6 pr-4 font-mono-code font-semibold text-primary';
+          tdCode.textContent = code;
+
+          const tdCond = document.createElement('td');
+          tdCond.className = 'py-3.5 px-4 text-on-surface';
+          tdCond.textContent = cond;
+
+          const tdEffect = document.createElement('td');
+          tdEffect.className = 'py-3.5 px-4 font-medium ' + toneClass(tone);
+          tdEffect.textContent = effect;
+
+          const tdStatus = document.createElement('td');
+          tdStatus.className = 'py-3.5 px-4';
+          tdStatus.innerHTML = statusBadgeHtml(status);
+
+          const tdAction = document.createElement('td');
+          tdAction.className = 'py-3.5 pl-4 pr-6 text-right';
+          tdAction.innerHTML = '<button data-edit-rule class="text-label-sm font-semibold text-primary-container hover:text-primary" type="button">Edit</button>';
+
+          tr.append(tdCode, tdCond, tdEffect, tdStatus, tdAction);
+          tbody.appendChild(tr);
+        }
+        closeModal();
+      });
+    })();
+  </script>
+
+
+</body></html>

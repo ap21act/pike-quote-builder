@@ -4,6 +4,11 @@ Claude (Claude Code) wrote these prompts from `docs/diagrams/erd.dbml` and `docs
 and sent them to Google Stitch on 14 December 2026, with the Gemini 3.8 Flash model. Each prompt is
 copied here exactly as sent.
 
+On 15 December 2026 the six screens these prompts made were taken out of this folder and replaced
+by the 13 screens the app was built from (see "The screens in this folder now" at the end). The
+prompts stay here as the record of what was sent. The six old screens are in git history, in
+commit ac06eab.
+
 Stitch refused to generate into the 11 December project "Pike Quote Builder App" (made on the
 Stitch website), so the screens are in a new Stitch project, "Pike Quote Builder — UI sketch from
 ERD (14 Dec)". Its design system is a copy of the 11 December "Pike Textiles — Design System":
@@ -251,6 +256,8 @@ Next to them, a card "How the designer sees it" showing an example amber message
 
 ## Changes made after Stitch
 
+_This section is about the six 14 December screens, which are no longer in this folder._
+
 Stitch's own screens are still in the Stitch project. The PNGs in this folder are not Stitch's
 screenshots, for two reasons:
 
@@ -284,3 +291,40 @@ The first added sentence worked: no screen shows an icon's name as text.
 
 Every £ amount, colour code, rule code, quote number, date, percentage and fabric length in each
 prompt was checked by script against the text of its screen's HTML. All are present.
+
+## The screens in this folder now
+
+Since 15 December 2026 the PNGs here are the 13 Stitch screens that Google AI Studio built the app
+from (the same screens as `prototype/design/`), exported from Stitch again that day. The prompts
+that made them are not in this file.
+
+| File | Screen |
+|------|--------|
+| `01-quotes` | Quotes list |
+| `02-configure-quote` | Configure quote |
+| `03-preview-quote` | Preview quote |
+| `04-customer-acme-sofas` | Customer page: Acme Sofas Ltd |
+| `05-price-lists` | Admin: price lists |
+| `06-rules` | Admin: rules |
+| `07-customers` | Customers list |
+| `08-products` | Products |
+| `09-shipping-rates` | Admin: shipping rates |
+| `10-book-formats` | Admin: book formats |
+| `11-swatch-shapes` | Admin: swatch shapes |
+| `12-non-working-days` | Admin: non-working days |
+| `13-non-working-days-import` | Non-working days: import preview |
+
+Each PNG is drawn by Chromium from its HTML in `html/`, as before: 1,280 px wide at 2× scale, in a
+window as tall as the page.
+
+One change, which Claude made: Stitch's export swaps "full window height" for a fixed 1,024 px, so
+on the longer screens the sidebar stopped part-way down again. Each swap is recorded in the HTML,
+so the original heights were put back (`min-h-screen`, `h-screen`, `max-h-[75vh]`). This makes
+each file match its copy in `prototype/design/`. No text, price or other value changed.
+
+Left as Stitch made them:
+
+- Screen 2, Configure quote: the Oval icon shows as the text "FITBIT_PUSH_UPS".
+- Screen 2 has 3 deliveries and a total of £10,655.69; screen 3 has 5 deliveries and the worked
+  example's £10,712.69.
+- The Acme Sofas contact is David Clarke, not John Doe as in the prompts above.
