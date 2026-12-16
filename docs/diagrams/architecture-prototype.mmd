@@ -1,0 +1,76 @@
+---
+title: "Pike Quote Builder: the prototype as built (December 2026)"
+---
+%% View 1 of 2: what runs today. View 2 is architecture-at-scale.mmd.
+%% The three numbered layers are the point: the screens show answers, the engine holds formulas
+%% only, and every price, rate and rule is data. All three ship inside one app that runs in the
+%% browser; at scale, logic and data move to a server. Arrows point from the part that asks to the
+%% part that answers. Rendered to PNG by scripts/render-diagrams.sh.
+%% Layout note: in Mermaid, a group of unlinked boxes set to "direction TB" lays them out in a row.
+flowchart TB
+    subgraph people["People · no login in the prototype: switch user in the sidebar"]
+        direction TB
+        designer(["Designer<br/>prices and sends quotes"])
+        admin(["Admin<br/>keeps price lists and rules"])
+    end
+
+    subgraph browser["In the user's browser: one Next.js 15 app (React 19, TypeScript)"]
+        direction TB
+        subgraph ui["1 · Interface: screens show the engine's answer and hold no prices"]
+            direction TB
+            s1["Quotes list"]
+            s2["Configure quote"]
+            s3["Proposed quote<br/>what the customer receives"]
+            s4["Customers, fabrics<br/>and addresses"]
+            s5["Admin: price lists, rules,<br/>catalogue, closed days"]
+        end
+        subgraph logic["2 · Logic: formulas only"]
+            direction LR
+            xlsx["Excel import and export<br/>SheetJS"]
+            store["Store · lib/pike-store.tsx<br/>every action and permission check;<br/>keeps a sent quote's breakdown for good"]
+            engine["Pricing engine · lib/engine<br/>pure functions: swatch fit, fabric metres,<br/>working days, rule checks, price list by date"]
+            xlsx <--> store
+            store -- "quote, customer, catalogue,<br/>price lists, pricing date" --> engine
+            engine -- "price lines, rule results,<br/>lead time band" --> store
+        end
+        subgraph data["3 · Data: prices and rules are rows, not code · prototype/data/*.json, bundled into the app"]
+            direction TB
+            pl[("price-lists.json<br/>versioned rates, costs,<br/>lead time bands, rules;<br/>e.g. swatches per book")]
+            cat[("catalogue.json<br/>fabric types, formats,<br/>swatch shapes, zones,<br/>closed days")]
+            seed[("customers, quotes,<br/>users, settings;<br/>made up demo records,<br/>today fixed at 14 Dec 2026")]
+        end
+        subgraph saved["Browser storage"]
+            ls[("each visitor's own<br/>changes, saved on<br/>every action")]
+        end
+    end
+
+    subgraph delivery["How the app reaches reviewers: Vercel serves it to the browser"]
+        direction LR
+        gh["GitHub repo"] --> ci["GitHub Actions: CI<br/>typecheck, lint, unit tests,<br/>build, browser tests"]
+        gh --> vercel["Vercel<br/>builds every push to main"] --> live(["Live link<br/>pike-quote-builder.vercel.app"])
+    end
+
+    people -- "use" --> browser
+    ui -- "actions: save, send, accept, revise" --> logic
+    logic -- "reads the starting state" --> data
+    logic <-- "load and save" --> saved
+    delivery -.-> browser
+
+    classDef person fill:#ffffff,stroke:#555555,color:#222222
+    classDef layerUi fill:#e8f0fb,stroke:#3b6fb6,color:#1b2b44
+    classDef layerLogic fill:#fdf3e1,stroke:#b7832f,color:#3d2c0f
+    classDef layerData fill:#e7f4ea,stroke:#3d8b4f,color:#173b20
+    classDef outside fill:#f2f2f2,stroke:#888888,color:#333333
+
+    class designer,admin person
+    class s1,s2,s3,s4,s5 layerUi
+    class store,engine,xlsx layerLogic
+    class pl,cat,seed,ls layerData
+    class gh,ci,vercel,live outside
+    style people fill:#ffffff,stroke:#bbbbbb
+    style ui fill:#f4f8fd,stroke:#3b6fb6
+    style logic fill:#fefaf2,stroke:#b7832f
+    style data fill:#f3faf5,stroke:#3d8b4f
+    style saved fill:#f3faf5,stroke:#3d8b4f
+    style browser fill:#ffffff,stroke:#555555
+    style delivery fill:#fafafa,stroke:#999999,stroke-dasharray: 4 3

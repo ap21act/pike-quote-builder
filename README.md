@@ -16,10 +16,11 @@ All rights reserved: you may read and run this code, not reuse it.
 | Path | What it holds |
 |------|---------------|
 | `prototype/` | The working prototype: a Next.js app whose prices and rules are JSON files in `prototype/data/`, read by the pricing engine in `prototype/lib/engine/`, with unit and browser tests |
+| `docs/requirements.md` | Task 1: the list of potential requirements, each with its priority, where it comes from, and whether the prototype does it |
+| `docs/architecture.md` | Tasks 2 and 5: both architecture diagrams, how the rules and costing data are kept apart from the screens, and how that would work at scale |
 | `docs/diagrams/erd.dbml` | The data model, in DBML for dbdiagram.io |
-| `docs/diagrams/*.mmd` | Mermaid diagrams (flow and architecture) and their rendered PNGs |
-| `docs/ui/` | The UI sketch: six screens as PNGs to print, the HTML they are drawn from, and every prompt sent to Google Stitch |
+| `docs/diagrams/architecture-*.mmd` | The architecture in two views, in Mermaid, each with its rendered PNG: the prototype as built (`architecture-prototype`) and a proposed design at scale (`architecture-at-scale`) |
+| `docs/ui/` | The UI sketch: the 13 screens the app was built from, as PNGs to print, the HTML they are drawn from, and the prompts Claude sent to Google Stitch on 14 Dec |
 | `docs/decisions.md` | Design decisions and why they were made |
 | `docs/ai-disclosure.md` | AI tools used and every prompt |
-| `docs/drafts/` | Earlier versions kept for reference |
 | `scripts/render-diagrams.sh` | Renders every diagram to PNG, locally and for free |

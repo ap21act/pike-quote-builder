@@ -1,0 +1,87 @@
+---
+title: "Pike Quote Builder at scale: a proposed design"
+---
+%% View 2 of 2: how the same three layers would run for Pike's whole team. View 1 is
+%% architecture-prototype.mmd. The screens and the pricing engine carry over unchanged; the JSON
+%% files and browser storage become one shared PostgreSQL database behind an API, and price list
+%% changes need a second admin's approval before they go live (as the ERD already says).
+%% Arrows point from the part that asks to the part that answers.
+%% Rendered to PNG by scripts/render-diagrams.sh.
+flowchart TB
+    subgraph people["People · roles from the users table"]
+        direction TB
+        designer(["Designer<br/>prices and sends quotes"])
+        admin(["Admin<br/>drafts price lists and rules"])
+        approver(["A second admin<br/>approves a list<br/>before it goes live"])
+        viewer(["Viewer<br/>read only"])
+    end
+
+    signin["Company sign in<br/>single sign on; the role<br/>comes from the users table"]
+
+    subgraph ui["1 · Interface: the same screens as the prototype, in the browser"]
+        direction TB
+        screens["Quotes, Configure quote,<br/>Proposed quote, Customers,<br/>Admin: they show the<br/>server's answer and<br/>hold no prices"]
+    end
+
+    subgraph logic["2 · Logic: on a server, as many copies as the load needs"]
+        direction LR
+        api["Quote API<br/>checks the role<br/>on every call;<br/>logs every change"]
+        engine["Pricing engine<br/>the same pure code<br/>as the prototype:<br/>formulas only"]
+        rulesvc["Price lists and rules<br/>draft, approved, live,<br/>retired; a live list<br/>never changes"]
+        cache["Cache of live<br/>price lists: safe,<br/>because a live list<br/>never changes"]
+        docsvc["Quote documents<br/>PDF and email"]
+        api -- "quote and the<br/>live price list" --> engine
+        api --> cache
+        api --> rulesvc
+        api --> docsvc
+    end
+
+    subgraph data["3 · Data: one shared PostgreSQL database, tables from erd.dbml"]
+        direction TB
+        dbPeople[("People and customers<br/>users, customers,<br/>fabrics, colours,<br/>delivery addresses")]
+        dbCatalogue[("Catalogue<br/>fabric types, formats,<br/>swatch shapes, zones,<br/>closed days")]
+        dbPrices[("Price lists<br/>versioned rates,<br/>costs, lead time<br/>bands and rules")]
+        dbQuotes[("Quotes<br/>items, deliveries;<br/>a sent quote keeps<br/>its saved breakdown")]
+        dbAudit[("Audit log<br/>who changed what,<br/>and when; rows are<br/>only ever added")]
+        files[("File store<br/>the PDF of every<br/>sent quote")]
+    end
+
+    subgraph other["Other systems"]
+        direction TB
+        erp["Accounts or ERP<br/>an accepted quote<br/>becomes an order"]
+        crm["CRM<br/>customer records"]
+        gov["GOV.UK<br/>bank holidays"]
+        mail["Email service"]
+    end
+
+    customer(["Customer<br/>receives the proposed quote"])
+
+    subgraph run["How it is built and run"]
+        direction LR
+        cicd["CI as today, plus<br/>a staging copy and<br/>database migrations"] --> hosting["Hosting with backups,<br/>monitoring and alerts"]
+    end
+
+    people --> signin --> ui
+    ui -- "HTTPS, JSON" --> logic
+    logic -- "reads and writes" --> data
+    logic -- "orders out; customers<br/>and bank holidays in" --> other
+    mail -- "PDF quote" --> customer
+    run -. "deploys" .-> logic
+
+    classDef person fill:#ffffff,stroke:#555555,color:#222222
+    classDef layerUi fill:#e8f0fb,stroke:#3b6fb6,color:#1b2b44
+    classDef layerLogic fill:#fdf3e1,stroke:#b7832f,color:#3d2c0f
+    classDef layerData fill:#e7f4ea,stroke:#3d8b4f,color:#173b20
+    classDef outside fill:#f2f2f2,stroke:#888888,color:#333333
+
+    class designer,admin,approver,viewer,customer person
+    class screens,signin layerUi
+    class api,engine,rulesvc,cache,docsvc layerLogic
+    class dbPeople,dbCatalogue,dbPrices,dbQuotes,dbAudit,files layerData
+    class erp,crm,gov,mail,cicd,hosting outside
+    style people fill:#ffffff,stroke:#bbbbbb
+    style ui fill:#f4f8fd,stroke:#3b6fb6
+    style logic fill:#fefaf2,stroke:#b7832f
+    style data fill:#f3faf5,stroke:#3d8b4f
+    style other fill:#fafafa,stroke:#999999
+    style run fill:#fafafa,stroke:#999999,stroke-dasharray: 4 3
